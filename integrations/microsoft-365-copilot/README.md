@@ -63,6 +63,11 @@ no forecast, affiliation or superlative claims, research-only scope, every agent
   `https://copilotstudio.microsoft.com` or `https://m365.cloud.microsoft`; Seiche answered 200. If
   Copilot's server calls carry an Origin header, those three agents cannot reach their tools until
   the servers allow Microsoft's origins. Sideload the LiquiLens agent and run one starter to find out.
+- **Shared egress and per-address limits.** Copilot reaches the servers from Microsoft's shared
+  egress addresses, so per-address anonymous limits pool every user of an agent: Seiche allows 200
+  calls a UTC day per address, and LiquiLens 60 a minute on `/mcp`. One busy tenant could exhaust
+  them for everyone, and the store's 99.9% reliability bar counts a throttled answer as a failure.
+  Decide how platform traffic is budgeted before submitting.
 - **Response time.** The store asks for 2 s at the median, 5 s at the 75th percentile and 9 s at the
   99th. Measured from India on 29 November 2026: LiquiLens tools 0.2 to 1.6 s, Palimpsest 0.7 to
   2.2 s, NarcoScope 0.2 s, Seiche's broad reads about 3 s with 44 to 54 KB answers. Copilot truncates

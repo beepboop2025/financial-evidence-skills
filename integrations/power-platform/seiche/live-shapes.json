@@ -1,0 +1,3418 @@
+{
+  "schema": "liquilens.live-shapes.v1",
+  "note": "Value-free shapes of live responses: field names and JSON types only, no values. A leaf is its JSON types joined by |; every array element is folded into one item shape; nesting stops at depth 7. Regenerate with --shapes-from.",
+  "host": "api.seiche.info",
+  "captured_at": "2026-11-29T12:37:18Z/2026-11-29T12:40:08Z",
+  "operations": {
+    "ListRateSeries": {
+      "request": "GET /api/v2/rates",
+      "shape": {
+        "types": "object",
+        "properties": {
+          "schema": "string",
+          "generated_at": "string",
+          "status": "string",
+          "context_only": "boolean",
+          "totals": {
+            "types": "object",
+            "properties": {
+              "markets": "integer",
+              "instruments": "integer",
+              "observations": "integer",
+              "sources": "integer"
+            }
+          },
+          "counting_rule": "string",
+          "families": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "family": "string",
+                "label": "string",
+                "instruments": "integer",
+                "observations": "integer",
+                "markets": {
+                  "types": "array",
+                  "items": "string"
+                }
+              }
+            }
+          },
+          "markets": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "market_id": "string",
+                "currency": "string",
+                "display_name": "string",
+                "instruments": {
+                  "types": "array",
+                  "items": {
+                    "types": "object",
+                    "properties": {
+                      "instrument_id": "string",
+                      "label": "string",
+                      "family": "string",
+                      "semantic_role": "string",
+                      "tenor": "null|string",
+                      "tenor_years": "null|number",
+                      "unit": "string",
+                      "cadence": "string",
+                      "source": "string",
+                      "publisher": "string",
+                      "first_observation": "string",
+                      "last_observation": "string",
+                      "observations": "integer",
+                      "value": "number",
+                      "asof": "string",
+                      "published_at": "null|string",
+                      "knowledge_time": "string",
+                      "status": "string",
+                      "revision_status": "string",
+                      "redistribution_status": "string",
+                      "source_url": "string",
+                      "series_url": "string"
+                    }
+                  }
+                },
+                "declared_without_observations": "integer"
+              }
+            }
+          },
+          "curves": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "curve_id": "string",
+                "label": "string",
+                "market_id": "string",
+                "kind": "string",
+                "tenors": {
+                  "types": "array",
+                  "items": "string"
+                },
+                "url": "string"
+              }
+            }
+          },
+          "spreads": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "spread_id": "string",
+                "label": "string",
+                "market_id": "string",
+                "kind": "string",
+                "formula": "string",
+                "url": "string"
+              }
+            }
+          },
+          "declared_without_observations": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "market_id": "string",
+                "instruments": "integer"
+              }
+            }
+          },
+          "read_faults": "array",
+          "provenance": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "source": "string",
+                "publisher": "string",
+                "source_url": "string",
+                "terms_url": "null|string",
+                "attribution": "string",
+                "redistribution_status": "string",
+                "cadence": "string",
+                "asof": "string",
+                "published_at": "null|string",
+                "fetched_at": "string",
+                "staleness": "string",
+                "instruments": "integer"
+              }
+            }
+          },
+          "caveats": {
+            "types": "array",
+            "items": "string"
+          }
+        }
+      }
+    },
+    "GetRateSeries": {
+      "request": "GET /api/v2/rates/series/US.TREASURY.PAR_YIELD_10Y?days=30",
+      "shape": {
+        "types": "object",
+        "properties": {
+          "schema": "string",
+          "generated_at": "string",
+          "status": "string",
+          "context_only": "boolean",
+          "instrument": {
+            "types": "object",
+            "properties": {
+              "id": "string",
+              "mnemonic": "string",
+              "label": "string",
+              "semantic_role": "string",
+              "availability": "string",
+              "value": "number",
+              "unit": "string",
+              "canonical_value": "number",
+              "canonical_unit": "string",
+              "asof": "string",
+              "event_time": "string",
+              "published_at": "string",
+              "knowledge_time": "string",
+              "cadence": "string",
+              "expected_next_update": "string",
+              "missed_publication_opportunities": "integer",
+              "freshness_basis": "string",
+              "observation_age_days": "number",
+              "source": "string",
+              "source_url": "string",
+              "source_tier": "string",
+              "redistribution_status": "string",
+              "revision_status": "string",
+              "revision_id": "string",
+              "evidence_hash": "string",
+              "confidence": "string",
+              "status": "string",
+              "change_1_observation": "number",
+              "change_5_observations": "number",
+              "change_20_observations": "number",
+              "change_unit": "string",
+              "robust_z_1y": "number",
+              "percentile_3y": "number",
+              "change_vol_20_annualized": "number",
+              "change_vol_unit": "string",
+              "n_observations": "integer",
+              "statistics_window": {
+                "types": "object",
+                "properties": {
+                  "one_year": {
+                    "types": "object",
+                    "properties": {
+                      "from": "string",
+                      "through": "string",
+                      "observations": "integer",
+                      "minimum_observations": "integer"
+                    }
+                  },
+                  "three_year": {
+                    "types": "object",
+                    "properties": {
+                      "from": "string",
+                      "through": "string",
+                      "observations": "integer",
+                      "minimum_observations": "integer"
+                    }
+                  },
+                  "basis": "string"
+                }
+              },
+              "day_count": "string",
+              "compounding": "string",
+              "formula": "string",
+              "formula_version": "string",
+              "explanation": "string",
+              "history_clock": "string",
+              "attribution": "string",
+              "terms_url": "string",
+              "family": "string",
+              "tenor": "string",
+              "tenor_years": "number",
+              "market_id": "string",
+              "currency": "string",
+              "publisher": "string"
+            }
+          },
+          "observation_unit": "string",
+          "observations": {
+            "types": "array",
+            "items": {
+              "types": "array",
+              "items": "number|string"
+            }
+          },
+          "window": {
+            "types": "object",
+            "properties": {
+              "days": "integer",
+              "from": "string",
+              "through": "string",
+              "observations": "integer",
+              "stored_observations": "integer",
+              "first_stored": "string",
+              "rule": "string"
+            }
+          },
+          "revisions": {
+            "types": "object",
+            "properties": {
+              "revised_points_in_window": "integer",
+              "provisional_points_in_window": "integer"
+            }
+          },
+          "provenance": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "source": "string",
+                "publisher": "string",
+                "source_url": "string",
+                "terms_url": "string",
+                "attribution": "string",
+                "redistribution_status": "string",
+                "cadence": "string",
+                "asof": "string",
+                "published_at": "string",
+                "fetched_at": "string",
+                "staleness": "string",
+                "instruments": "integer"
+              }
+            }
+          },
+          "caveats": {
+            "types": "array",
+            "items": "string"
+          }
+        }
+      }
+    },
+    "GetFundingConditions": {
+      "request": "GET /api/v2/rates/funding-conditions",
+      "shape": {
+        "types": "object",
+        "properties": {
+          "schema": "string",
+          "generated_at": "string",
+          "status": "string",
+          "context_only": "boolean",
+          "asof": "string",
+          "window_days": "integer",
+          "formulas": {
+            "types": "object",
+            "properties": {
+              "spread_to_policy_bp": "string",
+              "corridor_position": "string",
+              "dispersion_width_bp": "string",
+              "percentile": "string"
+            }
+          },
+          "markets": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "market_id": "string",
+                "currency": "string",
+                "display_name": "string",
+                "status": "string",
+                "policy_regime": "string",
+                "overnight": {
+                  "types": "null|object",
+                  "properties": {
+                    "id": "string",
+                    "mnemonic": "string",
+                    "label": "string",
+                    "semantic_role": "string",
+                    "availability": "string",
+                    "value": "number",
+                    "unit": "string",
+                    "canonical_value": "number",
+                    "canonical_unit": "string",
+                    "asof": "string",
+                    "event_time": "string",
+                    "published_at": "null|string",
+                    "knowledge_time": "string",
+                    "cadence": "string",
+                    "expected_next_update": "string",
+                    "missed_publication_opportunities": "integer|null",
+                    "freshness_basis": "string",
+                    "observation_age_days": "number",
+                    "source": "string",
+                    "source_url": "string",
+                    "source_tier": "string",
+                    "redistribution_status": "string",
+                    "revision_status": "string",
+                    "revision_id": "string",
+                    "evidence_hash": "string",
+                    "confidence": "string",
+                    "status": "string",
+                    "change_1_observation": "number",
+                    "change_5_observations": "number",
+                    "change_20_observations": "null|number",
+                    "change_unit": "string",
+                    "robust_z_1y": "null|number",
+                    "percentile_3y": "null|number",
+                    "change_vol_20_annualized": "null|number",
+                    "change_vol_unit": "string",
+                    "n_observations": "integer",
+                    "statistics_window": {
+                      "types": "object",
+                      "properties": {
+                        "one_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "three_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "basis": "string"
+                      }
+                    },
+                    "day_count": "string",
+                    "compounding": "string",
+                    "formula": "string",
+                    "formula_version": "string",
+                    "explanation": "string",
+                    "history_clock": "string",
+                    "family": "string",
+                    "tenor": "null",
+                    "tenor_years": "null",
+                    "market_id": "string",
+                    "currency": "string",
+                    "publisher": "string",
+                    "attribution": "string",
+                    "terms_url": "null|string"
+                  }
+                },
+                "policy_anchor": {
+                  "types": "null|object",
+                  "properties": {
+                    "id": "string",
+                    "mnemonic": "string",
+                    "label": "string",
+                    "semantic_role": "string",
+                    "availability": "string",
+                    "value": "number",
+                    "unit": "string",
+                    "canonical_value": "number",
+                    "canonical_unit": "string",
+                    "asof": "string",
+                    "event_time": "string",
+                    "published_at": "null|string",
+                    "knowledge_time": "string",
+                    "cadence": "string",
+                    "expected_next_update": "string",
+                    "missed_publication_opportunities": "integer|null",
+                    "freshness_basis": "string",
+                    "observation_age_days": "number",
+                    "source": "string",
+                    "source_url": "string",
+                    "source_tier": "string",
+                    "redistribution_status": "string",
+                    "revision_status": "string",
+                    "revision_id": "string",
+                    "evidence_hash": "string",
+                    "confidence": "string",
+                    "status": "string",
+                    "change_1_observation": "null|number",
+                    "change_5_observations": "null|number",
+                    "change_20_observations": "null|number",
+                    "change_unit": "string",
+                    "robust_z_1y": "null|number",
+                    "percentile_3y": "null|number",
+                    "change_vol_20_annualized": "null|number",
+                    "change_vol_unit": "string",
+                    "n_observations": "integer",
+                    "statistics_window": {
+                      "types": "object",
+                      "properties": {
+                        "one_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "three_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "basis": "string"
+                      }
+                    },
+                    "day_count": "string",
+                    "compounding": "string",
+                    "formula": "string",
+                    "formula_version": "string",
+                    "explanation": "string",
+                    "history_clock": "string",
+                    "attribution": "string",
+                    "terms_url": "null|string",
+                    "family": "string",
+                    "tenor": "null",
+                    "tenor_years": "null",
+                    "market_id": "string",
+                    "currency": "string",
+                    "publisher": "string"
+                  }
+                },
+                "policy_floor": {
+                  "types": "null|object",
+                  "properties": {
+                    "id": "string",
+                    "mnemonic": "string",
+                    "label": "string",
+                    "semantic_role": "string",
+                    "availability": "string",
+                    "value": "null|number",
+                    "unit": "string",
+                    "canonical_value": "null|number",
+                    "canonical_unit": "string",
+                    "asof": "null|string",
+                    "event_time": "null|string",
+                    "published_at": "null|string",
+                    "knowledge_time": "null|string",
+                    "cadence": "string",
+                    "expected_next_update": "null|string",
+                    "missed_publication_opportunities": "integer|null",
+                    "freshness_basis": "null|string",
+                    "observation_age_days": "null|number",
+                    "source": "string",
+                    "source_url": "string",
+                    "source_tier": "string",
+                    "redistribution_status": "string",
+                    "revision_status": "null|string",
+                    "revision_id": "null|string",
+                    "evidence_hash": "null|string",
+                    "confidence": "string",
+                    "status": "string",
+                    "change_1_observation": "null|number",
+                    "change_5_observations": "null|number",
+                    "change_20_observations": "null|number",
+                    "change_unit": "string",
+                    "robust_z_1y": "null|number",
+                    "percentile_3y": "null|number",
+                    "change_vol_20_annualized": "null|number",
+                    "change_vol_unit": "string",
+                    "n_observations": "integer",
+                    "statistics_window": {
+                      "types": "object",
+                      "properties": {
+                        "one_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "null|string",
+                            "through": "null|string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "three_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "null|string",
+                            "through": "null|string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "basis": "string"
+                      }
+                    },
+                    "day_count": "string",
+                    "compounding": "string",
+                    "formula": "string",
+                    "formula_version": "string",
+                    "explanation": "string",
+                    "history_clock": "string",
+                    "family": "string",
+                    "tenor": "null",
+                    "tenor_years": "null",
+                    "market_id": "string",
+                    "currency": "string",
+                    "publisher": "string",
+                    "attribution": "string",
+                    "terms_url": "null|string"
+                  }
+                },
+                "policy_ceiling": {
+                  "types": "null|object",
+                  "properties": {
+                    "id": "string",
+                    "mnemonic": "string",
+                    "label": "string",
+                    "semantic_role": "string",
+                    "availability": "string",
+                    "value": "null|number",
+                    "unit": "string",
+                    "canonical_value": "null|number",
+                    "canonical_unit": "string",
+                    "asof": "null|string",
+                    "event_time": "null|string",
+                    "published_at": "null|string",
+                    "knowledge_time": "null|string",
+                    "cadence": "string",
+                    "expected_next_update": "null|string",
+                    "missed_publication_opportunities": "integer|null",
+                    "freshness_basis": "null|string",
+                    "observation_age_days": "null|number",
+                    "source": "string",
+                    "source_url": "string",
+                    "source_tier": "string",
+                    "redistribution_status": "string",
+                    "revision_status": "null|string",
+                    "revision_id": "null|string",
+                    "evidence_hash": "null|string",
+                    "confidence": "string",
+                    "status": "string",
+                    "change_1_observation": "null|number",
+                    "change_5_observations": "null|number",
+                    "change_20_observations": "null|number",
+                    "change_unit": "string",
+                    "robust_z_1y": "null|number",
+                    "percentile_3y": "null|number",
+                    "change_vol_20_annualized": "null|number",
+                    "change_vol_unit": "string",
+                    "n_observations": "integer",
+                    "statistics_window": {
+                      "types": "object",
+                      "properties": {
+                        "one_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "null|string",
+                            "through": "null|string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "three_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "null|string",
+                            "through": "null|string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "basis": "string"
+                      }
+                    },
+                    "day_count": "string",
+                    "compounding": "string",
+                    "formula": "string",
+                    "formula_version": "string",
+                    "explanation": "string",
+                    "history_clock": "string",
+                    "family": "string",
+                    "tenor": "null",
+                    "tenor_years": "null",
+                    "market_id": "string",
+                    "currency": "string",
+                    "publisher": "string",
+                    "attribution": "string",
+                    "terms_url": "null|string"
+                  }
+                },
+                "spread_to_policy": {
+                  "types": "object",
+                  "properties": {
+                    "value_bp": "null|number",
+                    "asof": "null|string",
+                    "status": "string",
+                    "legs": {
+                      "types": "array",
+                      "items": "string"
+                    },
+                    "percentile": {
+                      "types": "null|object",
+                      "properties": {
+                        "status": "string",
+                        "percentile": "null|number",
+                        "robust_z": "null|number",
+                        "window_days": "integer",
+                        "window": {
+                          "types": "object",
+                          "properties": {
+                            "requested_from": "string",
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer"
+                          }
+                        },
+                        "minimum_observations": "integer",
+                        "median_bp": "null|number"
+                      }
+                    },
+                    "reason": "null|string"
+                  }
+                },
+                "corridor": {
+                  "types": "object",
+                  "properties": {
+                    "position": "null|number",
+                    "width_bp": "null|number",
+                    "asof": "null|string",
+                    "status": "string",
+                    "reason": "null|string"
+                  }
+                },
+                "volume": {
+                  "types": "null|object",
+                  "properties": {
+                    "id": "string",
+                    "mnemonic": "string",
+                    "label": "string",
+                    "semantic_role": "string",
+                    "availability": "string",
+                    "value": "number",
+                    "unit": "string",
+                    "canonical_value": "number",
+                    "canonical_unit": "string",
+                    "asof": "string",
+                    "event_time": "string",
+                    "published_at": "null|string",
+                    "knowledge_time": "string",
+                    "cadence": "string",
+                    "expected_next_update": "string",
+                    "missed_publication_opportunities": "integer|null",
+                    "freshness_basis": "string",
+                    "observation_age_days": "number",
+                    "source": "string",
+                    "source_url": "string",
+                    "source_tier": "string",
+                    "redistribution_status": "string",
+                    "revision_status": "string",
+                    "revision_id": "string",
+                    "evidence_hash": "string",
+                    "confidence": "string",
+                    "status": "string",
+                    "change_1_observation": "number",
+                    "change_5_observations": "number",
+                    "change_20_observations": "number",
+                    "change_unit": "string",
+                    "robust_z_1y": "number",
+                    "percentile_3y": "number",
+                    "change_vol_20_annualized": "number",
+                    "change_vol_unit": "string",
+                    "n_observations": "integer",
+                    "statistics_window": {
+                      "types": "object",
+                      "properties": {
+                        "one_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "three_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "basis": "string"
+                      }
+                    },
+                    "day_count": "null",
+                    "compounding": "null",
+                    "formula": "string",
+                    "formula_version": "string",
+                    "explanation": "string",
+                    "history_clock": "string",
+                    "family": "string",
+                    "tenor": "null",
+                    "tenor_years": "null",
+                    "market_id": "string",
+                    "currency": "string",
+                    "publisher": "string",
+                    "attribution": "string",
+                    "terms_url": "null|string"
+                  }
+                },
+                "dispersion": {
+                  "types": "null|object",
+                  "properties": {
+                    "p25": {
+                      "types": "object",
+                      "properties": {
+                        "id": "string",
+                        "mnemonic": "string",
+                        "label": "string",
+                        "semantic_role": "string",
+                        "availability": "string",
+                        "value": "number",
+                        "unit": "string",
+                        "canonical_value": "number",
+                        "canonical_unit": "string",
+                        "asof": "string",
+                        "event_time": "string",
+                        "published_at": "null|string",
+                        "knowledge_time": "string",
+                        "cadence": "string",
+                        "expected_next_update": "string",
+                        "missed_publication_opportunities": "integer|null",
+                        "freshness_basis": "string",
+                        "observation_age_days": "number",
+                        "source": "string",
+                        "source_url": "string",
+                        "source_tier": "string",
+                        "redistribution_status": "string",
+                        "revision_status": "string",
+                        "revision_id": "string",
+                        "evidence_hash": "string",
+                        "confidence": "string",
+                        "status": "string",
+                        "change_1_observation": "number",
+                        "change_5_observations": "number",
+                        "change_20_observations": "number",
+                        "change_unit": "string",
+                        "robust_z_1y": "null|number",
+                        "percentile_3y": "number",
+                        "change_vol_20_annualized": "number",
+                        "change_vol_unit": "string",
+                        "n_observations": "integer",
+                        "statistics_window": {
+                          "types": "object",
+                          "properties": {
+                            "one_year": {
+                              "types": "object",
+                              "properties": {
+                                "from": "string",
+                                "through": "string",
+                                "observations": "integer",
+                                "minimum_observations": "integer"
+                              }
+                            },
+                            "three_year": {
+                              "types": "object",
+                              "properties": {
+                                "from": "string",
+                                "through": "string",
+                                "observations": "integer",
+                                "minimum_observations": "integer"
+                              }
+                            },
+                            "basis": "string"
+                          }
+                        },
+                        "day_count": "string",
+                        "compounding": "string",
+                        "formula": "string",
+                        "formula_version": "string",
+                        "explanation": "string",
+                        "history_clock": "string",
+                        "family": "string",
+                        "tenor": "null",
+                        "tenor_years": "null",
+                        "market_id": "string",
+                        "currency": "string",
+                        "publisher": "string",
+                        "attribution": "string",
+                        "terms_url": "null|string"
+                      }
+                    },
+                    "p75": {
+                      "types": "object",
+                      "properties": {
+                        "id": "string",
+                        "mnemonic": "string",
+                        "label": "string",
+                        "semantic_role": "string",
+                        "availability": "string",
+                        "value": "number",
+                        "unit": "string",
+                        "canonical_value": "number",
+                        "canonical_unit": "string",
+                        "asof": "string",
+                        "event_time": "string",
+                        "published_at": "null|string",
+                        "knowledge_time": "string",
+                        "cadence": "string",
+                        "expected_next_update": "string",
+                        "missed_publication_opportunities": "integer|null",
+                        "freshness_basis": "string",
+                        "observation_age_days": "number",
+                        "source": "string",
+                        "source_url": "string",
+                        "source_tier": "string",
+                        "redistribution_status": "string",
+                        "revision_status": "string",
+                        "revision_id": "string",
+                        "evidence_hash": "string",
+                        "confidence": "string",
+                        "status": "string",
+                        "change_1_observation": "number",
+                        "change_5_observations": "number",
+                        "change_20_observations": "number",
+                        "change_unit": "string",
+                        "robust_z_1y": "null|number",
+                        "percentile_3y": "number",
+                        "change_vol_20_annualized": "number",
+                        "change_vol_unit": "string",
+                        "n_observations": "integer",
+                        "statistics_window": {
+                          "types": "object",
+                          "properties": {
+                            "one_year": {
+                              "types": "object",
+                              "properties": {
+                                "from": "string",
+                                "through": "string",
+                                "observations": "integer",
+                                "minimum_observations": "integer"
+                              }
+                            },
+                            "three_year": {
+                              "types": "object",
+                              "properties": {
+                                "from": "string",
+                                "through": "string",
+                                "observations": "integer",
+                                "minimum_observations": "integer"
+                              }
+                            },
+                            "basis": "string"
+                          }
+                        },
+                        "day_count": "string",
+                        "compounding": "string",
+                        "formula": "string",
+                        "formula_version": "string",
+                        "explanation": "string",
+                        "history_clock": "string",
+                        "family": "string",
+                        "tenor": "null",
+                        "tenor_years": "null",
+                        "market_id": "string",
+                        "currency": "string",
+                        "publisher": "string",
+                        "attribution": "string",
+                        "terms_url": "null|string"
+                      }
+                    },
+                    "width_bp": "number",
+                    "asof": "string"
+                  }
+                },
+                "participation": {
+                  "types": "null|object",
+                  "properties": {
+                    "transactions": {
+                      "types": "object",
+                      "properties": {
+                        "id": "string",
+                        "mnemonic": "string",
+                        "label": "string",
+                        "semantic_role": "string",
+                        "availability": "string",
+                        "value": "number",
+                        "unit": "string",
+                        "canonical_value": "number",
+                        "canonical_unit": "string",
+                        "asof": "string",
+                        "event_time": "string",
+                        "published_at": "string",
+                        "knowledge_time": "string",
+                        "cadence": "string",
+                        "expected_next_update": "string",
+                        "missed_publication_opportunities": "integer",
+                        "freshness_basis": "string",
+                        "observation_age_days": "number",
+                        "source": "string",
+                        "source_url": "string",
+                        "source_tier": "string",
+                        "redistribution_status": "string",
+                        "revision_status": "string",
+                        "revision_id": "string",
+                        "evidence_hash": "string",
+                        "confidence": "string",
+                        "status": "string",
+                        "change_1_observation": "number",
+                        "change_5_observations": "number",
+                        "change_20_observations": "number",
+                        "change_unit": "string",
+                        "robust_z_1y": "number",
+                        "percentile_3y": "number",
+                        "change_vol_20_annualized": "number",
+                        "change_vol_unit": "string",
+                        "n_observations": "integer",
+                        "statistics_window": {
+                          "types": "object",
+                          "properties": {
+                            "one_year": {
+                              "types": "object",
+                              "properties": {
+                                "from": "string",
+                                "through": "string",
+                                "observations": "integer",
+                                "minimum_observations": "integer"
+                              }
+                            },
+                            "three_year": {
+                              "types": "object",
+                              "properties": {
+                                "from": "string",
+                                "through": "string",
+                                "observations": "integer",
+                                "minimum_observations": "integer"
+                              }
+                            },
+                            "basis": "string"
+                          }
+                        },
+                        "day_count": "null",
+                        "compounding": "null",
+                        "formula": "string",
+                        "formula_version": "string",
+                        "explanation": "string",
+                        "history_clock": "string",
+                        "family": "string",
+                        "tenor": "null",
+                        "tenor_years": "null",
+                        "market_id": "string",
+                        "currency": "string",
+                        "publisher": "string",
+                        "attribution": "string",
+                        "terms_url": "string"
+                      }
+                    },
+                    "active_banks": {
+                      "types": "object",
+                      "properties": {
+                        "id": "string",
+                        "mnemonic": "string",
+                        "label": "string",
+                        "semantic_role": "string",
+                        "availability": "string",
+                        "value": "number",
+                        "unit": "string",
+                        "canonical_value": "number",
+                        "canonical_unit": "string",
+                        "asof": "string",
+                        "event_time": "string",
+                        "published_at": "string",
+                        "knowledge_time": "string",
+                        "cadence": "string",
+                        "expected_next_update": "string",
+                        "missed_publication_opportunities": "integer",
+                        "freshness_basis": "string",
+                        "observation_age_days": "number",
+                        "source": "string",
+                        "source_url": "string",
+                        "source_tier": "string",
+                        "redistribution_status": "string",
+                        "revision_status": "string",
+                        "revision_id": "string",
+                        "evidence_hash": "string",
+                        "confidence": "string",
+                        "status": "string",
+                        "change_1_observation": "number",
+                        "change_5_observations": "number",
+                        "change_20_observations": "number",
+                        "change_unit": "string",
+                        "robust_z_1y": "number",
+                        "percentile_3y": "number",
+                        "change_vol_20_annualized": "number",
+                        "change_vol_unit": "string",
+                        "n_observations": "integer",
+                        "statistics_window": {
+                          "types": "object",
+                          "properties": {
+                            "one_year": {
+                              "types": "object",
+                              "properties": {
+                                "from": "string",
+                                "through": "string",
+                                "observations": "integer",
+                                "minimum_observations": "integer"
+                              }
+                            },
+                            "three_year": {
+                              "types": "object",
+                              "properties": {
+                                "from": "string",
+                                "through": "string",
+                                "observations": "integer",
+                                "minimum_observations": "integer"
+                              }
+                            },
+                            "basis": "string"
+                          }
+                        },
+                        "day_count": "null",
+                        "compounding": "null",
+                        "formula": "string",
+                        "formula_version": "string",
+                        "explanation": "string",
+                        "history_clock": "string",
+                        "family": "string",
+                        "tenor": "null",
+                        "tenor_years": "null",
+                        "market_id": "string",
+                        "currency": "string",
+                        "publisher": "string",
+                        "attribution": "string",
+                        "terms_url": "string"
+                      }
+                    },
+                    "top5_share": {
+                      "types": "object",
+                      "properties": {
+                        "id": "string",
+                        "mnemonic": "string",
+                        "label": "string",
+                        "semantic_role": "string",
+                        "availability": "string",
+                        "value": "number",
+                        "unit": "string",
+                        "canonical_value": "number",
+                        "canonical_unit": "string",
+                        "asof": "string",
+                        "event_time": "string",
+                        "published_at": "string",
+                        "knowledge_time": "string",
+                        "cadence": "string",
+                        "expected_next_update": "string",
+                        "missed_publication_opportunities": "integer",
+                        "freshness_basis": "string",
+                        "observation_age_days": "number",
+                        "source": "string",
+                        "source_url": "string",
+                        "source_tier": "string",
+                        "redistribution_status": "string",
+                        "revision_status": "string",
+                        "revision_id": "string",
+                        "evidence_hash": "string",
+                        "confidence": "string",
+                        "status": "string",
+                        "change_1_observation": "number",
+                        "change_5_observations": "number",
+                        "change_20_observations": "number",
+                        "change_unit": "string",
+                        "robust_z_1y": "number",
+                        "percentile_3y": "number",
+                        "change_vol_20_annualized": "number",
+                        "change_vol_unit": "string",
+                        "n_observations": "integer",
+                        "statistics_window": {
+                          "types": "object",
+                          "properties": {
+                            "one_year": {
+                              "types": "object",
+                              "properties": {
+                                "from": "string",
+                                "through": "string",
+                                "observations": "integer",
+                                "minimum_observations": "integer"
+                              }
+                            },
+                            "three_year": {
+                              "types": "object",
+                              "properties": {
+                                "from": "string",
+                                "through": "string",
+                                "observations": "integer",
+                                "minimum_observations": "integer"
+                              }
+                            },
+                            "basis": "string"
+                          }
+                        },
+                        "day_count": "null",
+                        "compounding": "null",
+                        "formula": "string",
+                        "formula_version": "string",
+                        "explanation": "string",
+                        "history_clock": "string",
+                        "family": "string",
+                        "tenor": "null",
+                        "tenor_years": "null",
+                        "market_id": "string",
+                        "currency": "string",
+                        "publisher": "string",
+                        "attribution": "string",
+                        "terms_url": "string"
+                      }
+                    }
+                  }
+                },
+                "known_gaps": {
+                  "types": "array",
+                  "items": "string"
+                }
+              }
+            }
+          },
+          "reading_rule": "string",
+          "provenance": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "source": "string",
+                "publisher": "string",
+                "source_url": "string",
+                "terms_url": "null|string",
+                "attribution": "string",
+                "redistribution_status": "string",
+                "cadence": "string",
+                "asof": "string",
+                "published_at": "null|string",
+                "fetched_at": "string",
+                "staleness": "string",
+                "instruments": "integer"
+              }
+            }
+          },
+          "caveats": {
+            "types": "array",
+            "items": "string"
+          }
+        }
+      }
+    },
+    "ListSpreads": {
+      "request": "GET /api/v2/rates/spreads",
+      "shape": {
+        "types": "object",
+        "properties": {
+          "schema": "string",
+          "generated_at": "string",
+          "status": "string",
+          "context_only": "boolean",
+          "spreads": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "spread_id": "string",
+                "label": "string",
+                "market_id": "string",
+                "kind": "string",
+                "unit": "string",
+                "formula": "string",
+                "latest": {
+                  "types": "object",
+                  "properties": {
+                    "value_bp": "number",
+                    "asof": "string",
+                    "status": "string"
+                  }
+                },
+                "regime": {
+                  "types": "object",
+                  "properties": {
+                    "status": "string",
+                    "window_days": "integer",
+                    "window": {
+                      "types": "object",
+                      "properties": {
+                        "requested_from": "string",
+                        "from": "string",
+                        "through": "string",
+                        "observations": "integer"
+                      }
+                    },
+                    "percentile": "null|number",
+                    "robust_z": "null|number"
+                  }
+                },
+                "url": "string"
+              }
+            }
+          },
+          "regime_formula": "string",
+          "provenance": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "source": "string",
+                "publisher": "string",
+                "source_url": "string",
+                "terms_url": "string",
+                "attribution": "string",
+                "redistribution_status": "string",
+                "cadence": "string",
+                "asof": "string",
+                "published_at": "null|string",
+                "fetched_at": "string",
+                "staleness": "string",
+                "instruments": "integer"
+              }
+            }
+          },
+          "caveats": {
+            "types": "array",
+            "items": "string"
+          }
+        }
+      }
+    },
+    "GetIndiaFunding": {
+      "request": "GET /api/v2/india-funding",
+      "shape": {
+        "types": "object",
+        "properties": {
+          "schema": "string",
+          "market_id": "string",
+          "generated_at": "string",
+          "asof": "string",
+          "status": "string",
+          "context_only": "boolean",
+          "historically_validated": "boolean",
+          "headline": "string",
+          "coverage": {
+            "types": "object",
+            "properties": {
+              "available": "integer",
+              "current": "integer",
+              "declared": "integer",
+              "complete": "boolean"
+            }
+          },
+          "sections": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "id": "string",
+                "metrics": {
+                  "types": "array",
+                  "items": {
+                    "types": "object",
+                    "properties": {
+                      "id": "string",
+                      "mnemonic": "string",
+                      "label": "string",
+                      "semantic_role": "string",
+                      "availability": "string",
+                      "value": "null|number",
+                      "unit": "string",
+                      "canonical_value": "null|number",
+                      "canonical_unit": "string",
+                      "asof": "null|string",
+                      "event_time": "null|string",
+                      "published_at": "null|string",
+                      "knowledge_time": "null|string",
+                      "cadence": "string",
+                      "expected_next_update": "null|string",
+                      "missed_publication_opportunities": "integer|null",
+                      "freshness_basis": "null|string",
+                      "observation_age_days": "null|number",
+                      "source": "string",
+                      "source_url": "string",
+                      "source_tier": "string",
+                      "redistribution_status": "string",
+                      "revision_status": "null|string",
+                      "revision_id": "null|string",
+                      "evidence_hash": "null|string",
+                      "confidence": "string",
+                      "status": "string",
+                      "change_1_observation": "null|number",
+                      "change_5_observations": "null|number",
+                      "change_20_observations": "null|number",
+                      "change_unit": "string",
+                      "robust_z_1y": "null|number",
+                      "percentile_3y": "null|number",
+                      "change_vol_20_annualized": "null|number",
+                      "change_vol_unit": "string",
+                      "n_observations": "integer",
+                      "statistics_window": {
+                        "types": "object",
+                        "properties": {
+                          "one_year": {
+                            "types": "object",
+                            "properties": {
+                              "from": "null|string",
+                              "through": "null|string",
+                              "observations": "integer",
+                              "minimum_observations": "integer"
+                            }
+                          },
+                          "three_year": {
+                            "types": "object",
+                            "properties": {
+                              "from": "null|string",
+                              "through": "null|string",
+                              "observations": "integer",
+                              "minimum_observations": "integer"
+                            }
+                          },
+                          "basis": "string"
+                        }
+                      },
+                      "day_count": "null|string",
+                      "compounding": "null|string",
+                      "formula": "string",
+                      "formula_version": "string",
+                      "explanation": "string",
+                      "history_clock": "string",
+                      "security": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "policy_comparison": {
+            "types": "object",
+            "properties": {
+              "status": "string",
+              "value_bp": "null",
+              "asof": "null",
+              "policy_asof": "null",
+              "interpretation": "string",
+              "sources": "array"
+            }
+          },
+          "liquidity_summary": {
+            "types": "object",
+            "properties": {
+              "status": "string",
+              "asof": "string",
+              "previous_asof": "null",
+              "net_injection_crore": "number",
+              "net_absorption_crore": "number",
+              "change_in_absorption_crore": "null",
+              "direction": "string"
+            }
+          },
+          "curve": {
+            "types": "object",
+            "properties": {
+              "kind": "string",
+              "nodes": {
+                "types": "array",
+                "items": {
+                  "types": "object",
+                  "properties": {
+                    "tenor_years": "integer",
+                    "id": "string",
+                    "mnemonic": "string",
+                    "label": "string",
+                    "semantic_role": "string",
+                    "availability": "string",
+                    "value": "null|number",
+                    "unit": "string",
+                    "canonical_value": "null|number",
+                    "canonical_unit": "string",
+                    "asof": "null|string",
+                    "event_time": "null|string",
+                    "published_at": "null|string",
+                    "knowledge_time": "null|string",
+                    "cadence": "string",
+                    "expected_next_update": "null|string",
+                    "missed_publication_opportunities": "integer|null",
+                    "freshness_basis": "null|string",
+                    "observation_age_days": "null|number",
+                    "source": "string",
+                    "source_url": "string",
+                    "source_tier": "string",
+                    "redistribution_status": "string",
+                    "revision_status": "null|string",
+                    "revision_id": "null|string",
+                    "evidence_hash": "null|string",
+                    "confidence": "string",
+                    "status": "string",
+                    "change_1_observation": "null|number",
+                    "change_5_observations": "null|number",
+                    "change_20_observations": "null|number",
+                    "change_unit": "string",
+                    "robust_z_1y": "null|number",
+                    "percentile_3y": "null|number",
+                    "change_vol_20_annualized": "null|number",
+                    "change_vol_unit": "string",
+                    "n_observations": "integer",
+                    "statistics_window": {
+                      "types": "object",
+                      "properties": {
+                        "one_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "null|string",
+                            "through": "null|string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "three_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "null|string",
+                            "through": "null|string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "basis": "string"
+                      }
+                    },
+                    "day_count": "string",
+                    "compounding": "string",
+                    "formula": "string",
+                    "formula_version": "string",
+                    "explanation": "string",
+                    "history_clock": "string",
+                    "security": "null|string"
+                  }
+                }
+              },
+              "requested_tenors_years": {
+                "types": "array",
+                "items": "integer"
+              },
+              "interpolated": "boolean",
+              "fixed_tenor_status": "string",
+              "fixed_tenor_reason": "string"
+            }
+          },
+          "monthly_curve": {
+            "types": "object",
+            "properties": {
+              "kind": "string",
+              "cadence": "string",
+              "historical_context_only": "boolean",
+              "nodes": {
+                "types": "array",
+                "items": {
+                  "types": "object",
+                  "properties": {
+                    "tenor_years": "integer",
+                    "id": "string",
+                    "mnemonic": "string",
+                    "label": "string",
+                    "semantic_role": "string",
+                    "availability": "string",
+                    "value": "null|number",
+                    "unit": "string",
+                    "canonical_value": "null|number",
+                    "canonical_unit": "string",
+                    "asof": "null|string",
+                    "event_time": "null|string",
+                    "published_at": "null",
+                    "knowledge_time": "null|string",
+                    "cadence": "string",
+                    "expected_next_update": "null|string",
+                    "missed_publication_opportunities": "null",
+                    "freshness_basis": "null|string",
+                    "observation_age_days": "null|number",
+                    "source": "string",
+                    "source_url": "string",
+                    "source_tier": "string",
+                    "redistribution_status": "string",
+                    "revision_status": "null|string",
+                    "revision_id": "null|string",
+                    "evidence_hash": "null|string",
+                    "confidence": "string",
+                    "status": "string",
+                    "change_1_observation": "null|number",
+                    "change_5_observations": "null|number",
+                    "change_20_observations": "null",
+                    "change_unit": "string",
+                    "robust_z_1y": "null",
+                    "percentile_3y": "null",
+                    "change_vol_20_annualized": "null",
+                    "change_vol_unit": "string",
+                    "n_observations": "integer",
+                    "statistics_window": {
+                      "types": "object",
+                      "properties": {
+                        "one_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "null|string",
+                            "through": "null|string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "three_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "null|string",
+                            "through": "null|string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "basis": "string"
+                      }
+                    },
+                    "day_count": "string",
+                    "compounding": "string",
+                    "formula": "string",
+                    "formula_version": "string",
+                    "explanation": "string",
+                    "history_clock": "string"
+                  }
+                }
+              },
+              "spreads": {
+                "types": "array",
+                "items": {
+                  "types": "object",
+                  "properties": {
+                    "id": "string",
+                    "short_tenor_years": "integer",
+                    "long_tenor_years": "integer",
+                    "curve_kind": "string",
+                    "formula": "string",
+                    "status": "string",
+                    "asof": "string",
+                    "previous_asof": "string",
+                    "value_bp": "number",
+                    "change_bp": "number",
+                    "short_change_bp": "number",
+                    "long_change_bp": "number",
+                    "movement": "string",
+                    "reason": "null",
+                    "sources": {
+                      "types": "array",
+                      "items": {
+                        "types": "object",
+                        "properties": {
+                          "instrument_id": "string",
+                          "event_time": "string",
+                          "knowledge_time": "string",
+                          "evidence_hash": "string",
+                          "security": "null",
+                          "source_url": "string"
+                        }
+                      }
+                    },
+                    "comparison": "string"
+                  }
+                }
+              },
+              "methodology": "string"
+            }
+          },
+          "spreads": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "id": "string",
+                "short_tenor_years": "integer",
+                "long_tenor_years": "integer",
+                "curve_kind": "string",
+                "formula": "string",
+                "status": "string",
+                "asof": "null|string",
+                "previous_asof": "null|string",
+                "value_bp": "null|number",
+                "change_bp": "null|number",
+                "short_change_bp": "null|number",
+                "long_change_bp": "null|number",
+                "movement": "string",
+                "reason": "null|string",
+                "sources": {
+                  "types": "array",
+                  "items": {
+                    "types": "object",
+                    "properties": {
+                      "instrument_id": "string",
+                      "event_time": "string",
+                      "knowledge_time": "string",
+                      "evidence_hash": "string",
+                      "security": "string",
+                      "source_url": "string"
+                    }
+                  }
+                },
+                "comparison": "string"
+              }
+            }
+          },
+          "mechanism": {
+            "types": "object",
+            "properties": {
+              "status": "string",
+              "causal_claim": "boolean",
+              "explanation": "string",
+              "alternative_explanations": {
+                "types": "array",
+                "items": "string"
+              }
+            }
+          },
+          "caveats": {
+            "types": "array",
+            "items": "string"
+          },
+          "missing_series": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "id": "string",
+                "status": "string"
+              }
+            }
+          },
+          "sources": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "title": "string",
+                "url": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "ListCountryFunding": {
+      "request": "GET /api/v2/country-funding",
+      "shape": {
+        "types": "object",
+        "properties": {
+          "schema": "string",
+          "status": "string",
+          "context_only": "boolean",
+          "countries": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "code": "string",
+                "name": "string",
+                "market_id": "string",
+                "funding_market_id": "string",
+                "monetary_policy_scope": "string",
+                "endpoint": "string"
+              }
+            }
+          },
+          "caveat": "string"
+        }
+      }
+    },
+    "GetCountryFunding": {
+      "request": "GET /api/v2/country-funding/JP",
+      "shape": {
+        "types": "object",
+        "properties": {
+          "schema": "string",
+          "country": "string",
+          "country_name": "string",
+          "market_id": "string",
+          "funding_market_id": "string",
+          "monetary_area_id": "string",
+          "currency": "string",
+          "generated_at": "string",
+          "asof": "string",
+          "status": "string",
+          "context_only": "boolean",
+          "historically_validated": "boolean",
+          "headline": "string",
+          "coverage": {
+            "types": "object",
+            "properties": {
+              "available": "integer",
+              "current": "integer",
+              "declared": "integer",
+              "complete": "boolean"
+            }
+          },
+          "sections": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "id": "string",
+                "scope": "string",
+                "metrics": {
+                  "types": "array",
+                  "items": {
+                    "types": "object",
+                    "properties": {
+                      "id": "string",
+                      "mnemonic": "string",
+                      "label": "string",
+                      "semantic_role": "string",
+                      "availability": "string",
+                      "value": "null|number",
+                      "unit": "string",
+                      "canonical_value": "null|number",
+                      "canonical_unit": "string",
+                      "asof": "null|string",
+                      "event_time": "null|string",
+                      "published_at": "null|string",
+                      "knowledge_time": "null|string",
+                      "cadence": "string",
+                      "expected_next_update": "null|string",
+                      "missed_publication_opportunities": "integer|null",
+                      "freshness_basis": "null|string",
+                      "observation_age_days": "null|number",
+                      "source": "string",
+                      "source_url": "string",
+                      "source_tier": "string",
+                      "redistribution_status": "string",
+                      "revision_status": "null|string",
+                      "revision_id": "null|string",
+                      "evidence_hash": "null|string",
+                      "confidence": "string",
+                      "status": "string",
+                      "change_1_observation": "null|number",
+                      "change_5_observations": "null|number",
+                      "change_20_observations": "null|number",
+                      "change_unit": "string",
+                      "robust_z_1y": "null|number",
+                      "percentile_3y": "null|number",
+                      "change_vol_20_annualized": "null|number",
+                      "change_vol_unit": "string",
+                      "n_observations": "integer",
+                      "statistics_window": {
+                        "types": "object",
+                        "properties": {
+                          "one_year": {
+                            "types": "object",
+                            "properties": {
+                              "from": "null|string",
+                              "through": "null|string",
+                              "observations": "integer",
+                              "minimum_observations": "integer"
+                            }
+                          },
+                          "three_year": {
+                            "types": "object",
+                            "properties": {
+                              "from": "null|string",
+                              "through": "null|string",
+                              "observations": "integer",
+                              "minimum_observations": "integer"
+                            }
+                          },
+                          "basis": "string"
+                        }
+                      },
+                      "day_count": "null|string",
+                      "compounding": "null|string",
+                      "formula": "string",
+                      "formula_version": "string",
+                      "explanation": "string",
+                      "history_clock": "string",
+                      "source_reference": {
+                        "types": "object",
+                        "properties": {
+                          "publisher": "string",
+                          "source_url": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "curves": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "id": "string",
+                "kind": "string",
+                "cadence": "string",
+                "methodology": "string",
+                "nodes": {
+                  "types": "array",
+                  "items": {
+                    "types": "object",
+                    "properties": {
+                      "id": "string",
+                      "mnemonic": "string",
+                      "label": "string",
+                      "semantic_role": "string",
+                      "availability": "string",
+                      "value": "number",
+                      "unit": "string",
+                      "canonical_value": "number",
+                      "canonical_unit": "string",
+                      "asof": "string",
+                      "event_time": "string",
+                      "published_at": "null",
+                      "knowledge_time": "string",
+                      "cadence": "string",
+                      "expected_next_update": "string",
+                      "missed_publication_opportunities": "null",
+                      "freshness_basis": "string",
+                      "observation_age_days": "number",
+                      "source": "string",
+                      "source_url": "string",
+                      "source_tier": "string",
+                      "redistribution_status": "string",
+                      "revision_status": "string",
+                      "revision_id": "string",
+                      "evidence_hash": "string",
+                      "confidence": "string",
+                      "status": "string",
+                      "change_1_observation": "number",
+                      "change_5_observations": "number",
+                      "change_20_observations": "number",
+                      "change_unit": "string",
+                      "robust_z_1y": "number",
+                      "percentile_3y": "number",
+                      "change_vol_20_annualized": "number",
+                      "change_vol_unit": "string",
+                      "n_observations": "integer",
+                      "statistics_window": {
+                        "types": "object",
+                        "properties": {
+                          "one_year": {
+                            "types": "object",
+                            "properties": {
+                              "from": "string",
+                              "through": "string",
+                              "observations": "integer",
+                              "minimum_observations": "integer"
+                            }
+                          },
+                          "three_year": {
+                            "types": "object",
+                            "properties": {
+                              "from": "string",
+                              "through": "string",
+                              "observations": "integer",
+                              "minimum_observations": "integer"
+                            }
+                          },
+                          "basis": "string"
+                        }
+                      },
+                      "day_count": "string",
+                      "compounding": "string",
+                      "formula": "string",
+                      "formula_version": "string",
+                      "explanation": "string",
+                      "history_clock": "string",
+                      "source_reference": {
+                        "types": "object",
+                        "properties": {
+                          "publisher": "string",
+                          "source_url": "string",
+                          "rights_url": "string",
+                          "terms": "string"
+                        }
+                      },
+                      "tenor_years": "integer"
+                    }
+                  }
+                },
+                "complete_curve": "boolean",
+                "source": {
+                  "types": "object",
+                  "properties": {
+                    "publisher": "string",
+                    "source_url": "string",
+                    "rights_url": "string",
+                    "terms": "string"
+                  }
+                },
+                "spreads": {
+                  "types": "array",
+                  "items": {
+                    "types": "object",
+                    "properties": {
+                      "id": "string",
+                      "short_tenor_years": "integer",
+                      "long_tenor_years": "integer",
+                      "status": "string",
+                      "asof": "string",
+                      "previous_asof": "string",
+                      "value_bp": "number",
+                      "change_bp": "number",
+                      "short_change_bp": "number",
+                      "long_change_bp": "number",
+                      "movement": "string",
+                      "reason": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sovereign_spread_to_germany": "null",
+          "known_gaps": "array",
+          "caveats": {
+            "types": "array",
+            "items": "string"
+          },
+          "sources": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "publisher": "string",
+                "source_url": "string",
+                "rights_url": "string",
+                "terms": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "GetGiftCityContext": {
+      "request": "GET /api/v2/gift-city",
+      "shape": {
+        "types": "object",
+        "properties": {
+          "schema": "string",
+          "generated_at": "string",
+          "context_only": "boolean",
+          "status": "string",
+          "funding": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "currency": "string",
+                "label": "string",
+                "instrument": "string",
+                "value": "number",
+                "unit": "string",
+                "as_of": "string",
+                "status": "string",
+                "missed_publication_opportunities": "integer|null",
+                "source": "string",
+                "source_url": "string",
+                "reason": "null",
+                "evidence": {
+                  "types": "object",
+                  "properties": {
+                    "id": "string",
+                    "mnemonic": "string",
+                    "label": "string",
+                    "semantic_role": "string",
+                    "availability": "string",
+                    "value": "number",
+                    "unit": "string",
+                    "canonical_value": "number",
+                    "canonical_unit": "string",
+                    "asof": "string",
+                    "event_time": "string",
+                    "published_at": "null|string",
+                    "knowledge_time": "string",
+                    "cadence": "string",
+                    "expected_next_update": "string",
+                    "missed_publication_opportunities": "integer|null",
+                    "freshness_basis": "string",
+                    "observation_age_days": "number",
+                    "source": "string",
+                    "source_url": "string",
+                    "source_tier": "string",
+                    "redistribution_status": "string",
+                    "revision_status": "string",
+                    "revision_id": "string",
+                    "evidence_hash": "string",
+                    "confidence": "string",
+                    "status": "string",
+                    "change_1_observation": "number",
+                    "change_5_observations": "number",
+                    "change_20_observations": "number",
+                    "change_unit": "string",
+                    "robust_z_1y": "number",
+                    "percentile_3y": "number",
+                    "change_vol_20_annualized": "number",
+                    "change_vol_unit": "string",
+                    "n_observations": "integer",
+                    "statistics_window": {
+                      "types": "object",
+                      "properties": {
+                        "one_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "three_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "basis": "string"
+                      }
+                    },
+                    "day_count": "string",
+                    "compounding": "string",
+                    "formula": "string",
+                    "formula_version": "string",
+                    "explanation": "string",
+                    "history_clock": "string",
+                    "history": {
+                      "types": "array",
+                      "items": {
+                        "types": "array",
+                        "items": "number|string"
+                      }
+                    },
+                    "schema": "string",
+                    "dataset_url": "string",
+                    "terms_url": "string",
+                    "methodology_url": "string",
+                    "fetched_at": "string",
+                    "source_publication_time": "null",
+                    "observation_date_basis": "string",
+                    "last_observation_date": "string",
+                    "history_range": "string",
+                    "excluded_chart_ranges": {
+                      "types": "array",
+                      "items": "string"
+                    },
+                    "evidence_sha256": "string",
+                    "byte_count": "integer",
+                    "benchmark_scope": "string",
+                    "evidence_class": "string",
+                    "reference_only": "boolean",
+                    "rights_basis": "string",
+                    "attribution": "string",
+                    "usage": "string",
+                    "staleness": "string",
+                    "age_days": "integer",
+                    "publication_frequency": "string",
+                    "freshness_policy": "string",
+                    "freshness_grace_days": "null",
+                    "publication_schedule": {
+                      "types": "object",
+                      "properties": {
+                        "source_url": "string",
+                        "timezone": "string",
+                        "rule": "string",
+                        "clock_precision": "string",
+                        "latest_due_at": "string",
+                        "actual_published_at": "null",
+                        "missed_publication_opportunities": "null"
+                      }
+                    }
+                  }
+                },
+                "reference_only": "boolean",
+                "fetched_at": "string",
+                "freshness_basis": "string"
+              }
+            }
+          },
+          "forex": {
+            "types": "object",
+            "properties": {
+              "rows": {
+                "types": "array",
+                "items": {
+                  "types": "object",
+                  "properties": {
+                    "pair": "string",
+                    "base_currency": "string",
+                    "quote_currency": "string",
+                    "provider": "string",
+                    "value": "number",
+                    "as_of": "string",
+                    "status": "string",
+                    "evidence_status": "string",
+                    "unit": "string",
+                    "observation_count": "integer",
+                    "age_days": "integer",
+                    "change_1obs_pct": "number",
+                    "change_5obs_pct": "number",
+                    "change_20obs_pct": "number",
+                    "change_60obs_pct": "number",
+                    "realized_vol_20obs_pct": "number",
+                    "sources": {
+                      "types": "array",
+                      "items": {
+                        "types": "object",
+                        "properties": {
+                          "mnemonic": "string",
+                          "source_id": "string",
+                          "publisher": "string",
+                          "transport": "string",
+                          "source_url": "string",
+                          "publisher_url": "string",
+                          "raw_unit": "string",
+                          "raw_quote_convention": "string",
+                          "fetched_at": "string",
+                          "source_publication_time": "null",
+                          "redistribution_status": "string",
+                          "vintage": "string",
+                          "attribution": "string",
+                          "terms_url": "string",
+                          "latest_capture_sha256": "string",
+                          "capture_interval": {
+                            "types": "array",
+                            "items": "string"
+                          },
+                          "source": "string",
+                          "remote_id": "string",
+                          "as_of": "string",
+                          "value": "number",
+                          "unit": "string",
+                          "evidence_sha256": "string"
+                        }
+                      }
+                    },
+                    "reason": "null",
+                    "source_url": "string",
+                    "reference_only": "boolean",
+                    "fetched_at": "string",
+                    "freshness_basis": "string",
+                    "freshness_policy": "string",
+                    "publication_schedule": {
+                      "types": "object",
+                      "properties": {
+                        "source_url": "string",
+                        "timezone": "string",
+                        "rule": "string",
+                        "clock_precision": "string",
+                        "latest_due_at": "null",
+                        "actual_published_at": "null",
+                        "missed_publication_opportunities": "null"
+                      }
+                    },
+                    "observation_date_basis": "string",
+                    "calculation": "string"
+                  }
+                }
+              },
+              "reference_only": "boolean",
+              "quote_convention": "string",
+              "uae_capture": {
+                "types": "object",
+                "properties": {
+                  "schema": "string",
+                  "source": "string",
+                  "source_url": "string",
+                  "dataset_url": "string",
+                  "terms_url": "string",
+                  "fetched_at": "string",
+                  "publisher_updated_at": "string",
+                  "publisher_timezone_basis": "string",
+                  "source_publication_time": "null",
+                  "observation_date_basis": "string",
+                  "last_observation_date": "string",
+                  "evidence_sha256": "string",
+                  "byte_count": "integer",
+                  "series": {
+                    "types": "array",
+                    "items": "string"
+                  },
+                  "quote_currency": "string",
+                  "quote_convention": "string",
+                  "evidence_class": "string",
+                  "usage": "string",
+                  "rights_basis": "string",
+                  "attribution": "string"
+                }
+              }
+            }
+          },
+          "gold": {
+            "types": "object",
+            "properties": {
+              "positioning": {
+                "types": "object",
+                "properties": {
+                  "status": "string",
+                  "as_of": "string",
+                  "source_url": "string",
+                  "contract": "string",
+                  "cftc_contract_market_code": "string",
+                  "boundary": "string",
+                  "fetched_at": "string",
+                  "open_interest_contracts": "integer",
+                  "managed_money_net_contracts": "integer",
+                  "producer_net_contracts": "integer",
+                  "source_publication_time": "null",
+                  "vintage": "string",
+                  "freshness_basis": "string"
+                }
+              },
+              "price": "null",
+              "notes": {
+                "types": "array",
+                "items": "string"
+              }
+            }
+          },
+          "sources": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "title": "string",
+                "url": "string"
+              }
+            }
+          },
+          "methodology": {
+            "types": "array",
+            "items": "string"
+          },
+          "eligibility": {
+            "types": "object",
+            "properties": {
+              "execution": "boolean",
+              "scoring": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "GetWorldMarkets": {
+      "request": "GET /api/v2/world-markets?section=summary",
+      "shape": {
+        "types": "object",
+        "properties": {
+          "ok": "boolean",
+          "schema": "string",
+          "status": "string",
+          "selection": "string",
+          "generated_at": "string",
+          "as_of": "string",
+          "clocks": {
+            "types": "object",
+            "properties": {
+              "snapshot_generated_at": "string",
+              "evaluation_at": "string",
+              "latest_domain_as_of": "string",
+              "domains": {
+                "types": "object",
+                "properties": {
+                  "money_markets": "string",
+                  "forex": "string",
+                  "capital_markets": "string"
+                }
+              },
+              "excluded_from_observation_clocks": {
+                "types": "array",
+                "items": "string"
+              },
+              "boundary": "string",
+              "selected_evidence_as_of": "string"
+            }
+          },
+          "context_only": "boolean",
+          "chart_history_included": "boolean",
+          "available_selectors": {
+            "types": "array",
+            "items": "string"
+          },
+          "canonical_urls": {
+            "types": "object",
+            "properties": {
+              "world_markets": "string",
+              "money_markets": "string",
+              "forex": "string",
+              "capital_markets": "string",
+              "china_macro": "string",
+              "api": "string",
+              "mcp": "string",
+              "realtime_venue": "string"
+            }
+          },
+          "citation": {
+            "types": "object",
+            "properties": {
+              "publisher": "string",
+              "title": "string",
+              "canonical_url": "string",
+              "topic_url": "string",
+              "api_url": "string",
+              "generated_at": "string",
+              "evidence_as_of": "string"
+            }
+          },
+          "scope": {
+            "types": "object",
+            "properties": {
+              "coverage_claim": "string",
+              "included": {
+                "types": "array",
+                "items": "string"
+              },
+              "not_claimed": {
+                "types": "array",
+                "items": "string"
+              }
+            }
+          },
+          "coverage": {
+            "types": "object",
+            "properties": {
+              "domains": {
+                "types": "array",
+                "items": {
+                  "types": "object",
+                  "properties": {
+                    "id": "string",
+                    "status": "string",
+                    "as_of": "string",
+                    "reading": "null|string",
+                    "coverage": {
+                      "types": "object",
+                      "properties": {
+                        "coverage_pct": "number",
+                        "currency_leaders": "integer",
+                        "harbors": "integer",
+                        "basins": "integer",
+                        "positioning_blocks": "integer",
+                        "primary_market_blocks": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "available_domains": "integer",
+              "declared_domains": "integer",
+              "status_counts": {
+                "types": "object",
+                "properties": {
+                  "observed": "integer",
+                  "derived": "integer",
+                  "structural": "integer",
+                  "restricted": "integer",
+                  "unavailable": "integer"
+                }
+              },
+              "boundaries": {
+                "types": "array",
+                "items": {
+                  "types": "object",
+                  "properties": {
+                    "status": "string",
+                    "category": "string",
+                    "included": "boolean",
+                    "reason": "string"
+                  }
+                }
+              }
+            }
+          },
+          "status_definitions": {
+            "types": "object",
+            "properties": {
+              "observed": "string",
+              "derived": "string",
+              "structural": "string",
+              "restricted": "string",
+              "unavailable": "string"
+            }
+          },
+          "disclaimer": "string",
+          "summary": {
+            "types": "object",
+            "properties": {
+              "domains": {
+                "types": "array",
+                "items": {
+                  "types": "object",
+                  "properties": {
+                    "id": "string",
+                    "status": "string",
+                    "as_of": "string",
+                    "reading": "null|string",
+                    "coverage": {
+                      "types": "object",
+                      "properties": {
+                        "coverage_pct": "number",
+                        "currency_leaders": "integer",
+                        "harbors": "integer",
+                        "basins": "integer",
+                        "positioning_blocks": "integer",
+                        "primary_market_blocks": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "GetMoneyMarketAtlas": {
+      "request": "GET /api/v2/money-markets",
+      "shape": {
+        "types": "object",
+        "properties": {
+          "ok": "boolean",
+          "schema": "string",
+          "generated_at": "string",
+          "status": "string",
+          "plain_language": "string",
+          "quant_read": "string",
+          "strongest_divergence": {
+            "types": "object",
+            "properties": {
+              "market_id": "string",
+              "metric": "string",
+              "robust_z_1y": "number",
+              "explanation": "string"
+            }
+          },
+          "countercase": "string",
+          "coverage": {
+            "types": "object",
+            "properties": {
+              "declared_markets": "integer",
+              "national_sovereign_references": "integer",
+              "live_benchmarks": "integer",
+              "available_benchmarks": "integer",
+              "stale_benchmarks": "integer",
+              "derived_context_benchmarks": "integer",
+              "policy_only_markets": "integer",
+              "discovery_candidates": "integer",
+              "planned_markets": "integer",
+              "expansion_markets": "integer",
+              "global_discovery_universe": "integer",
+              "expansion_regions": "integer",
+              "source_verified_candidates": "integer",
+              "access_review_candidates": "integer",
+              "methodology_review_candidates": "integer",
+              "research_queue_candidates": "integer",
+              "compliance_blocked_candidates": "integer",
+              "legacy_aliases": {
+                "types": "object",
+                "properties": {
+                  "planned_markets": "string",
+                  "expansion_markets": "string"
+                }
+              }
+            }
+          },
+          "markets": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "market_id": "string",
+                "monetary_area_id": "string",
+                "region": "string",
+                "display_name": "string",
+                "jurisdiction_codes": {
+                  "types": "array",
+                  "items": "string"
+                },
+                "currency": "string",
+                "timezone": "string",
+                "settlement_calendar": "string",
+                "policy_regime": "string",
+                "support_status": "string",
+                "status": "string",
+                "plain_language": "string",
+                "quant_read": "string",
+                "countercase": "string",
+                "benchmark": {
+                  "types": "null|object",
+                  "properties": {
+                    "id": "string",
+                    "mnemonic": "string",
+                    "label": "string",
+                    "semantic_role": "string",
+                    "availability": "string",
+                    "value": "number",
+                    "unit": "string",
+                    "canonical_value": "number",
+                    "canonical_unit": "string",
+                    "asof": "string",
+                    "event_time": "string",
+                    "published_at": "null|string",
+                    "knowledge_time": "string",
+                    "cadence": "string",
+                    "expected_next_update": "string",
+                    "missed_publication_opportunities": "integer|null",
+                    "freshness_basis": "string",
+                    "observation_age_days": "number",
+                    "source": "string",
+                    "source_url": "string",
+                    "source_tier": "string",
+                    "redistribution_status": "string",
+                    "revision_status": "string",
+                    "revision_id": "string",
+                    "evidence_hash": "string",
+                    "confidence": "string",
+                    "status": "string",
+                    "change_1_observation": "number",
+                    "change_5_observations": "number",
+                    "change_20_observations": "null|number",
+                    "change_unit": "string",
+                    "robust_z_1y": "null|number",
+                    "percentile_3y": "null|number",
+                    "change_vol_20_annualized": "null|number",
+                    "change_vol_unit": "string",
+                    "n_observations": "integer",
+                    "statistics_window": {
+                      "types": "object",
+                      "properties": {
+                        "one_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "three_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "basis": "string"
+                      }
+                    },
+                    "day_count": "string",
+                    "compounding": "string",
+                    "formula": "string",
+                    "formula_version": "string",
+                    "explanation": "string",
+                    "history_clock": "string",
+                    "history": {
+                      "types": "array",
+                      "items": {
+                        "types": "array",
+                        "items": "number|string"
+                      }
+                    },
+                    "attribution": "string",
+                    "terms_url": "string"
+                  }
+                },
+                "derived_benchmark": "null",
+                "policy_anchor": {
+                  "types": "null|object",
+                  "properties": {
+                    "id": "string",
+                    "mnemonic": "string",
+                    "label": "string",
+                    "semantic_role": "string",
+                    "availability": "string",
+                    "value": "number",
+                    "unit": "string",
+                    "canonical_value": "number",
+                    "canonical_unit": "string",
+                    "asof": "string",
+                    "event_time": "string",
+                    "published_at": "null|string",
+                    "knowledge_time": "string",
+                    "cadence": "string",
+                    "expected_next_update": "string",
+                    "missed_publication_opportunities": "integer|null",
+                    "freshness_basis": "string",
+                    "observation_age_days": "number",
+                    "source": "string",
+                    "source_url": "string",
+                    "source_tier": "string",
+                    "redistribution_status": "string",
+                    "revision_status": "string",
+                    "revision_id": "string",
+                    "evidence_hash": "string",
+                    "confidence": "string",
+                    "status": "string",
+                    "change_1_observation": "number",
+                    "change_5_observations": "number",
+                    "change_20_observations": "null|number",
+                    "change_unit": "string",
+                    "robust_z_1y": "null|number",
+                    "percentile_3y": "null|number",
+                    "change_vol_20_annualized": "null|number",
+                    "change_vol_unit": "string",
+                    "n_observations": "integer",
+                    "statistics_window": {
+                      "types": "object",
+                      "properties": {
+                        "one_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "three_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "basis": "string"
+                      }
+                    },
+                    "day_count": "string",
+                    "compounding": "string",
+                    "formula": "string",
+                    "formula_version": "string",
+                    "explanation": "string",
+                    "history_clock": "string",
+                    "history": {
+                      "types": "array",
+                      "items": {
+                        "types": "array",
+                        "items": "number|string"
+                      }
+                    },
+                    "attribution": "string",
+                    "terms_url": "string"
+                  }
+                },
+                "policy_relative_spread": {
+                  "types": "null|object",
+                  "properties": {
+                    "id": "string",
+                    "label": "string",
+                    "value": "number",
+                    "unit": "string",
+                    "asof": "string",
+                    "event_time": "string",
+                    "published_at": "null|string",
+                    "knowledge_time": "string",
+                    "semantic_role": "string",
+                    "availability": "string",
+                    "status": "string",
+                    "current_for_prose": "boolean",
+                    "observation_age_days": "number",
+                    "missed_publication_opportunities": "integer|null",
+                    "freshness_basis": "string",
+                    "cadence": "string",
+                    "source": "string",
+                    "source_url": "string",
+                    "formula": "string",
+                    "formula_version": "string",
+                    "alignment": "string",
+                    "input_lineage": {
+                      "types": "array",
+                      "items": {
+                        "types": "object",
+                        "properties": {
+                          "instrument_id": "string",
+                          "event_time": "string",
+                          "published_at": "null|string",
+                          "knowledge_time": "string",
+                          "revision_id": "string",
+                          "evidence_hash": "string"
+                        }
+                      }
+                    },
+                    "change_1_observation": "number",
+                    "change_5_observations": "number",
+                    "change_20_observations": "null|number",
+                    "robust_z_1y": "null|number",
+                    "percentile_3y": "null|number",
+                    "n_observations": "integer",
+                    "statistics_window": {
+                      "types": "object",
+                      "properties": {
+                        "one_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "three_year": {
+                          "types": "object",
+                          "properties": {
+                            "from": "string",
+                            "through": "string",
+                            "observations": "integer",
+                            "minimum_observations": "integer"
+                          }
+                        },
+                        "basis": "string"
+                      }
+                    },
+                    "explanation": "string",
+                    "history": {
+                      "types": "array",
+                      "items": {
+                        "types": "array",
+                        "items": "number|string"
+                      }
+                    }
+                  }
+                },
+                "metrics": {
+                  "types": "array",
+                  "items": {
+                    "types": "object",
+                    "properties": {
+                      "id": "string",
+                      "mnemonic": "string",
+                      "label": "string",
+                      "semantic_role": "string",
+                      "availability": "string",
+                      "value": "null|number",
+                      "unit": "string",
+                      "canonical_value": "null|number",
+                      "canonical_unit": "string",
+                      "asof": "null|string",
+                      "event_time": "null|string",
+                      "published_at": "null|string",
+                      "knowledge_time": "null|string",
+                      "cadence": "string",
+                      "expected_next_update": "null|string",
+                      "missed_publication_opportunities": "integer|null",
+                      "freshness_basis": "null|string",
+                      "observation_age_days": "null|number",
+                      "source": "string",
+                      "source_url": "null|string",
+                      "source_tier": "string",
+                      "redistribution_status": "string",
+                      "revision_status": "null|string",
+                      "revision_id": "null|string",
+                      "evidence_hash": "null|string",
+                      "confidence": "string",
+                      "status": "string",
+                      "change_1_observation": "null|number",
+                      "change_5_observations": "null|number",
+                      "change_20_observations": "null|number",
+                      "change_unit": "string",
+                      "robust_z_1y": "null|number",
+                      "percentile_3y": "null|number",
+                      "change_vol_20_annualized": "null|number",
+                      "change_vol_unit": "string",
+                      "n_observations": "integer",
+                      "statistics_window": {
+                        "types": "object",
+                        "properties": {
+                          "one_year": {
+                            "types": "object",
+                            "properties": {
+                              "from": "null|string",
+                              "through": "null|string",
+                              "observations": "integer",
+                              "minimum_observations": "integer"
+                            }
+                          },
+                          "three_year": {
+                            "types": "object",
+                            "properties": {
+                              "from": "null|string",
+                              "through": "null|string",
+                              "observations": "integer",
+                              "minimum_observations": "integer"
+                            }
+                          },
+                          "basis": "string"
+                        }
+                      },
+                      "day_count": "null|string",
+                      "compounding": "null|string",
+                      "formula": "string",
+                      "formula_version": "string",
+                      "explanation": "string",
+                      "history_clock": "string",
+                      "history": {
+                        "types": "array",
+                        "items": {
+                          "types": "array",
+                          "items": "number|string"
+                        }
+                      },
+                      "attribution": "string",
+                      "terms_url": "string"
+                    }
+                  }
+                },
+                "coverage": {
+                  "types": "object",
+                  "properties": {
+                    "declared_instruments": "integer",
+                    "public_projected_instruments": "integer",
+                    "omitted_by_policy": "integer",
+                    "declared_adapters": "integer",
+                    "public_projected_adapters": "integer",
+                    "omitted_adapters_by_policy": "integer",
+                    "public_available": "integer",
+                    "derived_context": "integer",
+                    "restricted": "integer",
+                    "unavailable": "integer",
+                    "coverage_pct": "number"
+                  }
+                },
+                "adapters": {
+                  "types": "array",
+                  "items": {
+                    "types": "object",
+                    "properties": {
+                      "adapter_id": "string",
+                      "classification": "string",
+                      "redistribution_status": "string",
+                      "expected_cadence": "string",
+                      "collection_cadence": "string",
+                      "source_url": "null|string",
+                      "last_run_status": "string",
+                      "last_finished_at": "null|string",
+                      "next_due": "null|string",
+                      "fault": "null|string",
+                      "source": "string",
+                      "status": "string",
+                      "category": "string",
+                      "detail": "string"
+                    }
+                  }
+                },
+                "faults": {
+                  "types": "array",
+                  "items": {
+                    "types": "object",
+                    "properties": {
+                      "source": "string",
+                      "status": "string",
+                      "category": "string",
+                      "detail": "string",
+                      "next_due": "string"
+                    }
+                  }
+                },
+                "events": {
+                  "types": "array",
+                  "items": {
+                    "types": "object",
+                    "properties": {
+                      "event_id": "string",
+                      "label": "string"
+                    }
+                  }
+                },
+                "known_gaps": {
+                  "types": "array",
+                  "items": "string"
+                },
+                "funding_curve": {
+                  "types": "object",
+                  "properties": {
+                    "schema": "string",
+                    "market_id": "string",
+                    "generated_at": "string",
+                    "asof": "string",
+                    "status": "string",
+                    "context_only": "boolean",
+                    "historically_validated": "boolean",
+                    "headline": "string",
+                    "coverage": {
+                      "types": "object",
+                      "properties": {
+                        "available": "integer",
+                        "current": "integer",
+                        "declared": "integer",
+                        "complete": "boolean"
+                      }
+                    },
+                    "sections": {
+                      "types": "array",
+                      "items": {
+                        "types": "object",
+                        "properties": {
+                          "id": "string",
+                          "metrics": {
+                            "types": "array",
+                            "items": "object"
+                          }
+                        }
+                      }
+                    },
+                    "policy_comparison": {
+                      "types": "object",
+                      "properties": {
+                        "status": "string",
+                        "value_bp": "null",
+                        "asof": "null",
+                        "policy_asof": "null",
+                        "interpretation": "string",
+                        "sources": "array"
+                      }
+                    },
+                    "liquidity_summary": {
+                      "types": "object",
+                      "properties": {
+                        "status": "string",
+                        "asof": "string",
+                        "previous_asof": "null",
+                        "net_injection_crore": "number",
+                        "net_absorption_crore": "number",
+                        "change_in_absorption_crore": "null",
+                        "direction": "string"
+                      }
+                    },
+                    "curve": {
+                      "types": "object",
+                      "properties": {
+                        "kind": "string",
+                        "nodes": {
+                          "types": "array",
+                          "items": {
+                            "types": "object",
+                            "properties": {
+                              "tenor_years": "integer",
+                              "id": "string",
+                              "mnemonic": "string",
+                              "label": "string",
+                              "semantic_role": "string",
+                              "availability": "string",
+                              "value": "null|number",
+                              "unit": "string",
+                              "canonical_value": "null|number",
+                              "canonical_unit": "string",
+                              "asof": "null|string",
+                              "event_time": "null|string",
+                              "published_at": "null|string",
+                              "knowledge_time": "null|string",
+                              "cadence": "string",
+                              "expected_next_update": "null|string",
+                              "missed_publication_opportunities": "integer|null",
+                              "freshness_basis": "null|string",
+                              "observation_age_days": "null|number",
+                              "source": "string",
+                              "source_url": "string",
+                              "source_tier": "string",
+                              "redistribution_status": "string",
+                              "revision_status": "null|string",
+                              "revision_id": "null|string",
+                              "evidence_hash": "null|string",
+                              "confidence": "string",
+                              "status": "string",
+                              "change_1_observation": "null|number",
+                              "change_5_observations": "null|number",
+                              "change_20_observations": "null|number",
+                              "change_unit": "string",
+                              "robust_z_1y": "null|number",
+                              "percentile_3y": "null|number",
+                              "change_vol_20_annualized": "null|number",
+                              "change_vol_unit": "string",
+                              "n_observations": "integer",
+                              "statistics_window": "object",
+                              "day_count": "string",
+                              "compounding": "string",
+                              "formula": "string",
+                              "formula_version": "string",
+                              "explanation": "string",
+                              "history_clock": "string",
+                              "history": "array",
+                              "security": "null|string"
+                            }
+                          }
+                        },
+                        "requested_tenors_years": {
+                          "types": "array",
+                          "items": "integer"
+                        },
+                        "interpolated": "boolean",
+                        "fixed_tenor_status": "string",
+                        "fixed_tenor_reason": "string"
+                      }
+                    },
+                    "monthly_curve": {
+                      "types": "object",
+                      "properties": {
+                        "kind": "string",
+                        "cadence": "string",
+                        "historical_context_only": "boolean",
+                        "nodes": {
+                          "types": "array",
+                          "items": {
+                            "types": "object",
+                            "properties": {
+                              "tenor_years": "integer",
+                              "id": "string",
+                              "mnemonic": "string",
+                              "label": "string",
+                              "semantic_role": "string",
+                              "availability": "string",
+                              "value": "null|number",
+                              "unit": "string",
+                              "canonical_value": "null|number",
+                              "canonical_unit": "string",
+                              "asof": "null|string",
+                              "event_time": "null|string",
+                              "published_at": "null",
+                              "knowledge_time": "null|string",
+                              "cadence": "string",
+                              "expected_next_update": "null|string",
+                              "missed_publication_opportunities": "null",
+                              "freshness_basis": "null|string",
+                              "observation_age_days": "null|number",
+                              "source": "string",
+                              "source_url": "string",
+                              "source_tier": "string",
+                              "redistribution_status": "string",
+                              "revision_status": "null|string",
+                              "revision_id": "null|string",
+                              "evidence_hash": "null|string",
+                              "confidence": "string",
+                              "status": "string",
+                              "change_1_observation": "null|number",
+                              "change_5_observations": "null|number",
+                              "change_20_observations": "null|number",
+                              "change_unit": "string",
+                              "robust_z_1y": "null",
+                              "percentile_3y": "null|number",
+                              "change_vol_20_annualized": "null|number",
+                              "change_vol_unit": "string",
+                              "n_observations": "integer",
+                              "statistics_window": "object",
+                              "day_count": "string",
+                              "compounding": "string",
+                              "formula": "string",
+                              "formula_version": "string",
+                              "explanation": "string",
+                              "history_clock": "string",
+                              "history": "array"
+                            }
+                          }
+                        },
+                        "spreads": {
+                          "types": "array",
+                          "items": {
+                            "types": "object",
+                            "properties": {
+                              "id": "string",
+                              "short_tenor_years": "integer",
+                              "long_tenor_years": "integer",
+                              "curve_kind": "string",
+                              "formula": "string",
+                              "status": "string",
+                              "asof": "string",
+                              "previous_asof": "string",
+                              "value_bp": "number",
+                              "change_bp": "number",
+                              "short_change_bp": "number",
+                              "long_change_bp": "number",
+                              "movement": "string",
+                              "reason": "null",
+                              "sources": "array",
+                              "history": "array",
+                              "comparison": "string"
+                            }
+                          }
+                        },
+                        "methodology": "string"
+                      }
+                    },
+                    "spreads": {
+                      "types": "array",
+                      "items": {
+                        "types": "object",
+                        "properties": {
+                          "id": "string",
+                          "short_tenor_years": "integer",
+                          "long_tenor_years": "integer",
+                          "curve_kind": "string",
+                          "formula": "string",
+                          "status": "string",
+                          "asof": "null|string",
+                          "previous_asof": "null|string",
+                          "value_bp": "null|number",
+                          "change_bp": "null|number",
+                          "short_change_bp": "null|number",
+                          "long_change_bp": "null|number",
+                          "movement": "string",
+                          "reason": "null|string",
+                          "sources": {
+                            "types": "array",
+                            "items": "object"
+                          },
+                          "history": {
+                            "types": "array",
+                            "items": "array"
+                          },
+                          "comparison": "string"
+                        }
+                      }
+                    },
+                    "mechanism": {
+                      "types": "object",
+                      "properties": {
+                        "status": "string",
+                        "causal_claim": "boolean",
+                        "explanation": "string",
+                        "alternative_explanations": {
+                          "types": "array",
+                          "items": "string"
+                        }
+                      }
+                    },
+                    "caveats": {
+                      "types": "array",
+                      "items": "string"
+                    },
+                    "missing_series": {
+                      "types": "array",
+                      "items": {
+                        "types": "object",
+                        "properties": {
+                          "id": "string",
+                          "status": "string"
+                        }
+                      }
+                    },
+                    "sources": {
+                      "types": "array",
+                      "items": {
+                        "types": "object",
+                        "properties": {
+                          "title": "string",
+                          "url": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "country_funding": {
+            "types": "object",
+            "properties": {
+              "schema": "string",
+              "status": "string",
+              "context_only": "boolean",
+              "countries": {
+                "types": "array",
+                "items": {
+                  "types": "object",
+                  "properties": {
+                    "code": "string",
+                    "name": "string",
+                    "market_id": "string",
+                    "funding_market_id": "string",
+                    "monetary_policy_scope": "string",
+                    "endpoint": "string"
+                  }
+                }
+              },
+              "caveat": "string",
+              "generated_at": "string",
+              "desks": {
+                "types": "array",
+                "items": {
+                  "types": "object",
+                  "properties": {
+                    "schema": "string",
+                    "country": "string",
+                    "country_name": "string",
+                    "market_id": "string",
+                    "funding_market_id": "string",
+                    "monetary_area_id": "string",
+                    "currency": "string",
+                    "generated_at": "string",
+                    "asof": "string",
+                    "status": "string",
+                    "context_only": "boolean",
+                    "historically_validated": "boolean",
+                    "headline": "string",
+                    "coverage": {
+                      "types": "object",
+                      "properties": {
+                        "available": "integer",
+                        "current": "integer",
+                        "declared": "integer",
+                        "complete": "boolean"
+                      }
+                    },
+                    "sections": {
+                      "types": "array",
+                      "items": {
+                        "types": "object",
+                        "properties": {
+                          "id": "string",
+                          "scope": "string",
+                          "metrics": {
+                            "types": "array",
+                            "items": "object"
+                          }
+                        }
+                      }
+                    },
+                    "curves": {
+                      "types": "array",
+                      "items": {
+                        "types": "object",
+                        "properties": {
+                          "id": "string",
+                          "kind": "string",
+                          "cadence": "string",
+                          "methodology": "string",
+                          "nodes": {
+                            "types": "array",
+                            "items": "object"
+                          },
+                          "complete_curve": "boolean",
+                          "source": {
+                            "types": "object",
+                            "properties": {
+                              "publisher": "string",
+                              "source_url": "string",
+                              "rights_url": "string",
+                              "terms": "string",
+                              "licence": "string",
+                              "terms_quote": "string"
+                            }
+                          },
+                          "spreads": {
+                            "types": "array",
+                            "items": "object"
+                          }
+                        }
+                      }
+                    },
+                    "sovereign_spread_to_germany": {
+                      "types": "null|object",
+                      "properties": {
+                        "status": "string",
+                        "asof": "string",
+                        "value_bp": "number",
+                        "definition": "string",
+                        "reason": "string",
+                        "germany_evidence_hash": "string",
+                        "national_evidence_hash": "string"
+                      }
+                    },
+                    "known_gaps": {
+                      "types": "array",
+                      "items": "string"
+                    },
+                    "caveats": {
+                      "types": "array",
+                      "items": "string"
+                    },
+                    "sources": {
+                      "types": "array",
+                      "items": {
+                        "types": "object",
+                        "properties": {
+                          "publisher": "string",
+                          "source_url": "string",
+                          "rights_url": "string",
+                          "terms": "string",
+                          "licence": "string",
+                          "terms_quote": "string",
+                          "series_key": "string",
+                          "national_source": "string",
+                          "accessed_at": "string",
+                          "attribution": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "expansion_ledger": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "market_id": "string",
+                "region": "string",
+                "currency": "string",
+                "market": "string",
+                "benchmark": "string",
+                "benchmark_kind": "string",
+                "authority": "string",
+                "source_url": "string",
+                "official_reference_url": "string",
+                "methodology_url": "null",
+                "data_endpoint": "null",
+                "terms_url": "null",
+                "access": "string",
+                "access_note": "string",
+                "confidence": "string",
+                "status": "string",
+                "verified_on": "string"
+              }
+            }
+          },
+          "expansion_scope": {
+            "types": "object",
+            "properties": {
+              "definition": "string",
+              "exclusions": "string",
+              "promotion_gate": "string",
+              "compatibility_note": "string"
+            }
+          },
+          "methodology": {
+            "types": "object",
+            "properties": {
+              "comparison": "string",
+              "robust_z": "string",
+              "percentile": "string",
+              "policy_spread": "string",
+              "frequency": "string",
+              "freshness": "string",
+              "publication_boundary": "string",
+              "role": "string"
+            }
+          },
+          "caveats": {
+            "types": "array",
+            "items": "string"
+          },
+          "legal_notices": {
+            "types": "array",
+            "items": {
+              "types": "object",
+              "properties": {
+                "notice": "string",
+                "source": "string",
+                "terms_url": "string"
+              }
+            }
+          },
+          "read_faults": "array"
+        }
+      }
+    }
+  }
+}

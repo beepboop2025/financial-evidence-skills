@@ -1,0 +1,892 @@
+{
+  "schema": "liquilens.power-platform-connector.v1",
+  "note": "Source for the Seiche Power Platform connector. Edit this file, then run python3 scripts/build_power_platform_connectors.py. Never edit files under connector/ by hand, except icon.png, which --render-icon draws from the icon block below.",
+  "connector": {
+    "id": "seiche",
+    "title": "Seiche",
+    "version": "1.0.0",
+    "description": "Seiche is a free public research service from LIQUILENS PRIVATE LIMITED for source-dated funding, money market and reference FX evidence. Read official rate series, overnight funding conditions, spreads, India and country funding references, GIFT City context and world market summaries, each with its source and dates. It is research, not investment advice; it executes nothing and reads no private records. Restricted or unavailable evidence is never zero, calm or healthy.",
+    "host": "api.seiche.info",
+    "base_path": "/",
+    "openapi_url": "https://api.seiche.info/api/openapi.json",
+    "publisher": "LIQUILENS PRIVATE LIMITED",
+    "stack_owner": "LIQUILENS PRIVATE LIMITED",
+    "contact": {
+      "name": "LIQUILENS PRIVATE LIMITED",
+      "url": "https://liquilens.in/support/",
+      "email": "mrinal@liquilens.in"
+    },
+    "website": "https://seiche.info/",
+    "privacy_policy": "https://liquilens.in/privacy/",
+    "support": "https://liquilens.in/support/",
+    "categories": ["Finance", "Data"],
+    "capabilities": ["actions"],
+    "icon_brand_color": "#0b0f16"
+  },
+  "icon": {
+    "file": "icon.png",
+    "size": 230,
+    "background": "#0b0f16",
+    "stroke": "#5aa9e6",
+    "viewbox": 64,
+    "path": "M6,32 C12,32 14,18 21,18 C28,18 29,44 36,44 C43,44 44,22 50,22 C56,22 57,32 60,32",
+    "stroke_width": 4.5,
+    "mark_share": 0.62,
+    "supersample": 8,
+    "origin": "The Seiche wave mark: the blue wave of seiche-color.png, drawn from the same 64 unit path, on a square, non-transparent tile in the mark's own dark background colour, scaled to fit inside Microsoft's 70 percent logo limit."
+  },
+  "fragments": {
+    "Observation": {
+      "id": ["string", "Series ID", "The Seiche identifier of the series."],
+      "label": ["string", "Label", "The series name as Seiche labels it."],
+      "semantic_role": ["string", "Role", "The role of the series, such as a policy target, an overnight benchmark or a sovereign yield."],
+      "availability": ["string", "Availability", "Whether a public observation is available, as AVAILABLE or UNAVAILABLE."],
+      "value": ["number?", "Value", "The latest observed value in the stated unit. It is empty when no public observation is available, which is not the same as zero."],
+      "unit": ["string", "Unit", "The unit of the value, such as percent or local currency millions."],
+      "asof": ["string?", "Observation Date", "The date the source attaches to the latest observation."],
+      "published_at": ["string?", "Published At", "When the publisher released the latest observation, or empty when that time is unknown."],
+      "knowledge_time": ["string?", "Captured At", "When Seiche first stored the latest observation."],
+      "cadence": ["string", "Cadence", "The native publication cadence as an ISO 8601 duration, such as P1D for daily."],
+      "expected_next_update": ["string?", "Expected Next Update", "The next expected publication time, or a note on the publication clock when that time is not known."],
+      "status": ["string", "Freshness", "The freshness of the latest observation, such as FRESH, AGING, STALE, DEAD, UNKNOWN or UNAVAILABLE."],
+      "confidence": ["string", "Confidence", "How firmly the observation clock is established, such as high, reduced or unavailable."],
+      "source": ["string", "Source", "The Seiche identifier of the source."],
+      "source_url": ["string", "Source URL", "The address of the publisher page for the source."],
+      "redistribution_status": ["string", "Redistribution", "The reuse status recorded for the source."],
+      "revision_status": ["string?", "Revision Status", "Whether the latest value is verified, estimated or revised."],
+      "change_1_observation": ["number?", "Change Since Previous", "The change from the previous observation, in the change unit."],
+      "change_unit": ["string", "Change Unit", "The unit of the change fields, such as basis points."],
+      "percentile_3y": ["number?", "Three Year Percentile", "Where the latest value sits within its own three year history, from 0 to 100. It describes past values only and is not a forecast."],
+      "explanation": ["string", "Explanation", "A short description of what the series measures."]
+    },
+    "Provenance": {
+      "source": ["string", "Source", "The Seiche identifier of the source."],
+      "publisher": ["string", "Publisher", "The official publisher of the source."],
+      "source_url": ["string", "Source URL", "The address of the publisher page for the source."],
+      "terms_url": ["string?", "Terms URL", "The address of the publisher terms of use, or empty when none is recorded."],
+      "attribution": ["string", "Attribution", "The attribution text the publisher asks for."],
+      "redistribution_status": ["string", "Redistribution", "The reuse status recorded for the source."],
+      "cadence": ["string", "Cadence", "The native publication cadence as an ISO 8601 duration."],
+      "asof": ["string?", "Observation Date", "The latest observation date from the source."],
+      "published_at": ["string?", "Published At", "When the publisher released the latest observation, or empty when that time is unknown."],
+      "fetched_at": ["string?", "Fetched At", "When Seiche last fetched the source."],
+      "staleness": ["string", "Freshness", "The freshness of the source, such as fresh, aging, stale, dead or unknown."],
+      "instruments": ["integer", "Series", "The number of series from this source in the response."]
+    },
+    "Envelope": {
+      "schema": ["string", "Schema", "The name and version of the Seiche response format."],
+      "generated_at": ["string", "Generated At", "When Seiche assembled this response, in UTC."]
+    },
+    "Coverage": {
+      "available": ["integer", "Available", "The number of declared series with an available observation."],
+      "current": ["integer", "Current", "The number of series whose latest observation is current."],
+      "declared": ["integer", "Declared", "The number of declared series."],
+      "complete": ["boolean", "Complete", "True only when every declared series has an available observation."]
+    },
+    "DomainRow": {
+      "id": ["string", "Domain", "The domain identifier, such as money_markets, forex or capital_markets."],
+      "status": ["string", "Domain Status", "The evidence status of the domain, such as observed, derived, restricted or unavailable."],
+      "as_of": ["string?", "Evidence Date", "The latest evidence date for the domain."],
+      "reading": ["string?", "Reading", "A plain language note for the domain, or empty when none is given."]
+    }
+  },
+  "operations": [
+    {
+      "operationId": "ListRateSeries",
+      "method": "get",
+      "path": "/api/v2/rates",
+      "summary": "List official rate series",
+      "description": "Lists the official rate series that Seiche stores, grouped by market. Each series carries its identifier, unit, cadence, latest value and observation date, publication and capture times, freshness status, publisher and source page. The series identifiers are accepted by the rate series history operation.",
+      "visibility": "important",
+      "parameters": [],
+      "errors": {
+        "422": "The request carried a query parameter, which this operation does not accept.",
+        "429": "Seiche limited requests from this caller address. The Retry-After header gives the wait in seconds."
+      },
+      "sample": "/api/v2/rates",
+      "response": {
+        "description": "The catalog of stored official rate series.",
+        "fields": {
+          "@include": ["Envelope"],
+          "status": ["string", "Status", "The overall status Seiche reports for the catalog, such as ok or partial."],
+          "context_only": ["boolean", "Context Only", "True when the response is reference context that carries no execution authority."],
+          "totals": ["object", "Totals", "Counts of markets, series, stored observations and sources in the catalog.", {
+            "markets": ["integer", "Markets", "The number of markets with stored series."],
+            "instruments": ["integer", "Series", "The number of stored series."],
+            "observations": ["integer", "Observations", "The number of distinct stored publisher dates across all series."],
+            "sources": ["integer", "Sources", "The number of sources behind the stored series."]
+          }],
+          "counting_rule": ["string", "Counting Rule", "How Seiche counts observations in the totals."],
+          "families": ["object[]", "Families", "The series grouped by family, such as policy rates, overnight rates or government curves.", {
+            "family": ["string", "Family ID", "The identifier of the series family."],
+            "label": ["string", "Family", "The name of the series family."],
+            "instruments": ["integer", "Series", "The number of stored series in the family."],
+            "observations": ["integer", "Observations", "The number of stored observations in the family."],
+            "markets": ["string[]", "Markets", "The market identifiers that have series in the family."]
+          }],
+          "markets": ["object[]", "Markets", "The markets with stored series, each with its list of series.", {
+            "market_id": ["string", "Market ID", "The Seiche market identifier, such as US-USD."],
+            "currency": ["string", "Currency", "The ISO 4217 currency code of the market."],
+            "display_name": ["string", "Market", "The market name."],
+            "instruments": ["object[]", "Series", "The stored series for the market.", {
+              "instrument_id": ["string", "Series ID", "The Seiche identifier of the series, which the rate series history operation accepts."],
+              "label": ["string", "Label", "The series name as Seiche labels it."],
+              "family": ["string", "Family", "The identifier of the series family."],
+              "semantic_role": ["string", "Role", "The role of the series, such as a policy target, an overnight benchmark or a sovereign yield."],
+              "tenor": ["string?", "Tenor", "The tenor of the series, such as 10Y, or empty when the series has no tenor."],
+              "unit": ["string", "Unit", "The unit of the values."],
+              "cadence": ["string", "Cadence", "The native publication cadence as an ISO 8601 duration, such as P1D for daily."],
+              "source": ["string", "Source", "The Seiche identifier of the source."],
+              "publisher": ["string", "Publisher", "The official publisher of the series."],
+              "first_observation": ["string", "First Observation", "The date of the first stored observation."],
+              "last_observation": ["string", "Last Observation", "The date of the latest stored observation."],
+              "observations": ["integer", "Observations", "The number of stored observations."],
+              "value": ["number?", "Latest Value", "The latest stored value in the stated unit, or empty when none is available."],
+              "asof": ["string?", "Observation Date", "The date of the latest stored value."],
+              "published_at": ["string?", "Published At", "When the publisher released the latest value, or empty when that time is unknown."],
+              "knowledge_time": ["string?", "Captured At", "When Seiche first stored the latest value."],
+              "status": ["string", "Freshness", "The freshness of the latest value, such as FRESH, AGING, STALE, DEAD or UNKNOWN."],
+              "revision_status": ["string?", "Revision Status", "Whether the latest value is verified, estimated or revised."],
+              "redistribution_status": ["string", "Redistribution", "The reuse status recorded for the source."],
+              "source_url": ["string", "Source URL", "The address of the publisher page for the series."]
+            }],
+            "declared_without_observations": ["integer", "Declared Without Data", "The number of declared series that have no stored observation yet."]
+          }],
+          "provenance": ["object[]", "Provenance", "One row per source with its publisher, terms, attribution and clocks.", {"@include": ["Provenance"]}],
+          "caveats": ["string[]", "Caveats", "Limits that apply to every value in the response."]
+        }
+      }
+    },
+    {
+      "operationId": "GetRateSeries",
+      "method": "get",
+      "path": "/api/v2/rates/series/{instrument_id}",
+      "summary": "Get the dated history of a rate series",
+      "description": "Returns one official rate series with its latest observation, source, separate clocks and freshness status, followed by its dated observations for the requested number of calendar days. Missing dates are not filled, and percentiles describe past values only.",
+      "visibility": "important",
+      "parameters": [
+        {
+          "name": "instrument_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9._]{1,96}$",
+          "x-ms-summary": "Series ID",
+          "description": "The Seiche identifier of an official rate series, such as US.TREASURY.PAR_YIELD_10Y, as returned in the rate series list.",
+          "x-ms-visibility": "important"
+        },
+        {
+          "name": "days",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20000,
+          "default": 400,
+          "x-ms-summary": "Days",
+          "description": "The number of calendar days of history to return, counted back from the latest stored observation, from 1 to 20000. The service default is 400.",
+          "x-ms-visibility": "advanced"
+        }
+      ],
+      "errors": {
+        "422": "The series identifier is unknown or not public, or a parameter is out of range.",
+        "429": "Seiche limited requests from this caller address. The Retry-After header gives the wait in seconds."
+      },
+      "sample": "/api/v2/rates/series/US.TREASURY.PAR_YIELD_10Y?days=30",
+      "response": {
+        "description": "One rate series with its dated history.",
+        "fields": {
+          "@include": ["Envelope"],
+          "status": ["string", "Status", "The overall status Seiche reports for the series, such as ok or partial."],
+          "context_only": ["boolean", "Context Only", "True when the response is reference context that carries no execution authority."],
+          "instrument": ["object", "Series", "The series with its latest observation, source, clocks and freshness.", {
+            "@include": ["Observation"],
+            "market_id": ["string", "Market ID", "The Seiche market identifier, such as US-USD."],
+            "currency": ["string", "Currency", "The ISO 4217 currency code of the market."],
+            "publisher": ["string", "Publisher", "The official publisher of the series."],
+            "family": ["string", "Family", "The identifier of the series family."],
+            "tenor": ["string?", "Tenor", "The tenor of the series, such as 10Y, or empty when the series has no tenor."],
+            "attribution": ["string", "Attribution", "The attribution text the publisher asks for."],
+            "terms_url": ["string?", "Terms URL", "The address of the publisher terms of use, or empty when none is recorded."]
+          }],
+          "observation_unit": ["string", "Observation Unit", "The unit of the values in the observations list."],
+          "observations": {
+            "type": "array",
+            "x-ms-summary": "Observations",
+            "description": "The dated observations in the window, oldest first. Each entry is a pair of the observation date and the value in the observation unit.",
+            "items": {
+              "type": "array",
+              "x-ms-summary": "Observation",
+              "description": "One observation as a pair of the observation date and the value.",
+              "items": {
+                "x-ms-summary": "Date or Value",
+                "description": "The observation date as YYYY-MM-DD, or the observed value."
+              }
+            }
+          },
+          "window": ["object", "Window", "The calendar window that the observations cover.", {
+            "days": ["integer", "Days", "The requested number of calendar days."],
+            "from": ["string?", "From", "The first date in the window."],
+            "through": ["string?", "Through", "The last date in the window, which is the date of the latest stored observation."],
+            "observations": ["integer", "Observations", "The number of observations returned in the window."],
+            "stored_observations": ["integer", "Stored Observations", "The number of observations Seiche stores for the series."],
+            "first_stored": ["string?", "First Stored", "The date of the first stored observation."],
+            "rule": ["string", "Rule", "How the window is measured."]
+          }],
+          "revisions": ["object", "Revisions", "Counts of revised and provisional points in the window.", {
+            "revised_points_in_window": ["integer", "Revised Points", "The number of points in the window that the publisher revised."],
+            "provisional_points_in_window": ["integer", "Provisional Points", "The number of provisional points in the window."]
+          }],
+          "provenance": ["object[]", "Provenance", "One row per source with its publisher, terms, attribution and clocks.", {"@include": ["Provenance"]}],
+          "caveats": ["string[]", "Caveats", "Limits that apply to every value in the response."]
+        }
+      }
+    },
+    {
+      "operationId": "GetFundingConditions",
+      "method": "get",
+      "path": "/api/v2/rates/funding-conditions",
+      "summary": "Compare overnight funding conditions across markets",
+      "description": "Returns each market's overnight benchmark beside its policy anchor, floor and ceiling, with the spread to the policy anchor, the position inside the policy corridor and the reason for any unavailable value. Levels in different currencies are shown side by side and never ranked.",
+      "visibility": "important",
+      "parameters": [
+        {
+          "name": "markets",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^ *[A-Za-z0-9]+-[A-Za-z]{3}( *, *[A-Za-z0-9]+-[A-Za-z]{3}){0,19} *$",
+          "x-ms-summary": "Markets",
+          "description": "Comma separated market identifiers, such as US-USD,EA-EUR, up to 20 markets. When it is empty, the default set of overnight funding markets is returned.",
+          "x-ms-visibility": "important"
+        },
+        {
+          "name": "window_days",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "minimum": 250,
+          "maximum": 7300,
+          "default": 1095,
+          "x-ms-summary": "Window Days",
+          "description": "The calendar window in days for own-history percentiles, from 250 to 7300. The service default is 1095.",
+          "x-ms-visibility": "advanced"
+        }
+      ],
+      "errors": {
+        "422": "A market identifier is unknown or a parameter is out of range.",
+        "429": "Seiche limited requests from this caller address. The Retry-After header gives the wait in seconds."
+      },
+      "sample": "/api/v2/rates/funding-conditions",
+      "response": {
+        "description": "Overnight funding conditions by market.",
+        "fields": {
+          "@include": ["Envelope"],
+          "status": ["string", "Status", "The overall status Seiche reports, such as ok, or partial when some markets lack evidence."],
+          "context_only": ["boolean", "Context Only", "True when the response is reference context that carries no execution authority."],
+          "asof": ["string?", "Observation Date", "The latest observation date across the returned markets."],
+          "window_days": ["integer", "Window Days", "The calendar window in days used for own-history percentiles."],
+          "formulas": ["object", "Formulas", "How each derived field is calculated.", {
+            "spread_to_policy_bp": ["string", "Spread To Policy", "How the spread to the policy anchor is calculated."],
+            "corridor_position": ["string", "Corridor Position", "How the position inside the policy corridor is calculated."],
+            "dispersion_width_bp": ["string", "Dispersion Width", "How the dispersion width of the benchmark is calculated."],
+            "percentile": ["string", "Percentile", "How the own-history percentile is calculated."]
+          }],
+          "markets": ["object[]", "Markets", "One row per market, shown side by side and never ranked.", {
+            "market_id": ["string", "Market ID", "The Seiche market identifier, such as US-USD."],
+            "currency": ["string", "Currency", "The ISO 4217 currency code of the market."],
+            "display_name": ["string", "Market", "The market name."],
+            "status": ["string", "Market Status", "The evidence status of the row, such as ok, partial, stale, unknown or unavailable."],
+            "policy_regime": ["string", "Policy Regime", "How the central bank steers overnight rates, such as floor, corridor or tiered."],
+            "overnight": ["object?", "Overnight Benchmark", "The overnight benchmark observation, or empty when no public benchmark is available.", {"@include": ["Observation"]}],
+            "policy_anchor": ["object?", "Policy Anchor", "The policy rate that the benchmark is compared with, or empty when none is declared.", {"@include": ["Observation"]}],
+            "policy_floor": ["object?", "Policy Floor", "The floor of the policy corridor, or empty when none is declared.", {"@include": ["Observation"]}],
+            "policy_ceiling": ["object?", "Policy Ceiling", "The ceiling of the policy corridor, or empty when none is declared.", {"@include": ["Observation"]}],
+            "spread_to_policy": ["object", "Spread To Policy", "The overnight benchmark minus the policy anchor on a date both share.", {
+              "value_bp": ["number?", "Spread (bp)", "The spread in basis points, or empty when it is unavailable or unaligned."],
+              "asof": ["string?", "Spread Date", "The observation date that both legs share."],
+              "status": ["string", "Spread Status", "The status of the spread, such as dated, unaligned or unavailable."],
+              "legs": ["string[]", "Legs", "The series identifiers of the legs."],
+              "percentile": ["object?", "Own History", "Where the spread sits in its own history inside the window, or empty when unavailable.", {
+                "status": ["string", "History Status", "Whether the window holds enough history, such as ok or insufficient_history."],
+                "percentile": ["number?", "Percentile", "Where the latest spread sits in its own history, from 0 to 100. It describes past values only and is not a forecast."],
+                "robust_z": ["number?", "Robust Z", "The robust z score of the latest spread against its own history."],
+                "window_days": ["integer", "Window Days", "The calendar window in days."]
+              }],
+              "reason": ["string?", "Reason", "Why the spread is unavailable or unaligned, or empty when it is dated."]
+            }],
+            "corridor": ["object", "Corridor", "Where the benchmark sits between the policy floor and ceiling.", {
+              "position": ["number?", "Position", "The position in the corridor, where 0 is the floor and 1 is the ceiling. It is empty when unavailable."],
+              "width_bp": ["number?", "Width (bp)", "The corridor width in basis points."],
+              "asof": ["string?", "Corridor Date", "The observation date that the benchmark, floor and ceiling share."],
+              "status": ["string", "Corridor Status", "The status of the corridor position, such as dated or unavailable."],
+              "reason": ["string?", "Reason", "Why the corridor position is unavailable, or empty when it is dated."]
+            }],
+            "known_gaps": ["string[]", "Known Gaps", "Evidence that is missing or restricted for the market."]
+          }],
+          "reading_rule": ["string", "Reading Rule", "How the rows are meant to be read."],
+          "provenance": ["object[]", "Provenance", "One row per source with its publisher, terms, attribution and clocks.", {"@include": ["Provenance"]}],
+          "caveats": ["string[]", "Caveats", "Limits that apply to every value in the response."]
+        }
+      }
+    },
+    {
+      "operationId": "ListSpreads",
+      "method": "get",
+      "path": "/api/v2/rates/spreads",
+      "summary": "List defined rate spreads",
+      "description": "Returns each defined government curve slope and issuer spread with its latest value in basis points and where that value sits in its own history inside the stated window. The own-history percentile describes past values only and is not a forecast.",
+      "visibility": "important",
+      "parameters": [
+        {
+          "name": "window_days",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "minimum": 250,
+          "maximum": 7300,
+          "default": 1095,
+          "x-ms-summary": "Window Days",
+          "description": "The calendar window in days for own-history percentiles, from 250 to 7300. The service default is 1095.",
+          "x-ms-visibility": "advanced"
+        }
+      ],
+      "errors": {
+        "422": "A parameter is out of range or not accepted.",
+        "429": "Seiche limited requests from this caller address. The Retry-After header gives the wait in seconds."
+      },
+      "sample": "/api/v2/rates/spreads",
+      "response": {
+        "description": "The defined spreads with their latest values.",
+        "fields": {
+          "@include": ["Envelope"],
+          "status": ["string", "Status", "The overall status Seiche reports for the spreads, such as ok or partial."],
+          "context_only": ["boolean", "Context Only", "True when the response is reference context that carries no execution authority."],
+          "spreads": ["object[]", "Spreads", "The defined curve slopes and issuer spreads.", {
+            "spread_id": ["string", "Spread ID", "The Seiche identifier of the spread."],
+            "label": ["string", "Label", "The spread name."],
+            "market_id": ["string", "Market ID", "The Seiche market identifier, such as US-USD."],
+            "kind": ["string", "Kind", "The kind of spread, such as curve_slope or issuer_sample_spread."],
+            "unit": ["string", "Unit", "The unit of the spread values."],
+            "formula": ["string", "Formula", "How the spread is calculated from its legs."],
+            "latest": ["object", "Latest", "The latest spread value.", {
+              "value_bp": ["number?", "Value (bp)", "The latest spread in basis points, or empty when it is unavailable."],
+              "asof": ["string?", "Observation Date", "The observation date that the legs share."],
+              "status": ["string", "Freshness", "The freshness of the latest value."]
+            }],
+            "regime": ["object", "Own History", "Where the latest value sits in its own history inside the window.", {
+              "status": ["string", "History Status", "Whether the window holds enough history, such as ok or insufficient_history."],
+              "window_days": ["integer", "Window Days", "The calendar window in days."],
+              "percentile": ["number?", "Percentile", "Where the latest value sits in its own history, from 0 to 100. It describes past values only and is not a forecast."],
+              "robust_z": ["number?", "Robust Z", "The robust z score of the latest value against its own history."],
+              "window": ["object", "Window", "The dates and the count of observations used.", {
+                "from": ["string?", "From", "The first date used."],
+                "through": ["string?", "Through", "The last date used."],
+                "observations": ["integer", "Observations", "The number of observations used."]
+              }]
+            }]
+          }],
+          "regime_formula": ["string", "Percentile Formula", "How the own-history percentile is calculated."],
+          "provenance": ["object[]", "Provenance", "One row per source with its publisher, terms, attribution and clocks.", {"@include": ["Provenance"]}],
+          "caveats": ["string[]", "Caveats", "Limits that apply to every value in the response."]
+        }
+      }
+    },
+    {
+      "operationId": "GetIndiaFunding",
+      "method": "get",
+      "path": "/api/v2/india-funding",
+      "summary": "Get India funding and liquidity evidence",
+      "description": "Returns dated Reserve Bank of India policy, money market, liquidity and government securities evidence, with the benchmark yield curve, curve spreads, a net liquidity summary, coverage counts and the series that are restricted or unavailable. Restricted or unavailable series are listed by name and never reported as zero.",
+      "visibility": "important",
+      "parameters": [],
+      "errors": {
+        "422": "The request carried a query parameter, which this operation does not accept.",
+        "429": "Seiche limited requests from this caller address. The Retry-After header gives the wait in seconds."
+      },
+      "sample": "/api/v2/india-funding",
+      "response": {
+        "description": "India funding, liquidity and government securities evidence.",
+        "fields": {
+          "@include": ["Envelope"],
+          "market_id": ["string", "Market ID", "The Seiche market identifier, IN-INR."],
+          "asof": ["string?", "Observation Date", "The latest observation date in the response."],
+          "status": ["string", "Status", "The overall status Seiche reports, such as ok, or partial when some series lack evidence."],
+          "context_only": ["boolean", "Context Only", "True when the response is reference context that carries no execution authority."],
+          "historically_validated": ["boolean", "Historically Validated", "Whether Seiche has historically validated this evidence as a signal."],
+          "headline": ["string", "Headline", "A short description of the latest curve movement."],
+          "coverage": ["object", "Coverage", "How many declared series are available and current.", {"@include": ["Coverage"]}],
+          "sections": ["object[]", "Sections", "The evidence grouped into policy, money market, liquidity and bond auction sections.", {
+            "id": ["string", "Section", "The section identifier, such as policy or liquidity."],
+            "metrics": ["object[]", "Metrics", "The series in the section.", {
+              "@include": ["Observation"],
+              "security": ["string?", "Security", "The government security behind the value, when the series names one."]
+            }]
+          }],
+          "liquidity_summary": ["object", "Liquidity Summary", "Net liquidity operations of the Reserve Bank of India on the latest date.", {
+            "status": ["string", "Liquidity Status", "The freshness of the liquidity evidence."],
+            "asof": ["string?", "Observation Date", "The date of the liquidity evidence."],
+            "net_injection_crore": ["number?", "Net Injection (INR Crore)", "The net liquidity injected, in crore rupees."],
+            "net_absorption_crore": ["number?", "Net Absorption (INR Crore)", "The net liquidity absorbed, in crore rupees."],
+            "direction": ["string", "Direction", "Whether the latest operations were a net injection or a net absorption."]
+          }],
+          "curve": ["object", "Benchmark Curve", "Government securities benchmark yields by tenor.", {
+            "kind": ["string", "Curve Kind", "The kind of curve, such as benchmark_ytm."],
+            "nodes": ["object[]", "Nodes", "One benchmark yield per tenor.", {
+              "@include": ["Observation"],
+              "tenor_years": ["number", "Tenor Years", "The tenor in years."],
+              "security": ["string?", "Security", "The government security behind the yield."]
+            }],
+            "interpolated": ["boolean", "Interpolated", "Whether any tenor was interpolated. Missing tenors are not filled."],
+            "fixed_tenor_status": ["string", "Fixed Tenor Status", "Whether a daily fixed tenor curve is available."],
+            "fixed_tenor_reason": ["string", "Fixed Tenor Reason", "Why a daily fixed tenor curve is or is not available."]
+          }],
+          "spreads": ["object[]", "Curve Spreads", "The spreads between benchmark tenors, such as 2s10s.", {
+            "id": ["string", "Spread ID", "The spread identifier, such as 2s10s."],
+            "short_tenor_years": ["integer", "Short Tenor Years", "The shorter tenor in years."],
+            "long_tenor_years": ["integer", "Long Tenor Years", "The longer tenor in years."],
+            "status": ["string", "Spread Status", "Whether the spread is available."],
+            "asof": ["string?", "Observation Date", "The observation date of the spread."],
+            "value_bp": ["number?", "Value (bp)", "The spread in basis points, or empty when it is unavailable."],
+            "change_bp": ["number?", "Change (bp)", "The change from the previous common observation, in basis points."],
+            "movement": ["string", "Movement", "The curve movement, such as bear steepening, or unavailable."],
+            "reason": ["string?", "Reason", "Why the spread is unavailable, or empty when it is available."]
+          }],
+          "policy_comparison": ["object", "Policy Comparison", "The overnight rate compared with the policy rate.", {
+            "status": ["string", "Comparison Status", "Whether the comparison is available."],
+            "value_bp": ["number?", "Value (bp)", "The overnight rate minus the policy rate in basis points, or empty when unavailable."],
+            "asof": ["string?", "Observation Date", "The observation date of the comparison."],
+            "interpretation": ["string", "Interpretation", "How the comparison is read and what it needs."]
+          }],
+          "missing_series": ["object[]", "Missing Series", "The series that are restricted or unavailable. A missing series is never reported as zero.", {
+            "id": ["string", "Series ID", "The Seiche identifier of the series."],
+            "status": ["string", "Missing Status", "Why the series is missing, such as RESTRICTED or UNAVAILABLE."]
+          }],
+          "caveats": ["string[]", "Caveats", "Limits that apply to every value in the response."],
+          "sources": ["object[]", "Sources", "The official source pages.", {
+            "title": ["string", "Title", "The name of the source page."],
+            "url": ["string", "URL", "The address of the source page."]
+          }]
+        }
+      }
+    },
+    {
+      "operationId": "ListCountryFunding",
+      "method": "get",
+      "path": "/api/v2/country-funding",
+      "summary": "List countries with funding references",
+      "description": "Returns the countries that have public funding references, with each country code, name and market identifier. The country codes are accepted by the country funding operation.",
+      "visibility": "advanced",
+      "parameters": [],
+      "errors": {
+        "422": "The request carried a query parameter, which this operation does not accept.",
+        "429": "Seiche limited requests from this caller address. The Retry-After header gives the wait in seconds."
+      },
+      "sample": "/api/v2/country-funding",
+      "response": {
+        "description": "The country funding coverage catalog.",
+        "fields": {
+          "schema": ["string", "Schema", "The name and version of the Seiche response format."],
+          "status": ["string", "Status", "The status of the catalog, which is structural."],
+          "context_only": ["boolean", "Context Only", "True when the response is reference context that carries no execution authority."],
+          "countries": ["object[]", "Countries", "The countries with public funding references.", {
+            "code": ["string", "Country Code", "The two letter country code, which the country funding operation accepts."],
+            "name": ["string", "Country", "The country name."],
+            "market_id": ["string", "Market ID", "The Seiche market identifier for the country."],
+            "funding_market_id": ["string", "Funding Market ID", "The market whose funding evidence applies, which countries in one currency area can share."],
+            "monetary_policy_scope": ["string", "Policy Scope", "The area that the monetary policy references cover."]
+          }],
+          "caveat": ["string", "Caveat", "A note on what the catalog does and does not contain."]
+        }
+      }
+    },
+    {
+      "operationId": "GetCountryFunding",
+      "method": "get",
+      "path": "/api/v2/country-funding/{country}",
+      "summary": "Get funding references for a country",
+      "description": "Returns dated policy, money market, liquidity and government bond references for one country, with coverage counts, government curves, known gaps, caveats and sources. Missing or restricted evidence is reported as a gap, never as zero.",
+      "visibility": "important",
+      "parameters": [
+        {
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2,
+          "pattern": "^[A-Za-z]{2}$",
+          "x-ms-summary": "Country Code",
+          "description": "The two letter code of a country with funding references, such as JP or DE.",
+          "x-ms-visibility": "important",
+          "x-ms-dynamic-values": {
+            "operationId": "ListCountryFunding",
+            "parameters": {},
+            "value-collection": "countries",
+            "value-path": "code",
+            "value-title": "name"
+          }
+        }
+      ],
+      "errors": {
+        "422": "The country is not supported or the request carried a query parameter.",
+        "429": "Seiche limited requests from this caller address. The Retry-After header gives the wait in seconds."
+      },
+      "sample": "/api/v2/country-funding/JP",
+      "unsampled": {
+        "known_gaps[]": "Japan had no known gaps on 29 Nov 2026, so the live array was empty. Seiche 0.16.18 country_funding.py fills it with sentences (strings)."
+      },
+      "response": {
+        "description": "Funding references for one country.",
+        "fields": {
+          "@include": ["Envelope"],
+          "country": ["string", "Country Code", "The two letter country code."],
+          "country_name": ["string", "Country", "The country name."],
+          "market_id": ["string", "Market ID", "The Seiche market identifier for the country."],
+          "funding_market_id": ["string", "Funding Market ID", "The market whose funding evidence applies."],
+          "monetary_area_id": ["string", "Monetary Area", "The monetary area of the country."],
+          "currency": ["string", "Currency", "The ISO 4217 currency code."],
+          "asof": ["string?", "Observation Date", "The latest observation date in the response."],
+          "status": ["string", "Status", "The overall status Seiche reports, such as ok, or partial when some series lack evidence."],
+          "context_only": ["boolean", "Context Only", "True when the response is reference context that carries no execution authority."],
+          "historically_validated": ["boolean", "Historically Validated", "Whether Seiche has historically validated this evidence as a signal."],
+          "headline": ["string", "Headline", "A short description of the references."],
+          "coverage": ["object", "Coverage", "How many declared series are available and current.", {"@include": ["Coverage"]}],
+          "sections": ["object[]", "Sections", "The evidence grouped into policy, money market and liquidity sections.", {
+            "id": ["string", "Section", "The section identifier, such as policy or liquidity."],
+            "scope": ["string", "Scope", "The area that the section covers."],
+            "metrics": ["object[]", "Metrics", "The series in the section.", {"@include": ["Observation"]}]
+          }],
+          "curves": ["object[]", "Government Curves", "Government bond yield curves for the country.", {
+            "id": ["string", "Curve ID", "The curve identifier."],
+            "kind": ["string", "Curve Kind", "The kind of curve, such as constant_maturity_yield."],
+            "cadence": ["string", "Cadence", "The native publication cadence as an ISO 8601 duration."],
+            "methodology": ["string", "Methodology", "How the publisher builds the curve."],
+            "complete_curve": ["boolean", "Complete Curve", "True only when every declared tenor has an observation."],
+            "nodes": ["object[]", "Nodes", "One yield per tenor.", {
+              "@include": ["Observation"],
+              "tenor_years": ["number", "Tenor Years", "The tenor in years."]
+            }],
+            "source": ["object", "Curve Source", "The publisher and reuse terms of the curve.", {
+              "publisher": ["string", "Publisher", "The official publisher of the curve."],
+              "source_url": ["string", "Source URL", "The address of the publisher page."],
+              "rights_url": ["string", "Rights URL", "The address of the publisher reuse terms."],
+              "terms": ["string", "Terms", "The reuse terms that apply."]
+            }]
+          }],
+          "known_gaps": ["string[]", "Known Gaps", "Evidence that is missing or restricted for the country."],
+          "caveats": ["string[]", "Caveats", "Limits that apply to every value in the response."],
+          "sources": ["object[]", "Sources", "The official sources used.", {
+            "publisher": ["string", "Publisher", "The official publisher."],
+            "source_url": ["string", "Source URL", "The address of the publisher page."],
+            "rights_url": ["string", "Rights URL", "The address of the publisher reuse terms, when recorded."],
+            "terms": ["string", "Terms", "The reuse terms that apply, when recorded."]
+          }]
+        }
+      }
+    },
+    {
+      "operationId": "GetGiftCityContext",
+      "method": "get",
+      "path": "/api/v2/gift-city",
+      "summary": "Get GIFT City funding and FX context",
+      "description": "Returns dated overnight funding rows for the Indian rupee, the US dollar and the UAE dirham, reference FX rows from the European Central Bank and the Central Bank of the UAE, and weekly gold futures positioning. Reference FX rates are reference rates, not executable quotes.",
+      "visibility": "important",
+      "parameters": [],
+      "errors": {
+        "422": "The request carried a query parameter, which this operation does not accept.",
+        "429": "Seiche limited requests from this caller address. The Retry-After header gives the wait in seconds."
+      },
+      "sample": "/api/v2/gift-city",
+      "response": {
+        "description": "Dated India and UAE funding, reference FX and gold positioning context.",
+        "fields": {
+          "@include": ["Envelope"],
+          "context_only": ["boolean", "Context Only", "True when the response is reference context that carries no execution authority."],
+          "status": ["string", "Status", "The overall status Seiche reports, such as ok, or partial when some rows lack evidence."],
+          "funding": ["object[]", "Funding", "Overnight funding rows for the Indian rupee, the US dollar and the UAE dirham.", {
+            "currency": ["string", "Currency", "The ISO 4217 currency code."],
+            "label": ["string", "Label", "The name of the funding row."],
+            "instrument": ["string", "Benchmark", "The benchmark name, such as SOFR_MEDIAN or DONIA."],
+            "value": ["number?", "Value", "The latest value in the stated unit, or empty when it is unavailable."],
+            "unit": ["string", "Unit", "The unit of the value."],
+            "as_of": ["string?", "Observation Date", "The observation date of the value."],
+            "status": ["string", "Freshness", "The freshness of the value."],
+            "source": ["string", "Source", "The source of the value."],
+            "source_url": ["string", "Source URL", "The address of the publisher page."],
+            "reason": ["string?", "Reason", "Why the row is unavailable, or empty when it is available."],
+            "reference_only": ["boolean", "Reference Only", "True when the publisher offers the value for reference use only."]
+          }],
+          "forex": ["object", "Reference FX", "Reference FX rows from the European Central Bank and the Central Bank of the UAE. They are reference rates, not executable quotes.", {
+            "rows": ["object[]", "Rows", "One row per currency pair.", {
+              "pair": ["string", "Pair", "The currency pair, such as USD/INR."],
+              "base_currency": ["string", "Base Currency", "The base currency code."],
+              "quote_currency": ["string", "Quote Currency", "The quote currency code."],
+              "provider": ["string", "Provider", "The reference provider, such as ecb or cbuae."],
+              "value": ["number?", "Rate", "Quote currency units per one base currency unit. It is a reference rate, not an executable quote."],
+              "unit": ["string", "Unit", "The unit of the rate."],
+              "as_of": ["string?", "Observation Date", "The observation date of the rate."],
+              "status": ["string", "Freshness", "The freshness of the rate."],
+              "evidence_status": ["string", "Evidence Status", "Whether the rate is observed from a publisher or derived by Seiche as a cross rate."],
+              "age_days": ["integer?", "Age Days", "The age of the rate in days."],
+              "reason": ["string?", "Reason", "Why the row is unavailable, or empty when it is available."],
+              "source_url": ["string", "Source URL", "The address of the publisher page."],
+              "reference_only": ["boolean", "Reference Only", "True when the publisher offers the rate for reference use only."]
+            }],
+            "reference_only": ["boolean", "Reference Only", "True because the FX rows are reference rates."],
+            "quote_convention": ["string", "Quote Convention", "How the rates are quoted."]
+          }],
+          "gold": ["object", "Gold", "Weekly gold futures positioning context.", {
+            "positioning": ["object", "Positioning", "Weekly futures positioning for the COMEX gold contract from the CFTC.", {
+              "status": ["string", "Freshness", "The freshness of the positioning data."],
+              "as_of": ["string?", "Observation Date", "The report date of the positioning data."],
+              "contract": ["string", "Contract", "The futures contract name."],
+              "boundary": ["string", "Boundary", "What the positioning data does and does not show."],
+              "open_interest_contracts": ["integer?", "Open Interest", "Open interest in contracts."],
+              "managed_money_net_contracts": ["integer?", "Managed Money Net", "The net position of managed money traders in contracts."],
+              "producer_net_contracts": ["integer?", "Producer Net", "The net position of producers and merchants in contracts."],
+              "source_url": ["string", "Source URL", "The address of the publisher page."]
+            }],
+            "notes": ["string[]", "Notes", "Notes on how the gold context is meant to be used."]
+          }],
+          "sources": ["object[]", "Sources", "The official source pages.", {
+            "title": ["string", "Title", "The name of the source page."],
+            "url": ["string", "URL", "The address of the source page."]
+          }],
+          "methodology": ["string[]", "Methodology", "How the rows are assembled and kept separate."],
+          "eligibility": ["object", "Eligibility", "Whether the context may be used for execution or scoring.", {
+            "execution": ["boolean", "Execution", "Whether the context may be used for execution."],
+            "scoring": ["boolean", "Scoring", "Whether the context may enter a score."]
+          }]
+        }
+      }
+    },
+    {
+      "operationId": "GetWorldMarkets",
+      "method": "get",
+      "path": "/api/v2/world-markets",
+      "summary": "Get world markets context",
+      "description": "Returns a bounded projection of money market, FX, capital market and China macro context, with its clocks, citation, coverage and evidence boundaries. One section or all sections can be returned; chart histories are never included, and coverage is curated and partial.",
+      "visibility": "important",
+      "parameters": [
+        {
+          "name": "section",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "default": "summary",
+          "enum": ["summary", "money_markets", "forex", "capital_markets", "china_macro", "sources", "methodology", "all"],
+          "x-ms-enum-values": [
+            {"value": "summary", "displayName": "Summary"},
+            {"value": "money_markets", "displayName": "Money markets"},
+            {"value": "forex", "displayName": "FX"},
+            {"value": "capital_markets", "displayName": "Capital markets"},
+            {"value": "china_macro", "displayName": "China macro catalog"},
+            {"value": "sources", "displayName": "Source registry"},
+            {"value": "methodology", "displayName": "Methodology"},
+            {"value": "all", "displayName": "All sections"}
+          ],
+          "x-ms-summary": "Section",
+          "description": "The section to return: the summary, one domain, the China macro catalog, the source registry, the methodology or all sections.",
+          "x-ms-visibility": "important"
+        }
+      ],
+      "errors": {
+        "422": "The section is not one of the accepted values.",
+        "503": "The completed world markets snapshot is not available yet."
+      },
+      "sample": "/api/v2/world-markets?section=summary",
+      "unsampled": {
+        "money_markets": "Returned only for the money_markets or all sections. Seiche 0.16.18 markets/world.py returns a domain object here.",
+        "forex": "Returned only for the forex or all sections. Seiche 0.16.18 markets/world.py returns a domain object here.",
+        "capital_markets": "Returned only for the capital_markets or all sections. Seiche 0.16.18 markets/world.py returns a domain object here.",
+        "china_macro": "Returned only for the china_macro or all sections. The OpenAPI 3.1 spec declares it as an object.",
+        "sources": "Returned only for the sources or all sections. Seiche 0.16.18 markets/world.py returns a list of registry objects here.",
+        "methodology": "Returned only for the methodology or all sections. Seiche 0.16.18 markets/world.py returns an object here."
+      },
+      "response": {
+        "description": "Bounded world markets context.",
+        "fields": {
+          "ok": ["boolean", "OK", "True when Seiche read a completed snapshot."],
+          "schema": ["string", "Schema", "The name and version of the Seiche response format."],
+          "generated_at": ["string?", "Generated At", "When Seiche completed the snapshot behind this response, in UTC."],
+          "status": ["string", "Status", "The evidence class of the response, such as observed, derived, structural, restricted or unavailable."],
+          "selection": ["string", "Section", "The section returned."],
+          "as_of": ["string?", "Evidence Date", "The latest evidence date in the response."],
+          "context_only": ["boolean", "Context Only", "True when the response is reference context that carries no execution authority."],
+          "chart_history_included": ["boolean", "Chart History Included", "Whether chart histories are included, which they are not."],
+          "clocks": ["object", "Clocks", "The separate clocks behind the response.", {
+            "snapshot_generated_at": ["string?", "Snapshot Generated At", "When the snapshot behind the response was completed."],
+            "evaluation_at": ["string?", "Evaluated At", "When Seiche evaluated the response."],
+            "latest_domain_as_of": ["string?", "Latest Domain Date", "The latest evidence date across the domains."],
+            "selected_evidence_as_of": ["string?", "Selected Evidence Date", "The evidence date for the returned section."],
+            "domains": ["object", "Domain Dates", "The latest evidence date for each domain.", {
+              "money_markets": ["string?", "Money Markets Date", "The latest money market evidence date."],
+              "forex": ["string?", "FX Date", "The latest FX evidence date."],
+              "capital_markets": ["string?", "Capital Markets Date", "The latest capital market evidence date."]
+            }]
+          }],
+          "citation": ["object", "Citation", "How to cite the response.", {
+            "publisher": ["string", "Publisher", "The publisher to cite."],
+            "title": ["string", "Title", "The title to cite."],
+            "canonical_url": ["string", "Canonical URL", "The page to cite."],
+            "topic_url": ["string", "Topic URL", "The page for the returned section."],
+            "api_url": ["string", "Data URL", "The address of this data response."],
+            "generated_at": ["string?", "Generated At", "When the cited snapshot was completed."],
+            "evidence_as_of": ["string?", "Evidence Date", "The evidence date to cite."]
+          }],
+          "scope": ["object", "Scope", "What the response covers and what it does not claim.", {
+            "coverage_claim": ["string", "Coverage Claim", "The coverage claim, which is curated and partial."],
+            "included": ["string[]", "Included", "The domains the projection includes."],
+            "not_claimed": ["string[]", "Not Claimed", "What the response does not claim to provide."]
+          }],
+          "coverage": ["object", "Coverage", "Domain coverage and evidence boundaries.", {
+            "available_domains": ["integer", "Available Domains", "The number of domains with available evidence."],
+            "declared_domains": ["integer", "Declared Domains", "The number of declared domains."],
+            "status_counts": ["object", "Status Counts", "The number of domains in each evidence status.", {
+              "observed": ["integer", "Observed", "The number of observed domains."],
+              "derived": ["integer", "Derived", "The number of derived domains."],
+              "structural": ["integer", "Structural", "The number of structural domains."],
+              "restricted": ["integer", "Restricted", "The number of restricted domains."],
+              "unavailable": ["integer", "Unavailable", "The number of unavailable domains."]
+            }],
+            "boundaries": ["object[]", "Boundaries", "Evidence that is included or intentionally left out, with the reason.", {
+              "status": ["string", "Boundary Status", "The evidence status of the boundary."],
+              "category": ["string", "Category", "The category of evidence the boundary covers."],
+              "included": ["boolean", "Included", "Whether the evidence is included."],
+              "reason": ["string", "Reason", "Why the boundary applies."]
+            }],
+            "domains": ["object[]", "Domains", "One row per domain with its status and date.", {"@include": ["DomainRow"]}]
+          }],
+          "status_definitions": ["object", "Status Definitions", "What each evidence status means.", {
+            "observed": ["string", "Observed", "What observed means."],
+            "derived": ["string", "Derived", "What derived means."],
+            "structural": ["string", "Structural", "What structural means."],
+            "restricted": ["string", "Restricted", "What restricted means."],
+            "unavailable": ["string", "Unavailable", "What unavailable means."]
+          }],
+          "disclaimer": ["string", "Disclaimer", "The research disclaimer that applies to the response."],
+          "summary": ["object", "Summary", "The domain summary, returned for the summary section.", {
+            "domains": ["object[]", "Domains", "One row per domain with its status and date.", {"@include": ["DomainRow"]}]
+          }],
+          "money_markets": ["object", "Money Markets", "The money market domain, returned for the money markets section or all sections."],
+          "forex": ["object", "FX", "The FX domain, returned for the FX section or all sections. FX values are reference rates, not executable quotes."],
+          "capital_markets": ["object", "Capital Markets", "The capital market domain, returned for the capital markets section or all sections."],
+          "china_macro": ["object", "China Macro", "The China macro catalog, returned for the China macro section or all sections. It is structural or restricted context, not live data."],
+          "sources": ["object[]", "Source Registry", "The official source registry, returned for the source registry section or all sections.", {}],
+          "methodology": ["object", "Methodology", "How the projection is built, returned for the methodology section or all sections."]
+        }
+      }
+    },
+    {
+      "operationId": "GetMoneyMarketAtlas",
+      "method": "get",
+      "path": "/api/v2/money-markets",
+      "summary": "Get the global money market atlas",
+      "description": "Returns every registered money market at its native publication frequency, with the overnight benchmark, policy anchor, policy relative spread, coverage counts and known gaps for each market. The response is large because it includes observation histories.",
+      "visibility": "advanced",
+      "parameters": [],
+      "errors": {},
+      "sample": "/api/v2/money-markets",
+      "response": {
+        "description": "The global money market atlas.",
+        "fields": {
+          "ok": ["boolean", "OK", "True when Seiche assembled the atlas."],
+          "@include": ["Envelope"],
+          "status": ["string", "Status", "The overall atlas status, such as PARTIAL when some markets lack current evidence."],
+          "plain_language": ["string", "Plain Language", "A plain language note on the atlas."],
+          "quant_read": ["string", "Quantitative Note", "A short quantitative note on the atlas."],
+          "countercase": ["string", "Countercase", "A reason the note may not hold."],
+          "coverage": ["object", "Coverage", "Counts of declared markets and benchmarks.", {
+            "declared_markets": ["integer", "Declared Markets", "The number of declared markets."],
+            "live_benchmarks": ["integer", "Live Benchmarks", "The number of benchmarks with current observations."],
+            "available_benchmarks": ["integer", "Available Benchmarks", "The number of benchmarks with an available observation."],
+            "stale_benchmarks": ["integer", "Stale Benchmarks", "The number of benchmarks whose latest observation is stale."],
+            "policy_only_markets": ["integer", "Policy Only Markets", "The number of markets with a policy rate but no public benchmark."]
+          }],
+          "markets": ["object[]", "Markets", "One row per registered market at native frequency.", {
+            "market_id": ["string", "Market ID", "The Seiche market identifier, such as US-USD."],
+            "monetary_area_id": ["string", "Monetary Area", "The monetary area of the market."],
+            "region": ["string", "Region", "The world region of the market."],
+            "display_name": ["string", "Market", "The market name."],
+            "currency": ["string", "Currency", "The ISO 4217 currency code."],
+            "timezone": ["string", "Time Zone", "The time zone of the market."],
+            "policy_regime": ["string", "Policy Regime", "How the central bank steers overnight rates, such as floor, corridor or unknown."],
+            "support_status": ["string", "Support Status", "How far Seiche supports the market, such as REFERENCE or VALIDATING."],
+            "status": ["string", "Market Status", "The coverage status of the market, such as LIVE_REFERENCE, STALE_REFERENCE, POLICY_ONLY or DECLARED_UNAVAILABLE."],
+            "plain_language": ["string", "Plain Language", "A plain language note on the market."],
+            "quant_read": ["string", "Quantitative Note", "A short quantitative note on the market."],
+            "countercase": ["string", "Countercase", "A reason the note may not hold."],
+            "benchmark": ["object?", "Benchmark", "The overnight benchmark observation, or empty when none is public.", {"@include": ["Observation"]}],
+            "policy_anchor": ["object?", "Policy Anchor", "The policy rate observation, or empty when none is public.", {"@include": ["Observation"]}],
+            "policy_relative_spread": ["object?", "Policy Relative Spread", "The benchmark minus the policy anchor on exact common dates, or empty when it is unavailable.", {
+              "id": ["string", "Spread ID", "The spread identifier."],
+              "label": ["string", "Label", "The spread name."],
+              "value": ["number?", "Value", "The spread in the stated unit, or empty when it is unavailable."],
+              "unit": ["string", "Unit", "The unit of the spread."],
+              "asof": ["string?", "Observation Date", "The common observation date of the legs."],
+              "status": ["string", "Freshness", "The freshness of the spread."],
+              "formula": ["string", "Formula", "How the spread is calculated."],
+              "explanation": ["string", "Explanation", "How the spread is read."]
+            }],
+            "coverage": ["object", "Market Coverage", "Counts of declared, public, restricted and unavailable series for the market.", {
+              "declared_instruments": ["integer", "Declared Series", "The number of declared series."],
+              "public_available": ["integer", "Public Available", "The number of public series with an available observation."],
+              "restricted": ["integer", "Restricted", "The number of restricted series."],
+              "unavailable": ["integer", "Unavailable", "The number of unavailable series."],
+              "coverage_pct": ["number", "Coverage Percent", "The share of declared series that are publicly available, in percent."]
+            }],
+            "known_gaps": ["string[]", "Known Gaps", "The series that are missing or restricted for the market."]
+          }]
+        }
+      }
+    }
+  ],
+  "docs": {
+    "intro": "Seiche is a free public research service from LIQUILENS PRIVATE LIMITED that publishes source-dated funding, money market and reference FX evidence from official publishers. This connector reads Seiche's public research data: official rate series and their histories, overnight funding conditions beside policy rates, defined rate spreads, India and country funding references, GIFT City context, and world money market summaries, each with its source, observation date and freshness status.",
+    "prerequisites": [
+      "No Seiche account, key or payment is needed. Seiche is free and stays free.",
+      "Microsoft offers connectors from external publishers as Premium connectors, so you need a plan that includes Premium connectors."
+    ],
+    "credentials": "None. Seiche is an anonymous, read-only service, so the connection asks for no sign-in and no key.",
+    "getting_started": [
+      "Create a connection. It needs no inputs.",
+      "Add **Compare overnight funding conditions across markets** to a flow that runs on a schedule, then loop over **Markets** to record each market's overnight benchmark, policy anchor, spread and observation date in a table.",
+      "Add **Get the dated history of a rate series** with Series ID `US.TREASURY.PAR_YIELD_10Y` and Days `90` to chart a series. The rate series list gives every identifier.",
+      "Read **Status**, **Freshness** and **Observation Date** before you use a value. An empty value means the evidence is unavailable, not zero."
+    ],
+    "limitations": [
+      "Seiche is research, not investment advice. It executes nothing and reads no private records.",
+      "Legacy forecasts, stress scores, backtests and replays are unavailable pending source qualification. This connector does not offer them.",
+      "Restricted or unavailable evidence is returned as restricted or unavailable, with an empty value or a named gap. It is never zero, calm or healthy.",
+      "Reference FX rates are reference rates, not executable quotes.",
+      "Percentiles and other own-history statistics describe past values only. They are not forecasts.",
+      "Raw rate levels in different currencies are shown side by side and never ranked.",
+      "Coverage is curated and partial. Some series are restricted by their publishers' reuse terms and appear only as named gaps.",
+      "Seiche limits market data requests per caller address and answers `429 Too Many Requests` with a `Retry-After` header. Requests from this connector leave from shared Microsoft addresses, so frequent flows can be throttled; space them out.",
+      "The global money market atlas response is large because it includes observation histories. The funding conditions operation gives a lighter side by side view.",
+      "The designer lists the main fields of each response. Other fields in a response can be read with the Parse JSON action.",
+      "The rate series history returns each observation as a pair of the date and the value. Inside an Apply to each loop, read them with the expressions `item()[0]` and `item()[1]`."
+    ],
+    "faq": [
+      ["Does Seiche cost anything?", "No. Seiche is free and stays free. Microsoft's licensing for Premium connectors still applies to the connector itself."],
+      ["Where do the numbers come from?", "From official publishers such as central banks, treasuries and statistics agencies. Each value carries its source, source page, observation date, publication time when known, and the reuse status recorded for the source."],
+      ["Why is a value empty?", "Because the source is restricted, unavailable or not yet published, or because the inputs of a calculation share no observation date. An empty value means the evidence is unavailable; it is never zero. A stale value keeps its number and is marked STALE."],
+      ["Can this connector trade or move money?", "No. Every operation is a read-only research request."]
+    ],
+    "deployment": [
+      "Install the Power Platform CLI and sign in to your environment with `pac auth create --environment <environment URL>`.",
+      "Run `pac connector create --api-definition-file apiDefinition.swagger.json --api-properties-file apiProperties.json --icon-file icon.png --solution-unique-name <your solution>` from this folder.",
+      "Or, in the maker portal, open **Custom connectors**, choose **New custom connector** and **Import an OpenAPI file**, select `apiDefinition.swagger.json`, then upload `icon.png` and set the background colour to `#0b0f16` on the **General** tab.",
+      "Create a connection. It needs no inputs, because the service is anonymous."
+    ],
+    "resources": [
+      ["Website", "https://seiche.info/"],
+      ["Developer guide", "https://seiche.info/developers"],
+      ["Support", "https://liquilens.in/support/"],
+      ["Privacy", "https://liquilens.in/privacy/"]
+    ]
+  }
+}

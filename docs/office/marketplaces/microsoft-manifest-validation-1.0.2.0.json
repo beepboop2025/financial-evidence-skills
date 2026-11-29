@@ -1,0 +1,21 @@
+{
+  "tool": "office-addin-manifest",
+  "version": "3.0.1",
+  "observed_at": "2026-10-28T09:11:04.269698+00:00",
+  "manifest_version": "1.0.2.0",
+  "manifest_sha256": "a163a97ad089539e89e39f852303353a6c9f1286beb91902258671308475c697",
+  "development_validation": "passed",
+  "production_validation": "passed",
+  "production_errors": [],
+  "production_exit_code": 0,
+  "production_command": "office-addin-manifest validate --production docs/office/excel/manifest.xml",
+  "previous_validation": "microsoft-manifest-validation-1.0.1.0.json",
+  "next_action": "Qualify the versioned production manifest in a native host; retain historical 1.0.1.0 operator acceptance separately. Complete publisher enrollment and review.",
+  "validation_scope": "Official schema and hosted-resource checks only; native runtime, publisher enrollment and Marketplace approval remain separate.",
+  "identity_repair": "Production version advances beyond a previously deployed operator manifest with the same app ID and version. New operator manifests use a separate deterministic app ID.",
+  "production_receipt": "microsoft-manifest-production-1.0.2.0.txt",
+  "production_receipt_sha256": "b444cce8041f70e45436628fb8f8e40691b4f41099bd773422ea8ebd45ddc17b",
+  "development_receipt": "microsoft-manifest-development-1.0.2.0.txt",
+  "development_receipt_sha256": "00dde7a78e24d7b3199e858d368ab5bea106202699fb20c08caafc92d5584b33",
+  "receipt_format": "Validator stdout with trailing whitespace removed and one final newline; validation messages unchanged."
+}

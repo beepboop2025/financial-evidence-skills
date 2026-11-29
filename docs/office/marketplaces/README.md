@@ -8,7 +8,7 @@ publisher configuration and platform review. See [status.json](status.json).
 | Channel | Package / listing material | Remaining platform step |
 | --- | --- | --- |
 | Google Workspace Marketplace | [Editor add-on](google/README.md), [source ZIP](google/google-editor-addon.zip), [listing](google/listing.json) | SDK default-scope reconciliation, brand/sensitive-scope verification, submission and public review |
-| Microsoft Marketplace, formerly AppSource | [Manifest](../excel/manifest.xml), [listing draft](microsoft-listing.json), [exact reviewer script](microsoft-reviewer.md) | Remaining compatible-host/keyboard tests, approved Partner Center account/program enrollment and review; bounded Windows 1.0.1.0, earlier web 1.0.0.0 and production manifest validation recorded |
+| Microsoft Marketplace, formerly AppSource | [Manifest](../excel/manifest.xml), [listing draft](microsoft-listing.json), [exact reviewer script](microsoft-reviewer.md) | Publisher verified and enrolled (29 November 2026). Manifest 1.0.3.0 moves hosting to liquilens.in and passes development validation; production validation after that deploy, native web and Mac tests on 1.0.3.0, the offer and review remain. Bounded Windows 1.0.1.0 and earlier web 1.0.0.0 receipts recorded |
 | OpenBB App Marketplace | [Existing application readback](openbb-status.md) | Review owner, fee-waiver decision and supported native Workspace access; do not resubmit |
 
 The source package and listing text do not create publisher accounts, consent to

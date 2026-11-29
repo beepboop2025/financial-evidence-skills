@@ -68,38 +68,38 @@
     },
     {
       "id": "microsoft-office-addon",
-      "state": "bounded_windows_1.0.1.0_and_earlier_web_native_tests_passed_publisher_and_review_pending",
+      "state": "manifest_1.0.3.0_liquilens_hosting_prepared; native_1.0.3.0_tests_and_submission_pending",
       "listing": "microsoft-listing.json",
       "manifest": "../excel/manifest.xml",
       "reviewer_instructions": "microsoft-reviewer.md",
-      "native_host_validation": "windows_1.0.1.0_operator_ribbon_capture_repeat_634_inserted_cells_and_sentinels_passed; earlier_web_1.0.0.0_receipt_retained; remaining_declared_hosts_and_keyboard_pending",
-      "account_verification": "work_tenant_and_native_excel_ready; publisher_legal_identity_verification_and_program_enrollment_pending",
+      "native_host_validation": "1.0.3.0_web_and_mac_pending; windows_1.0.1.0_operator_ribbon_capture_repeat_634_inserted_cells_and_sentinels_passed; earlier_web_1.0.0.0_receipt_retained",
+      "account_verification": "publisher_identity_verified_and_microsoft_365_and_copilot_program_enrolled_2026-11-29",
       "public_listing": "not_submitted",
       "remaining": [
-        "Complete legal publisher identity verification and Partner Center program enrollment",
-        "Complete remaining declared host coverage, full keyboard/reverse-Tab acceptance and production 1.0.2.0 manifest runtime installation",
-        "Complete required native failure-path acceptance and submit approved listing assets",
-        "Microsoft Marketplace review and independent public installation/listing readback"
+        "Deploy the liquilens.in /office/excel/ files and exclude /office/excel/taskpane from the zone X-Frame-Options rule",
+        "Rerun production manifest validation against the deployed liquilens.in assets",
+        "Native 1.0.3.0 acceptance in Excel on the web (Edge, Chrome, Safari and Firefox) and Excel on Mac, including keyboard, reverse Tab and the all-requests-failed case",
+        "Create the Partner Center offer with listing assets and certification notes, then Microsoft Marketplace review and an independent public listing readback"
       ],
       "manifest_validation": {
         "tool": "office-addin-manifest",
         "version": "3.0.1",
-        "observed_at": "2026-10-28T09:11:04.269698+00:00",
-        "manifest_version": "1.0.2.0",
-        "manifest_sha256": "a163a97ad089539e89e39f852303353a6c9f1286beb91902258671308475c697",
+        "observed_at": "2026-11-29T04:48:32Z",
+        "manifest_version": "1.0.3.0",
+        "manifest_sha256": "77e2a14f46375e14431485d0a8c251046ac005956e8349b725944aaefa1768e9",
         "development_validation": "passed",
-        "production_validation": "passed",
-        "production_errors": [],
-        "production_exit_code": 0,
+        "production_validation": "pending_liquilens_deploy",
+        "predeploy_production_errors": [
+          "Unable to access the manifest support URL: https://liquilens.in/office/excel/support/",
+          "High Resolution Icon URL Unreachable: https://liquilens.in/office/excel/icon-64.png",
+          "Icon URL Unreachable: https://liquilens.in/office/excel/icon-32.png"
+        ],
         "production_command": "office-addin-manifest validate --production docs/office/excel/manifest.xml",
-        "previous_validation": "microsoft-manifest-validation-1.0.1.0.json",
-        "next_action": "Qualify the versioned production manifest in a native host; retain historical 1.0.1.0 operator acceptance separately. Complete publisher enrollment and review.",
-        "validation_scope": "Official schema and hosted-resource checks only; native runtime, publisher enrollment and Marketplace approval remain separate.",
-        "identity_repair": "Production version advances beyond a previously deployed operator manifest with the same app ID and version. New operator manifests use a separate deterministic app ID.",
-        "production_receipt": "microsoft-manifest-production.txt",
-        "production_receipt_sha256": "b444cce8041f70e45436628fb8f8e40691b4f41099bd773422ea8ebd45ddc17b",
+        "previous_validation": "microsoft-manifest-validation-1.0.2.0.json",
+        "next_action": "After the liquilens.in /office/excel/ files are live, rerun the production command, store its normalized stdout as microsoft-manifest-production.txt and record it here. Then run the native web and Mac tests on 1.0.3.0 before submission.",
+        "validation_scope": "Official schema and hosted-resource checks only; native runtime, Marketplace review and approval remain separate.",
         "development_receipt": "microsoft-manifest-development.txt",
-        "development_receipt_sha256": "00dde7a78e24d7b3199e858d368ab5bea106202699fb20c08caafc92d5584b33",
+        "development_receipt_sha256": "483becae462ba5dd776c42a7c90170506905af653672971ddf61c18168be7484",
         "receipt_format": "Validator stdout with trailing whitespace removed and one final newline; validation messages unchanged."
       },
       "package": "../excel/financial-evidence-excel.zip",
@@ -126,7 +126,7 @@
       ]
     }
   ],
-  "updated_at": "2026-10-27T19:49:27.657051+00:00",
-  "update_scope": "Microsoft Windows operator acceptance and work-account readiness only; other channel observations retain their recorded dates. No new marketplace submission or public approval is claimed.",
+  "updated_at": "2026-11-29T05:00:00+00:00",
+  "update_scope": "Microsoft Excel add-in hosting move to liquilens.in, publisher verification state and 1.0.3.0 manifest validation only; other channel observations retain their recorded dates. No new marketplace submission or public approval is claimed.",
   "counter_scope": "Marketplace submissions and publisher accounts; not company users or Microsoft 365 seats."
 }

@@ -13,8 +13,9 @@ them from this package.
 ## Install a development copy
 
 Download [financial-evidence-excel.zip](financial-evidence-excel.zip) and inspect
-`SHA256SUMS`. The included `excel/manifest.xml` points to the hosted HTTPS task
-pane; the package includes the corresponding source and shared evidence parser.
+`SHA256SUMS`. The included `excel/manifest.xml` points to the HTTPS task pane
+hosted at `https://liquilens.in/office/excel/taskpane`; the package includes the
+corresponding source and shared evidence parser.
 It does not run a local server, install a desktop service, or grant permissions.
 
 For Excel on the web, open a workbook, select **Home → Add-ins → More Settings**,
@@ -72,8 +73,8 @@ are evidence-review states, not credit ratings.
 and create new review sheets. It does not read existing cell values, send workbook
 contents, use Microsoft identity, or acquire an access token. Only the selected
 currencies and slugs leave the task pane in ordinary public research requests.
-See [privacy](https://beepboop2025.github.io/financial-evidence-skills/office/excel/privacy.html), [service terms](https://beepboop2025.github.io/financial-evidence-skills/terms/) and
-[support](https://beepboop2025.github.io/financial-evidence-skills/support/).
+See [privacy](https://liquilens.in/office/excel/privacy/), [service terms](https://liquilens.in/financial-evidence/terms/) and
+[support](https://liquilens.in/office/excel/support/).
 
 The manifest targets Workbook with ExcelApi 1.1. A compatible API declaration is
 not evidence that all corresponding hosts were tested. See the exact
@@ -88,7 +89,12 @@ It uses a distinct, stable app ID and a visible verification name, while retaini
 production permissions and the current version. Never manually deploy an operator
 URL under the production app ID and version: Office can keep resolving that cached
 manifest after it is replaced. Version `1.0.2.0` advances the production manifest
-past the earlier shared `1.0.1.0` identity. Native acceptance of the new version is
+past the earlier shared `1.0.1.0` identity. Version `1.0.3.0` moves the task pane,
+icons and support page from GitHub Pages to `https://liquilens.in/office/excel/`
+and sets `AppDomains` to `https://liquilens.in`. Office caches a manifest by app ID
+and version, so the host move needed the version bump. The liquilens.in copy is a
+byte-for-byte mirror of this folder's hosted files plus `../office-core.js`; update
+both repositories together. Native acceptance of the new version is
 separate from the historical test receipts below. Keep test manifests distinct
 from the submitted release. The
 [28 October Windows receipt](https://beepboop2025.github.io/financial-evidence-skills/office/excel/native-acceptance-windows-20261028.json) records
@@ -107,5 +113,9 @@ python3 scripts/build_excel_office_addin.py --check
 The archive keeps the `office-core.js` / `excel/` directory relationship needed
 by the hosted code. Rehosting requires updating the manifest's HTTPS URLs and
 checking the research gateway's allowed-origin policy; merely unpacking the ZIP
-does not authorize a new web origin. The MIT licence covers client code, not
+does not authorize a new web origin. The gateway's public research reads admit
+`https://liquilens.in` (one preflight and one GET from that origin returned a
+matching `Access-Control-Allow-Origin` on 29 November 2026). The hosting origin
+must also let Office on the web frame `taskpane`: liquilens.in sends a
+path-scoped `Content-Security-Policy: frame-ancestors` for that page only. The MIT licence covers client code, not
 unrestricted redistribution of every upstream source.

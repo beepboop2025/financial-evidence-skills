@@ -11,7 +11,7 @@
     var details=document.createElement('details'),label=document.createElement('summary'),wrap=document.createElement('div'),table=document.createElement('table');
     label.textContent=sheet.name+' preview';details.append(label);wrap.className='table-scroll';wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',sheet.name+' preview');
     var indices=columns.map(function(c){return sheet.rows[0].indexOf(c);});
-    sheet.rows.slice(0,6).forEach(function(row,index){var tr=document.createElement('tr');indices.forEach(function(i){var td=document.createElement(index?'td':'th');if(!index)td.scope='col';td.textContent=row[i]===''?'—':String(row[i]);tr.append(td);});table.append(tr);});
+    sheet.rows.slice(0,6).forEach(function(row,index){var tr=document.createElement('tr');indices.forEach(function(i){var td=document.createElement(index?'td':'th');if(!index)td.scope='col';td.textContent=row[i]===''?'(blank)':String(row[i]);tr.append(td);});table.append(tr);});
     wrap.append(table);details.append(wrap);var note=document.createElement('p');note.className='hint';note.textContent='First five rows. All returned rows, source URLs and request status are included in the new sheets.';details.append(note);$('preview').append(details);
   }
   if(typeof Office!=='undefined') Office.onReady(function(info){

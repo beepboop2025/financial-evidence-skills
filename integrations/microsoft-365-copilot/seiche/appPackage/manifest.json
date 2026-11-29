@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
   "manifestVersion": "1.30",
-  "version": "1.0.1",
+  "version": "1.0.4",
   "id": "d64645b0-1632-4827-90e5-058c17eaf964",
   "developer": {
     "name": "LIQUILENS PRIVATE LIMITED",

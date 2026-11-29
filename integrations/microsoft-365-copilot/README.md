@@ -43,10 +43,37 @@ python3 -m unittest tests.test_m365_agents
 ```
 
 Which tools an agent exposes is decided in one place, `store_tool_policy()` in
-`scripts/build_m365_agents.py`. Every agent pins its tools: in the 29 November 2026 live test in
-Microsoft 365 Copilot (Basic) the pinned LiquiLens agent answered from its tools while a Seiche build
-that relied on dynamic discovery received none. Pinned tools ship inside the package and need a new
-store review when they change.
+`scripts/build_m365_agents.py`. Every agent pins its tools, so the functions Copilot indexes ship
+inside the package and a reviewer sees exactly what the agent can call. A changed tool needs a new
+store review.
+
+## Live test, 29 November 2026
+
+Run in the LiquiLens tenant as a Copilot Chat (Basic) user with no Copilot licence, after uploading
+each package through the Microsoft 365 admin center (Agents, All agents, Add agent).
+
+- **LiquiLens works.** Two minutes after upload it answered register and bank questions from its
+  tools, with citations and the verified publisher name.
+- **Seiche and Palimpsest got no tools, and neither did four diagnostic builds.** Copilot's developer
+  mode shows why. Type `-developer on` in the agent's chat, ask a starter, then open Agent debug info
+  and Raw info. For LiquiLens the `enabledPlugins` entry carries the plugin's `name` and `iconUrl`.
+  For every other agent it carries only the id, version and `"source": "MOS3"`, and
+  `matchedFunctionCandidates` is always empty. The plugin is enabled but never entered Copilot's
+  runtime app index, so the model sees no function and no server is called.
+- **What it is not.** A diagnostic build with LiquiLens's byte-identical tools, instructions and icon
+  under a new app id and name was not indexed either, so it is not the tool text, pinning or the
+  icon. Hosts on liquilens.in and on seiche.info failed alike, so it is not the domain. The servers
+  answer a Copilot-shaped request (user agent `Microsoft-Copilot/1.0`, no Origin header) correctly,
+  and the Seiche edge log recorded no request from Copilot during a failing prompt. Service health
+  showed Copilot Chat healthy.
+- **What to do next.** Re-test each agent with the developer-mode check a day after upload. If an
+  agent is still missing from the index, report it through Copilot's feedback box with the
+  `#extensibility` tag, or to the store concierge, quoting the conversation and request ids kept in
+  the evidence folder.
+- **Even an indexed agent needs prompts that match a function.** In one LiquiLens chat, "Summarize
+  the latest RBI supervisory actions with dates and sources" matched no function. Microsoft's
+  guidance is to write function descriptions as "Use this function when ..." and to keep them under
+  1,024 characters.
 
 ## What the tests already enforce
 
@@ -60,11 +87,11 @@ no forecast, affiliation or superlative claims, research-only scope, every agent
 
 ## What still needs a live check
 
-- **Origin header (check this first).** On 29 November 2026 the LiquiLens, Palimpsest and NarcoScope
-  servers answered `initialize` with HTTP 403 when the request carried an `Origin` header of
-  `https://copilotstudio.microsoft.com` or `https://m365.cloud.microsoft`; Seiche answered 200. If
-  Copilot's server calls carry an Origin header, those three agents cannot reach their tools until
-  the servers allow Microsoft's origins. Sideload the LiquiLens agent and run one starter to find out.
+- **Origin header (settled for Copilot Chat).** The LiquiLens, Palimpsest and NarcoScope servers
+  answer `initialize` with HTTP 403 when a request carries an `Origin` header of
+  `https://copilotstudio.microsoft.com` or `https://m365.cloud.microsoft`. The LiquiLens agent still
+  reached its server in the live test, so Copilot Chat's server-side calls do not send one. Copilot
+  Studio connectors may; check before using that route.
 - **Shared egress and per-address limits.** Copilot reaches the servers from Microsoft's shared
   egress addresses, so per-address anonymous limits pool every user of an agent: Seiche allows 200
   calls a UTC day per address, and LiquiLens 60 a minute on `/mcp`. One busy tenant could exhaust
@@ -78,16 +105,21 @@ no forecast, affiliation or superlative claims, research-only scope, every agent
   in Copilot Chat on the web and in Word before submitting.
 - **Endpoint domains.** The store requires server calls from a domain verified for the developer.
   liquilens.in, seiche.info and narcoscope.com are verified domains of the LiquiLens Entra tenant;
-  confirm with the store's concierge if a reviewer asks.
+  confirm with the store's concierge if a reviewer asks. In the live test the host's domain made no
+  difference.
 - **Anonymous access.** Microsoft supports `None` for MCP actions, and its guide suggests adding
   authentication before production. These servers are public research by design; say so in the test
   notes if a reviewer asks.
 
 ## Try one in your own tenant
 
-Teams: Apps, then Manage your apps, then Upload an app, then Upload a custom app, and choose
-`<id>-microsoft-365-agent.zip`. The tenant must allow custom app upload. The agent then appears in
-Copilot Chat's agent list and in Teams.
+Microsoft 365 admin center: Agents, All agents, Add agent, then upload
+`<id>-microsoft-365-agent.zip`, publish it to specific users and, optionally, pre-install it for
+them. This route works even when the tenant blocks custom app upload in Teams. To replace an agent
+already in the tenant, open it and use Update in store; the package version must be higher than the
+one installed. Teams also takes the zip (Apps, Manage your apps, Upload an app, Upload a custom app)
+when the tenant allows custom app upload. The agent then appears in Copilot Chat's agent list. Run
+the developer-mode check above before relying on it.
 
 ## Submit to the Microsoft 365 store
 

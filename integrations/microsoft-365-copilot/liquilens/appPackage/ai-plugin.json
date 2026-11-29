@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "LiquiLens",
+  "namespace": "liquilens",
+  "description_for_human": "Cited research on India's banks, NBFCs and co-operative banks from public records.",
+  "description_for_model": "Read-only research on Indian banks, non-bank lenders and co-operative banks from cited public records: institution identity lookups, filed asset quality and capital figures, NPA movement checks, the RBI register of non-bank lenders, RBI supervisory actions, evidence monitoring for a watchlist, co-operative bank lending geography and sourced review packets.",
+  "contact_email": "mrinal@liquilens.in",
+  "legal_info_url": "https://liquilens.in/terms/",
+  "privacy_policy_url": "https://liquilens.in/privacy/",
+  "functions": [
+    {
+      "name": "universe_search",
+      "description": "Search the RBI NBFC register. Supply q or a filter; a filter without q browses that slice. Registration does not establish creditworthiness."
+    },
+    {
+      "name": "ontology_context",
+      "description": "Start here for a named bank, NBFC, series, market or place. Resolves a name or key (CIN, LEI, ISIN, CUSIP, series code) to one canonical id: identity, links, events and which LiquiLens, Seiche, Undertow and Palimpsest reads serve it, with exact arguments. Routing, not evidence."
+    },
+    {
+      "name": "institution_research_coverage",
+      "description": "Search Indian dossiers, RBI rows or NAFSCOB co-op census. Overlapping populations; listing grants no coverage or score."
+    },
+    {
+      "name": "banking_specialisation_coverage",
+      "description": "Bank/SFB/UCB coverage, stale/missing evidence and separate census counts. No rating."
+    },
+    {
+      "name": "bank_asset_quality_review",
+      "description": "Cited bank/SFB/UCB NPA, PCR and capital evidence. Keep provisional updates and periods separate. No score, credit or execution authority."
+    },
+    {
+      "name": "bank_npa_reconciliation",
+      "description": "Reconcile NPA movements; keep recoveries, write-offs, sales and upgrades distinct. Inputs are not authenticated."
+    },
+    {
+      "name": "institution_review_packet",
+      "description": "Cited human review packet for an exact slug or unique normalized full name. No fuzzy match or new score; stale/dark gaps retained. Content hash detects alteration, not attestation or publication-time proof."
+    },
+    {
+      "name": "institution_evidence_monitor",
+      "description": "Bank/NBFC evidence, gaps and review alerts. slug: one record; slugs: watchlist; neither: all tracked. End-of-day as_of. No scoring or delivery authority."
+    },
+    {
+      "name": "rbi_supervisory_tape",
+      "description": "RBI penalties, licence cancellations and directions, newest first with source URLs; missing snapshots stay explicit."
+    },
+    {
+      "name": "lending_geography",
+      "description": "Co-op operating areas and dated district environment. IDs: in-dccb-, in-stcb-, in-dist-, in-state-. No score."
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "auth": {
+        "type": "None"
+      },
+      "spec": {
+        "url": "https://api.liquilens.in/mcp",
+        "mcp_tool_description": {
+          "file": "mcp-tools.json"
+        }
+      },
+      "run_for_functions": [
+        "universe_search",
+        "ontology_context",
+        "institution_research_coverage",
+        "banking_specialisation_coverage",
+        "bank_asset_quality_review",
+        "bank_npa_reconciliation",
+        "institution_review_packet",
+        "institution_evidence_monitor",
+        "rbi_supervisory_tape",
+        "lending_geography"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.1",
+  "id": "594de731-2e45-4fed-bcd5-6c81af891727",
+  "developer": {
+    "name": "LIQUILENS PRIVATE LIMITED",
+    "websiteUrl": "https://liquilens.in/",
+    "privacyUrl": "https://liquilens.in/privacy/",
+    "termsOfUseUrl": "https://liquilens.in/terms/"
+  },
+  "name": {
+    "short": "LiquiLens",
+    "full": "LiquiLens: research on India's banks and lenders"
+  },
+  "description": {
+    "short": "Cited research on India's banks, NBFCs and co-operative banks",
+    "full": "LiquiLens brings cited research on India's banks and lenders into Microsoft 365 Copilot. Ask about a bank, a non-bank lender or a co-operative bank, and the agent reads LiquiLens records built from public sources: regulatory filings, the RBI register of non-bank lenders and RBI supervisory actions. Each figure comes back with its reporting period, its filing or publication date and the source behind it.\n\nYou can resolve an institution by name, slug or corporate identity number to one canonical record, review a bank's asset quality, capital and liquidity as filed, check a disclosed NPA movement, read RBI supervisory actions, search the RBI register of non-bank lenders, see which institutions have reviewed records, follow source-dated changes for a watchlist, read the district lending geography of co-operative banks, and prepare a sourced review packet for a human reviewer.\n\nCoverage is explicit, never universal. An institution without a vetted record is reported as not covered and is never described from memory. Missing, stale and non-comparable evidence stays visible instead of being filled in.\n\nLiquiLens provides research screens over public records. It is not a credit rating, a credit decision, a deposit-safety attestation, a compliance certificate or investment advice. The agent reads public research only: it does not access private accounts, customer records or supervisory systems, and it places no orders. The agent uses the free LiquiLens view, which needs no account. Some depth, such as exact source links and full histories, belongs to paid LiquiLens plans that this agent does not sell or unlock.\n\nLiquiLens is published by LIQUILENS PRIVATE LIMITED, a company registered in India."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#D4A464",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "liquilensAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}

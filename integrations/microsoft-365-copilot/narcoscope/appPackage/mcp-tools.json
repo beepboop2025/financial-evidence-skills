@@ -1,0 +1,4345 @@
+{
+  "tools": [
+    {
+      "name": "research_network",
+      "title": "Connect global evidence with funding and institution research",
+      "description": "Read Palimpsest’s complete source catalog by topic alongside Seiche funding context, with next steps into LiquiLens filings and Undertow liquidity. Source dates, rights and missingness stay attached; no actor, route, criminal or causal inference is implied.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "all",
+              "china",
+              "regions",
+              "information_controls",
+              "model_evaluations",
+              "funding",
+              "institutions",
+              "liquidity",
+              "global_data"
+            ],
+            "default": "all"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 12
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "schema",
+          "status",
+          "context_only",
+          "selection",
+          "datasets",
+          "eligibility"
+        ],
+        "properties": {
+          "schema": {
+            "const": "seiche.research-network.v1"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "stale",
+              "unavailable"
+            ]
+          },
+          "context_only": {
+            "const": true
+          },
+          "selection": {
+            "type": "object"
+          },
+          "datasets": {
+            "type": "array",
+            "maxItems": 25,
+            "items": {
+              "type": "object"
+            }
+          },
+          "eligibility": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_capabilities",
+      "title": "Discover NarcoScope",
+      "description": "List the evidence explorer, newsroom, API, feeds, MCP tools, audiences, and safety boundaries.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "product",
+          "featured",
+          "api",
+          "mcp",
+          "feeds",
+          "boundaries"
+        ],
+        "properties": {
+          "schema": {
+            "const": "narcoscope.capabilities.v1"
+          },
+          "product": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "url",
+              "promise",
+              "audience"
+            ],
+            "properties": {
+              "name": {
+                "const": "NarcoScope"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "promise": {
+                "type": "string",
+                "minLength": 1
+              },
+              "audience": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "featured": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title",
+                "outcome",
+                "url"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "outcome": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                }
+              }
+            }
+          },
+          "api": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "base_url",
+              "openapi",
+              "resources"
+            ],
+            "properties": {
+              "base_url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "openapi": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "resources": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "mcp": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "endpoint",
+              "transport",
+              "current_protocol",
+              "protocol_versions",
+              "lifecycle",
+              "discovery_method",
+              "legacy_initialization",
+              "tools"
+            ],
+            "properties": {
+              "endpoint": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "transport": {
+                "const": "streamable-http"
+              },
+              "current_protocol": {
+                "const": "2026-07-28"
+              },
+              "protocol_versions": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "const": "2026-07-28"
+                  },
+                  {
+                    "const": "2025-06-18"
+                  },
+                  {
+                    "const": "2025-03-26"
+                  }
+                ],
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "lifecycle": {
+                "const": "stateless-per-request"
+              },
+              "discovery_method": {
+                "const": "server/discover"
+              },
+              "legacy_initialization": {
+                "const": true
+              },
+              "tools": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "feeds": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "json",
+              "atom"
+            ],
+            "properties": {
+              "json": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "atom": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            }
+          },
+          "boundaries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_overview",
+      "title": "Read the official-data overview",
+      "description": "Return bounded headline aggregates across official prices, seizures, overdose mortality, wastewater, and public designations.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "generated_at",
+          "note",
+          "publication",
+          "headline",
+          "overdose_by_substance",
+          "top_seizure_countries",
+          "designation_programs",
+          "divergences",
+          "interpretation"
+        ],
+        "properties": {
+          "schema": {
+            "const": "narcoscope.api.overview.v1"
+          },
+          "publication": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "policyId",
+              "status",
+              "sourceIds",
+              "permissionEvidence",
+              "observationScope",
+              "reason"
+            ],
+            "properties": {
+              "policyId": {
+                "const": "narcoscope.publication-rights.2026-10-28.v1"
+              },
+              "status": {
+                "enum": [
+                  "published",
+                  "partial",
+                  "metadata_only"
+                ]
+              },
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "permissionEvidence": {
+                "type": "null"
+              },
+              "observationScope": {
+                "const": "published_rows_only"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "generated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "headline": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "usOverdoseLatest",
+              "usOverdoseYoY",
+              "usOverdoseYear",
+              "usOverdoseWindow",
+              "worldSeizureTonnes",
+              "seizureYear",
+              "designations",
+              "seizureCountries",
+              "wastewaterCities"
+            ],
+            "properties": {
+              "usOverdoseLatest": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "usOverdoseYoY": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "usOverdoseYear": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1900
+              },
+              "usOverdoseWindow": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "worldSeizureTonnes": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "seizureYear": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1900
+              },
+              "designations": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "seizureCountries": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "wastewaterCities": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          },
+          "overdose_by_substance": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "substance",
+                "label",
+                "deaths",
+                "yoy"
+              ],
+              "properties": {
+                "substance": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deaths": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "yoy": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "top_seizure_countries": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "iso3",
+                "name",
+                "kg"
+              ],
+              "properties": {
+                "iso3": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kg": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "designation_programs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "label",
+                "count"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "divergences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "window",
+                "supplyLabel",
+                "supplyPct",
+                "demandLabel",
+                "demandPct",
+                "reading"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "window": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "supplyLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "supplyPct": {
+                  "type": "number"
+                },
+                "demandLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "demandPct": {
+                  "type": "number"
+                },
+                "reading": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "interpretation": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_atlas",
+      "title": "Query the illicit-economy atlas",
+      "description": "Return country-year organized-crime and firearms-tracing observations with source metadata, native caveats, explicit null fields, and stable cursor pagination. No records identify people or operational locations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "all",
+              "firearms_tracing",
+              "organized_crime"
+            ],
+            "default": "all"
+          },
+          "iso3": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{3}$"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2200
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50
+          },
+          "cursor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "maxLength": 2048
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "status",
+          "query",
+          "sources",
+          "page",
+          "records",
+          "limitations"
+        ],
+        "properties": {
+          "schema": {
+            "const": "narcoscope.api.atlas.v1"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "partial",
+              "unavailable"
+            ]
+          },
+          "query": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "domain",
+              "iso3",
+              "year"
+            ],
+            "properties": {
+              "domain": {
+                "enum": [
+                  "all",
+                  "firearms_tracing",
+                  "organized_crime"
+                ]
+              },
+              "iso3": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[A-Z]{3}$"
+              },
+              "year": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1900,
+                "maximum": 2200
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "domain",
+                "status",
+                "record_count",
+                "metadata",
+                "error"
+              ],
+              "properties": {
+                "domain": {
+                  "enum": [
+                    "firearms_tracing",
+                    "organized_crime"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "available",
+                    "unavailable"
+                  ]
+                },
+                "record_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "metadata": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "schema_version",
+                        "source",
+                        "source_url",
+                        "downloaded_at",
+                        "years",
+                        "unit",
+                        "rights",
+                        "scale",
+                        "series",
+                        "release",
+                        "caveats"
+                      ],
+                      "properties": {
+                        "schema_version": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "source": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri",
+                          "pattern": "^https://"
+                        },
+                        "downloaded_at": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "years": {
+                          "type": "array",
+                          "uniqueItems": true,
+                          "items": {
+                            "type": "integer",
+                            "minimum": 1900,
+                            "maximum": 2200
+                          }
+                        },
+                        "unit": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "rights": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "scale": {
+                          "oneOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "minimum",
+                                "maximum",
+                                "direction"
+                              ],
+                              "properties": {
+                                "minimum": {
+                                  "const": 1
+                                },
+                                "maximum": {
+                                  "const": 10
+                                },
+                                "direction": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "series": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "release": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "caveats": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "error": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "page": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "limit",
+              "matched",
+              "returned",
+              "has_more",
+              "next_cursor"
+            ],
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "matched": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "returned": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "has_more": {
+                "type": "boolean"
+              },
+              "next_cursor": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[A-Za-z0-9_-]+$",
+                "maxLength": 2048
+              }
+            }
+          },
+          "records": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "domain",
+                    "meta",
+                    "data"
+                  ],
+                  "properties": {
+                    "domain": {
+                      "const": "firearms_tracing"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "availability",
+                        "unavailable_fields",
+                        "source_schema",
+                        "source",
+                        "source_url",
+                        "downloaded_at",
+                        "rights",
+                        "caveats"
+                      ],
+                      "properties": {
+                        "availability": {
+                          "enum": [
+                            "observed",
+                            "partial"
+                          ]
+                        },
+                        "unavailable_fields": {
+                          "type": "array",
+                          "uniqueItems": true,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "source_schema": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "source": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri",
+                          "pattern": "^https://"
+                        },
+                        "downloaded_at": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "rights": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "caveats": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "iso3",
+                        "country",
+                        "m49",
+                        "year",
+                        "valuePercent",
+                        "nature",
+                        "source",
+                        "reportingType",
+                        "footnotes"
+                      ],
+                      "properties": {
+                        "iso3": {
+                          "type": "string",
+                          "pattern": "^[A-Z]{3}$"
+                        },
+                        "country": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "m49": {
+                          "type": "string",
+                          "pattern": "^[0-9]{1,3}$"
+                        },
+                        "year": {
+                          "type": "integer",
+                          "minimum": 1900,
+                          "maximum": 2200
+                        },
+                        "valuePercent": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "nature": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "source": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "reportingType": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "footnotes": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "domain",
+                    "meta",
+                    "data"
+                  ],
+                  "properties": {
+                    "domain": {
+                      "const": "organized_crime"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "availability",
+                        "unavailable_fields",
+                        "source_schema",
+                        "source",
+                        "source_url",
+                        "downloaded_at",
+                        "rights",
+                        "caveats"
+                      ],
+                      "properties": {
+                        "availability": {
+                          "enum": [
+                            "observed",
+                            "partial"
+                          ]
+                        },
+                        "unavailable_fields": {
+                          "type": "array",
+                          "uniqueItems": true,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "source_schema": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "source": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri",
+                          "pattern": "^https://"
+                        },
+                        "downloaded_at": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "rights": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "caveats": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "iso3",
+                        "country",
+                        "continent",
+                        "region",
+                        "year",
+                        "criminality",
+                        "criminalMarkets",
+                        "markets",
+                        "actors",
+                        "resilience"
+                      ],
+                      "properties": {
+                        "iso3": {
+                          "type": "string",
+                          "pattern": "^[A-Z]{3}$"
+                        },
+                        "country": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "continent": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "region": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "year": {
+                          "type": "integer",
+                          "minimum": 1900,
+                          "maximum": 2200
+                        },
+                        "criminality": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 1,
+                          "maximum": 10
+                        },
+                        "criminalMarkets": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 1,
+                          "maximum": 10
+                        },
+                        "markets": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "humanTrafficking",
+                            "humanSmuggling",
+                            "extortion",
+                            "armsTrafficking",
+                            "counterfeitGoods",
+                            "illicitTradeExcisableGoods",
+                            "floraCrimes",
+                            "faunaCrimes",
+                            "nonRenewableResourceCrimes",
+                            "heroinTrade",
+                            "cocaineTrade",
+                            "cannabisTrade",
+                            "syntheticDrugTrade",
+                            "cyberDependentCrimes",
+                            "financialCrimes"
+                          ],
+                          "properties": {
+                            "humanTrafficking": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "humanSmuggling": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "extortion": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "armsTrafficking": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "counterfeitGoods": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "illicitTradeExcisableGoods": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "floraCrimes": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "faunaCrimes": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "nonRenewableResourceCrimes": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "heroinTrade": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "cocaineTrade": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "cannabisTrade": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "syntheticDrugTrade": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "cyberDependentCrimes": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "financialCrimes": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            }
+                          }
+                        },
+                        "actors": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "average",
+                            "mafiaStyleGroups",
+                            "criminalNetworks",
+                            "stateEmbeddedActors",
+                            "foreignActors",
+                            "privateSectorActors"
+                          ],
+                          "properties": {
+                            "average": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "mafiaStyleGroups": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "criminalNetworks": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "stateEmbeddedActors": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "foreignActors": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "privateSectorActors": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            }
+                          }
+                        },
+                        "resilience": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "average",
+                            "politicalLeadershipAndGovernance",
+                            "governmentTransparencyAndAccountability",
+                            "internationalCooperation",
+                            "nationalPoliciesAndLaws",
+                            "judicialSystemAndDetention",
+                            "lawEnforcement",
+                            "territorialIntegrity",
+                            "antiMoneyLaundering",
+                            "economicRegulatoryCapacity",
+                            "victimAndWitnessSupport",
+                            "prevention",
+                            "nonStateActors"
+                          ],
+                          "properties": {
+                            "average": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "politicalLeadershipAndGovernance": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "governmentTransparencyAndAccountability": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "internationalCooperation": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "nationalPoliciesAndLaws": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "judicialSystemAndDetention": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "lawEnforcement": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "territorialIntegrity": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "antiMoneyLaundering": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "economicRegulatoryCapacity": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "victimAndWitnessSupport": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "prevention": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "nonStateActors": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 1,
+                              "maximum": 10
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 4
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_entities",
+      "title": "Query privacy-minimized OFAC designation identities",
+      "description": "Return approved public designation identity fields only. A designation is an administrative action, not an adjudication or proof of guilt; aliases, addresses, dates of birth, identity documents, and allegation text are withheld.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity_type": {
+            "type": "string",
+            "enum": [
+              "aircraft",
+              "individual",
+              "organization",
+              "vessel"
+            ]
+          },
+          "program": {
+            "type": "string",
+            "enum": [
+              "ILLICIT-DRUGS-EO14059",
+              "SDNT",
+              "SDNTK",
+              "TCO"
+            ]
+          },
+          "country": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50
+          },
+          "cursor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "maxLength": 2048
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "status",
+          "query",
+          "source",
+          "page",
+          "records",
+          "disclaimer",
+          "privacy",
+          "error"
+        ],
+        "properties": {
+          "schema": {
+            "const": "narcoscope.api.entities.v1"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "unavailable"
+            ]
+          },
+          "query": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "entity_type",
+              "program",
+              "country",
+              "query"
+            ],
+            "properties": {
+              "entity_type": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "aircraft",
+                  "individual",
+                  "organization",
+                  "vessel",
+                  null
+                ]
+              },
+              "program": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "ILLICIT-DRUGS-EO14059",
+                  "SDNT",
+                  "SDNTK",
+                  "TCO",
+                  null
+                ]
+              },
+              "country": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "query": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "source": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "source_url",
+                  "downloaded_at",
+                  "license",
+                  "grain",
+                  "programs",
+                  "note"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://"
+                  },
+                  "downloaded_at": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "license": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "grain": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "programs": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                      "enum": [
+                        "ILLICIT-DRUGS-EO14059",
+                        "SDNT",
+                        "SDNTK",
+                        "TCO"
+                      ]
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ]
+          },
+          "page": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "limit",
+              "matched",
+              "returned",
+              "has_more",
+              "next_cursor"
+            ],
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "matched": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "returned": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "has_more": {
+                "type": "boolean"
+              },
+              "next_cursor": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[A-Za-z0-9_-]+$",
+                "maxLength": 2048
+              }
+            }
+          },
+          "records": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "ofac_entity_number",
+                "name",
+                "entity_type",
+                "programs",
+                "countries",
+                "meta"
+              ],
+              "properties": {
+                "ofac_entity_number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "entity_type": {
+                  "enum": [
+                    "aircraft",
+                    "individual",
+                    "organization",
+                    "vessel"
+                  ]
+                },
+                "programs": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "ILLICIT-DRUGS-EO14059",
+                      "SDNT",
+                      "SDNTK",
+                      "TCO"
+                    ]
+                  }
+                },
+                "countries": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "meta": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "evidence_class",
+                    "adjudication",
+                    "source",
+                    "source_url",
+                    "downloaded_at"
+                  ],
+                  "properties": {
+                    "evidence_class": {
+                      "const": "administrative_action"
+                    },
+                    "adjudication": {
+                      "const": false
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source_url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "downloaded_at": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "disclaimer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "privacy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "returned_fields",
+              "withheld_fields",
+              "query_scope"
+            ],
+            "properties": {
+              "returned_fields": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 5
+              },
+              "withheld_fields": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 5
+              },
+              "query_scope": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "error": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "code",
+                  "message"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "message": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_federation",
+      "title": "Read Seiche and Palimpsest as separate evidence lanes",
+      "description": "Return bounded public money-market, capital-market, BRI, or publication-rights context without cross-lane scoring, composites, causal inference, or culpability inference. Upstream unavailability stays typed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lane": {
+            "type": "string",
+            "enum": [
+              "all",
+              "palimpsest-bri",
+              "palimpsest-newswire-rights",
+              "seiche-capital-markets",
+              "seiche-global-money-atlas",
+              "seiche-money-markets",
+              "seiche-summary"
+            ],
+            "default": "all"
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "status",
+          "retrieved_at",
+          "query",
+          "lanes",
+          "policy",
+          "limitations"
+        ],
+        "properties": {
+          "schema": {
+            "const": "narcoscope.api.federation.v1"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "partial",
+              "unavailable"
+            ]
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "query": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lane"
+            ],
+            "properties": {
+              "lane": {
+                "enum": [
+                  "all",
+                  "palimpsest-bri",
+                  "palimpsest-newswire-rights",
+                  "seiche-capital-markets",
+                  "seiche-global-money-atlas",
+                  "seiche-money-markets",
+                  "seiche-summary"
+                ]
+              }
+            }
+          },
+          "lanes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "product",
+                "availability",
+                "evidence_status",
+                "upstream_schema",
+                "upstream_status",
+                "source_url",
+                "retrieved_at",
+                "clocks",
+                "scope",
+                "citation",
+                "transport",
+                "data",
+                "error",
+                "boundaries"
+              ],
+              "properties": {
+                "id": {
+                  "enum": [
+                    "palimpsest-bri",
+                    "palimpsest-newswire-rights",
+                    "seiche-capital-markets",
+                    "seiche-global-money-atlas",
+                    "seiche-money-markets",
+                    "seiche-summary"
+                  ]
+                },
+                "product": {
+                  "enum": [
+                    "Palimpsest",
+                    "Seiche"
+                  ]
+                },
+                "availability": {
+                  "enum": [
+                    "available",
+                    "restricted",
+                    "unavailable"
+                  ]
+                },
+                "evidence_status": {
+                  "enum": [
+                    "derived",
+                    "observed",
+                    "restricted",
+                    "structural",
+                    "unavailable"
+                  ]
+                },
+                "upstream_schema": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "upstream_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "source_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "retrieved_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "clocks": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": true
+                },
+                "scope": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": true
+                },
+                "citation": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": true
+                },
+                "transport": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "attempts",
+                        "timeout_ms",
+                        "max_response_bytes"
+                      ],
+                      "properties": {
+                        "attempts": {
+                          "const": 1
+                        },
+                        "timeout_ms": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 15000
+                        },
+                        "max_response_bytes": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4194304
+                        }
+                      }
+                    }
+                  ]
+                },
+                "data": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": true
+                },
+                "error": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "code",
+                        "message",
+                        "upstream_http_status",
+                        "retry_after"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "upstream_http_status": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "minimum": 100,
+                          "maximum": 599
+                        },
+                        "retry_after": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "boundaries": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 2
+                }
+              }
+            }
+          },
+          "policy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mode",
+              "cross_lane_join",
+              "composite_generation",
+              "causal_inference",
+              "culpability_inference",
+              "missing_value_policy"
+            ],
+            "properties": {
+              "mode": {
+                "const": "read_only_parallel_context"
+              },
+              "cross_lane_join": {
+                "const": "prohibited"
+              },
+              "composite_generation": {
+                "const": "prohibited"
+              },
+              "causal_inference": {
+                "const": "prohibited"
+              },
+              "culpability_inference": {
+                "const": "prohibited"
+              },
+              "missing_value_policy": {
+                "const": "unavailable_not_zero"
+              }
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 4
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_newsroom",
+      "title": "Read the evidence newsroom",
+      "description": "List current deterministic analyses with citations, correction metadata, publication gates, and explicit evidence limits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "generated_at",
+          "title",
+          "articles",
+          "feeds",
+          "verification"
+        ],
+        "properties": {
+          "schema": {
+            "const": "narcoscope.api.newsroom.v1"
+          },
+          "generated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "articles": {
+            "type": "array",
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "slug",
+                "title",
+                "dek",
+                "contentClass",
+                "dataAsOf",
+                "publishedAt",
+                "updatedAt",
+                "htmlUrl",
+                "dossierUrl",
+                "machineBriefUrl",
+                "revisionHash",
+                "contentHash",
+                "automationDisclosure",
+                "humanReviewStatus",
+                "correctionsStatus",
+                "rightToReplyStatus",
+                "testimonyIncluded",
+                "simulatedHumanVoicesIncluded"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "slug": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "dek": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "contentClass": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "dataAsOf": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                },
+                "publishedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "updatedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "htmlUrl": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "dossierUrl": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "machineBriefUrl": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "revisionHash": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "contentHash": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "automationDisclosure": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "humanReviewStatus": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "correctionsStatus": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rightToReplyStatus": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "testimonyIncluded": {
+                  "type": "boolean"
+                },
+                "simulatedHumanVoicesIncluded": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "feeds": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "json",
+              "atom"
+            ],
+            "properties": {
+              "json": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "atom": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            }
+          },
+          "verification": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pipeline_version",
+              "gates",
+              "citation_coverage",
+              "visual_citation_coverage",
+              "source_inventory",
+              "banned_claim_matches"
+            ],
+            "properties": {
+              "pipeline_version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "gates": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "citation_coverage": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": true
+              },
+              "visual_citation_coverage": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": true
+              },
+              "source_inventory": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": true
+              },
+              "banned_claim_matches": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_story",
+      "title": "Read a newsroom story artifact",
+      "description": "Fetch one story as metadata, a machine brief, or the cited dossier. Use the machine brief first for agent workflows.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "slug"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "artifact": {
+            "type": "string",
+            "enum": [
+              "metadata",
+              "machine-brief",
+              "dossier"
+            ],
+            "default": "machine-brief"
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "artifact",
+          "article",
+          "content"
+        ],
+        "properties": {
+          "schema": {
+            "const": "narcoscope.api.story.v1"
+          },
+          "artifact": {
+            "enum": [
+              "metadata",
+              "machine-brief",
+              "dossier"
+            ]
+          },
+          "article": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "slug",
+              "title",
+              "dek",
+              "contentClass",
+              "dataAsOf",
+              "publishedAt",
+              "updatedAt",
+              "htmlUrl",
+              "dossierUrl",
+              "machineBriefUrl",
+              "revisionHash",
+              "contentHash",
+              "automationDisclosure",
+              "humanReviewStatus",
+              "correctionsStatus",
+              "rightToReplyStatus",
+              "testimonyIncluded",
+              "simulatedHumanVoicesIncluded"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "slug": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dek": {
+                "type": "string",
+                "minLength": 1
+              },
+              "contentClass": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dataAsOf": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "publishedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "updatedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "htmlUrl": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "dossierUrl": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "machineBriefUrl": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "revisionHash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "contentHash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "automationDisclosure": {
+                "type": "string",
+                "minLength": 1
+              },
+              "humanReviewStatus": {
+                "type": "string",
+                "minLength": 1
+              },
+              "correctionsStatus": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rightToReplyStatus": {
+                "type": "string",
+                "minLength": 1
+              },
+              "testimonyIncluded": {
+                "type": "boolean"
+              },
+              "simulatedHumanVoicesIncluded": {
+                "type": "boolean"
+              }
+            }
+          },
+          "content": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_market_catalog",
+      "title": "Discover granular global market evidence",
+      "description": "Page drugs, arms and informal-economy indicators (page/limit, maximum 4), with native units, full coverage totals and licenses for sources on the page. Country/category/subgroup/selection lists have independent dimensionPagination; follow dimensionPage with the same dataset/indicator filters (dimensionLimit maximum 50). Retain dataset hashes across pages. Legacy atlas and prices remain distinct resources.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "enum": [
+              "global-drugs",
+              "global-arms-economy"
+            ]
+          },
+          "indicator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "default": 1
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "default": 4
+          },
+          "dimensionPage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "default": 1
+          },
+          "dimensionLimit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 25
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "status",
+          "generatedAt",
+          "unavailableDatasets",
+          "limitations",
+          "datasets",
+          "relatedResources",
+          "filters",
+          "pagination"
+        ],
+        "properties": {
+          "schema": {
+            "const": "narcoscope.global-market-catalog-page.v1"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "partial",
+              "unavailable",
+              "metadata_only"
+            ]
+          },
+          "generatedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unavailableDatasets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "global-drugs",
+                "global-arms-economy"
+              ]
+            },
+            "maxItems": 2
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "maxItems": 60
+          },
+          "datasets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title",
+                "sha256",
+                "generatedAt",
+                "publication",
+                "sources",
+                "indicators",
+                "coverage",
+                "limitations",
+                "sourceCount",
+                "indicatorCount"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "global-drugs",
+                    "global-arms-economy"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "generatedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "publication": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "policyId",
+                    "status",
+                    "sourceIds",
+                    "permissionEvidence",
+                    "observationScope",
+                    "reason"
+                  ],
+                  "properties": {
+                    "policyId": {
+                      "const": "narcoscope.publication-rights.2026-10-28.v1"
+                    },
+                    "status": {
+                      "enum": [
+                        "published",
+                        "partial",
+                        "metadata_only"
+                      ]
+                    },
+                    "sourceIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    },
+                    "permissionEvidence": {
+                      "type": "null"
+                    },
+                    "observationScope": {
+                      "const": "published_rows_only"
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "name",
+                      "publisher",
+                      "url",
+                      "downloadUrl",
+                      "license",
+                      "licenseUrl",
+                      "retrievedAt",
+                      "sha256",
+                      "bytes",
+                      "notes"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000
+                      },
+                      "publisher": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000
+                      },
+                      "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https://",
+                        "maxLength": 4096
+                      },
+                      "downloadUrl": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https://",
+                        "maxLength": 4096
+                      },
+                      "license": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000
+                      },
+                      "licenseUrl": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https://",
+                        "maxLength": 4096
+                      },
+                      "retrievedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "bytes": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "notes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2000
+                        },
+                        "maxItems": 60
+                      }
+                    }
+                  },
+                  "maxItems": 4
+                },
+                "indicators": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "sourceId",
+                      "market",
+                      "label",
+                      "unit",
+                      "measureType",
+                      "description",
+                      "limitations",
+                      "publication",
+                      "featured",
+                      "coverage",
+                      "dimensions",
+                      "dimensionPagination"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+                      },
+                      "sourceId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+                      },
+                      "market": {
+                        "type": "string",
+                        "enum": [
+                          "drugs",
+                          "arms",
+                          "economy"
+                        ]
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      "unit": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      "measureType": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2500
+                      },
+                      "limitations": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2000
+                        },
+                        "maxItems": 60
+                      },
+                      "publication": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "policyId",
+                          "status",
+                          "sourceIds",
+                          "permissionEvidence",
+                          "observationScope",
+                          "reason"
+                        ],
+                        "properties": {
+                          "policyId": {
+                            "const": "narcoscope.publication-rights.2026-10-28.v1"
+                          },
+                          "status": {
+                            "enum": [
+                              "published",
+                              "partial",
+                              "metadata_only"
+                            ]
+                          },
+                          "sourceIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "uniqueItems": true
+                          },
+                          "permissionEvidence": {
+                            "type": "null"
+                          },
+                          "observationScope": {
+                            "const": "published_rows_only"
+                          },
+                          "reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      },
+                      "featured": {
+                        "type": "boolean"
+                      },
+                      "coverage": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "observations",
+                          "numericObservations",
+                          "reported",
+                          "estimated",
+                          "unavailable",
+                          "firstPeriod",
+                          "lastPeriod",
+                          "firstNumericPeriod",
+                          "lastNumericPeriod"
+                        ],
+                        "properties": {
+                          "observations": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "numericObservations": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "reported": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "estimated": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "unavailable": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "firstPeriod": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "lastPeriod": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "firstNumericPeriod": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "lastNumericPeriod": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "dimensions": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "geographies",
+                          "categories",
+                          "subgroups",
+                          "selections"
+                        ],
+                        "properties": {
+                          "geographies": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "code",
+                                "name",
+                                "level"
+                              ],
+                              "properties": {
+                                "code": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 180
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 180
+                                },
+                                "level": {
+                                  "type": "string",
+                                  "enum": [
+                                    "country",
+                                    "region",
+                                    "city",
+                                    "world"
+                                  ]
+                                }
+                              }
+                            },
+                            "maxItems": 50
+                          },
+                          "categories": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 0,
+                              "maxLength": 500
+                            },
+                            "maxItems": 50
+                          },
+                          "subgroups": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 0,
+                              "maxLength": 500
+                            },
+                            "maxItems": 50
+                          },
+                          "selections": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "category",
+                                "subgroup",
+                                "firstPeriod",
+                                "lastPeriod",
+                                "lastNumericPeriod",
+                                "latestNumericObservations"
+                              ],
+                              "properties": {
+                                "category": {
+                                  "type": "string",
+                                  "minLength": 0,
+                                  "maxLength": 500
+                                },
+                                "subgroup": {
+                                  "type": "string",
+                                  "minLength": 0,
+                                  "maxLength": 500
+                                },
+                                "firstPeriod": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "lastPeriod": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "lastNumericPeriod": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "latestNumericObservations": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "maxItems": 50
+                          }
+                        }
+                      },
+                      "dimensionPagination": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "geographies",
+                          "categories",
+                          "subgroups",
+                          "selections"
+                        ],
+                        "properties": {
+                          "geographies": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "page",
+                              "limit",
+                              "total",
+                              "pages",
+                              "nextPage"
+                            ],
+                            "properties": {
+                              "page": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000000
+                              },
+                              "limit": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 50
+                              },
+                              "total": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "pages": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "nextPage": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 2
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "categories": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "page",
+                              "limit",
+                              "total",
+                              "pages",
+                              "nextPage"
+                            ],
+                            "properties": {
+                              "page": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000000
+                              },
+                              "limit": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 50
+                              },
+                              "total": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "pages": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "nextPage": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 2
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "subgroups": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "page",
+                              "limit",
+                              "total",
+                              "pages",
+                              "nextPage"
+                            ],
+                            "properties": {
+                              "page": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000000
+                              },
+                              "limit": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 50
+                              },
+                              "total": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "pages": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "nextPage": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 2
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "selections": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "page",
+                              "limit",
+                              "total",
+                              "pages",
+                              "nextPage"
+                            ],
+                            "properties": {
+                              "page": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000000
+                              },
+                              "limit": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 50
+                              },
+                              "total": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "pages": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "nextPage": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 2
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "maxItems": 4
+                },
+                "coverage": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "observations",
+                    "numericObservations",
+                    "reported",
+                    "estimated",
+                    "unavailable",
+                    "firstPeriod",
+                    "lastPeriod",
+                    "firstNumericPeriod",
+                    "lastNumericPeriod"
+                  ],
+                  "properties": {
+                    "observations": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "numericObservations": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "reported": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "estimated": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unavailable": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "firstPeriod": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "lastPeriod": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "firstNumericPeriod": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "lastNumericPeriod": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "maxItems": 60
+                },
+                "sourceCount": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "indicatorCount": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "maxItems": 2
+          },
+          "relatedResources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title",
+                "url",
+                "description"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                }
+              }
+            },
+            "maxItems": 10
+          },
+          "filters": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "dataset",
+              "indicator"
+            ],
+            "properties": {
+              "dataset": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "global-drugs",
+                      "global-arms-economy"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "indicator": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "pagination": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "page",
+              "limit",
+              "total",
+              "pages",
+              "nextPage"
+            ],
+            "properties": {
+              "page": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "pages": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "nextPage": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 2
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "query_market_observations",
+      "title": "Query granular market observations",
+      "description": "Filter published observations by dataset, indicator, geography, category, subgroup and inclusive reference period with bounded stable pagination (default 200, maximum 500). Retain dataset hashes across pages. Units, source locators, estimates and unavailable values remain explicit. No market-size aggregation, unit conversion or causal inference.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "enum": [
+              "global-drugs",
+              "global-arms-economy"
+            ]
+          },
+          "indicator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "geo": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "subgroup": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000,
+            "default": 1
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 200
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "status",
+          "generatedAt",
+          "unavailableDatasets",
+          "limitations",
+          "publication",
+          "filters",
+          "pagination",
+          "datasets",
+          "indicators",
+          "sources",
+          "observations"
+        ],
+        "properties": {
+          "schema": {
+            "const": "narcoscope.market-observations.v1"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "partial",
+              "unavailable",
+              "metadata_only"
+            ]
+          },
+          "generatedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unavailableDatasets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "global-drugs",
+                "global-arms-economy"
+              ]
+            },
+            "maxItems": 2
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "maxItems": 60
+          },
+          "publication": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "policyId",
+              "status",
+              "sourceIds",
+              "permissionEvidence",
+              "observationScope",
+              "reason"
+            ],
+            "properties": {
+              "policyId": {
+                "const": "narcoscope.publication-rights.2026-10-28.v1"
+              },
+              "status": {
+                "enum": [
+                  "published",
+                  "partial",
+                  "metadata_only"
+                ]
+              },
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "permissionEvidence": {
+                "type": "null"
+              },
+              "observationScope": {
+                "const": "published_rows_only"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "filters": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "dataset",
+              "indicator",
+              "geo",
+              "category",
+              "subgroup",
+              "from",
+              "to"
+            ],
+            "properties": {
+              "dataset": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "global-drugs",
+                      "global-arms-economy"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "indicator": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "geo": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "category": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "subgroup": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "from": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "to": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "pagination": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "page",
+              "limit",
+              "total",
+              "pages",
+              "nextPage"
+            ],
+            "properties": {
+              "page": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              },
+              "total": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "pages": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "nextPage": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 2
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "datasets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "sha256",
+                "generatedAt"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "global-drugs",
+                    "global-arms-economy"
+                  ]
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "generatedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "maxItems": 2
+          },
+          "indicators": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "sourceId",
+                "market",
+                "label",
+                "unit",
+                "measureType",
+                "description",
+                "limitations",
+                "datasetId"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+                },
+                "sourceId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+                },
+                "market": {
+                  "type": "string",
+                  "enum": [
+                    "drugs",
+                    "arms",
+                    "economy"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "measureType": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2500
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "maxItems": 60
+                },
+                "datasetId": {
+                  "type": "string",
+                  "enum": [
+                    "global-drugs",
+                    "global-arms-economy"
+                  ]
+                }
+              }
+            },
+            "maxItems": 1000
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "name",
+                "publisher",
+                "url",
+                "downloadUrl",
+                "license",
+                "licenseUrl",
+                "retrievedAt",
+                "sha256",
+                "bytes",
+                "notes",
+                "datasetId"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "publisher": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 4096
+                },
+                "downloadUrl": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 4096
+                },
+                "license": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "licenseUrl": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 4096
+                },
+                "retrievedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "maxItems": 60
+                },
+                "datasetId": {
+                  "type": "string",
+                  "enum": [
+                    "global-drugs",
+                    "global-arms-economy"
+                  ]
+                }
+              }
+            },
+            "maxItems": 160
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "indicatorId",
+                "geoCode",
+                "geoName",
+                "geoLevel",
+                "period",
+                "category",
+                "subgroup",
+                "value",
+                "lower",
+                "upper",
+                "status",
+                "sourceLocator",
+                "datasetId",
+                "sourceId",
+                "unit",
+                "measureType"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+                },
+                "indicatorId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+                },
+                "geoCode": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "geoName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "geoLevel": {
+                  "type": "string",
+                  "enum": [
+                    "country",
+                    "region",
+                    "city",
+                    "world"
+                  ]
+                },
+                "period": {
+                  "type": "string",
+                  "pattern": "^(18|19|20|21)[0-9]{2}(-(0[1-9]|1[0-2]))?$"
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 500
+                },
+                "subgroup": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 500
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "lower": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "upper": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "reported",
+                    "estimated",
+                    "unavailable"
+                  ]
+                },
+                "sourceLocator": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "datasetId": {
+                  "type": "string",
+                  "enum": [
+                    "global-drugs",
+                    "global-arms-economy"
+                  ]
+                },
+                "sourceId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "measureType": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              }
+            },
+            "maxItems": 500
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

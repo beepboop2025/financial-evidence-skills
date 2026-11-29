@@ -77,12 +77,16 @@ each package through the Microsoft 365 admin center (Agents, All agents, Add age
   to your org's app catalog" first (refused by the tenant's custom-app policy), so that step may
   matter too. Until this is settled: publish from the admin center with pre-install, wait for the
   agent to appear, and do not click Add.
-- **Indexed is not yet enough for Seiche.** The indexed Seiche copy still matched no function, even
-  for a prompt that named the agent. Seiche's tool definitions carry `outputSchema` blocks that
-  LiquiLens's do not; a copy without them is in the tenant for a re-test.
-- **What to do next.** Re-run the developer-mode check after a quiet period. If an indexed agent
-  still matches nothing, report it through Copilot's feedback box with the `#extensibility` tag, or
-  to the store concierge, quoting the conversation and request ids kept in the evidence folder.
+- **`outputSchema` stops function matching (confirmed 30 November 2026).** The indexed Seiche copy
+  matched no function while its pinned tool definitions carried `outputSchema` blocks. The same
+  copy rebuilt without them (package 1.0.1) matched all eight functions and called two for a
+  money-market question (conversation b2db8d0a, request b6ce3a9a). The build now drops
+  `outputSchema` from every shipped tool definition and the tests fail if one returns; Seiche
+  (1.0.5) and NarcoScope (1.0.2) are the packages that changed.
+- **What to do next.** Deliver Seiche 1.0.5 through the admin center with pre-install, wait for it
+  to appear, then re-run the developer-mode check. If an indexed agent still matches nothing,
+  report it through Copilot's feedback box with the `#extensibility` tag, or to the store
+  concierge, quoting the conversation and request ids kept in the evidence folder.
 - **Even an indexed agent needs prompts that match a function.** In one LiquiLens chat, "Summarize
   the latest RBI supervisory actions with dates and sources" matched no function. Microsoft's
   guidance is to write function descriptions as "Use this function when ..." and to keep them under

@@ -153,8 +153,14 @@ class MicrosoftAgentPackageTests(unittest.TestCase):
                 self.assertEqual(runtime["spec"]["mcp_tool_description"], {"file": "mcp-tools.json"})
                 shipped = json.loads(files["mcp-tools.json"])["tools"]
                 self.assertEqual([t["name"] for t in shipped], [n for n in snapshot if n in names])
+                # Copilot matched no function while the pinned definitions carried outputSchema
+                # (live test 29 to 30 Nov 2026); everything else ships exactly as the server lists it.
+                self.assertNotIn("outputSchema", files["mcp-tools.json"].decode())
+                self.assertNotIn("$schema", files["mcp-tools.json"].decode())
                 for tool in shipped:
-                    self.assertEqual(tool, snapshot[tool["name"]])
+                    expected = {k: v for k, v in snapshot[tool["name"]].items() if k != "outputSchema"}
+                    self.assertEqual(tool, expected)
+                    self.assertEqual(tool, builder.copilot_tool(snapshot[tool["name"]]))
                     self.assertTrue(tool["annotations"]["readOnlyHint"])
                 self.assertFalse([n for n in names if builder.CRYPTO_TOOL.search(n)])
                 self.assertLessEqual(len(names), 12)

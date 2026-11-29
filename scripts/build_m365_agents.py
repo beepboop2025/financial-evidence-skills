@@ -92,6 +92,18 @@ def store_tool_policy(agent_id: str, tools: list[dict]) -> list[str] | None:
     return [name for name in chosen if not CRYPTO_TOOL.search(name)]
 
 
+def copilot_tool(tool: dict) -> dict:
+    """Return one MCP tool definition as Microsoft 365 Copilot can use it: without outputSchema.
+
+    Live test, 29 to 30 Nov 2026, Microsoft 365 Copilot (Basic): with outputSchema in the pinned tool
+    definitions, the indexed Seiche agent matched none of its eight functions on any prompt. The same
+    package with outputSchema removed matched all eight and called two (conversation b2db8d0a,
+    request b6ce3a9a). The name, description and inputSchema are what Copilot plans with, so the
+    package ships every other field unchanged and drops only outputSchema.
+    """
+    return {key: value for key, value in tool.items() if key != "outputSchema"}
+
+
 def common_rules(name: str) -> list[str]:
     return [
         f"Answer only from {name} tool results. Every figure carries the source, the period or observation date "
@@ -156,7 +168,7 @@ def agent_files(source: dict, agent: dict, snapshot: dict) -> dict[str, bytes]:
         functions = [{"name": tool_name, "description": described[tool_name]} for tool_name in pinned]
         runtime["run_for_functions"] = list(pinned)
         runtime["spec"]["mcp_tool_description"] = {"file": "mcp-tools.json"}
-        package["mcp-tools.json"] = encode({"tools": [tool for tool in tools if tool["name"] in pinned]})
+        package["mcp-tools.json"] = encode({"tools": [copilot_tool(tool) for tool in tools if tool["name"] in pinned]})
     plugin = {
         "$schema": SCHEMAS["plugin"].format(version=source["plugin_schema_version"]),
         "schema_version": source["plugin_schema_version"],

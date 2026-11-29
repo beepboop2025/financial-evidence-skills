@@ -144,6 +144,11 @@ class MicrosoftAgentPackageTests(unittest.TestCase):
             snapshot = {t["name"]: t for t in json.loads((BASE / agent["id"] / "tools-snapshot.json").read_text())["tools"]}
             if plugin["functions"]:
                 names = [f["name"] for f in plugin["functions"]]
+                # Teams' upload validator (29 Nov 2026) rejects a declared function without a description.
+                for function in plugin["functions"]:
+                    self.assertEqual(function["description"], snapshot[function["name"]]["description"])
+                    self.assertTrue(function["description"].strip())
+                    self.assertEqual(builder.lint(function["description"]), [], function["name"])
                 self.assertEqual(runtime["run_for_functions"], names)
                 self.assertEqual(runtime["spec"]["mcp_tool_description"], {"file": "mcp-tools.json"})
                 shipped = json.loads(files["mcp-tools.json"])["tools"]

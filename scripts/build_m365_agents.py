@@ -137,7 +137,10 @@ def agent_files(source: dict, agent: dict, snapshot: dict) -> dict[str, bytes]:
         missing = sorted(set(pinned) - {tool["name"] for tool in tools})
         if missing or not pinned:
             raise ValueError(f"{slug}: pinned tools not in the snapshot: {missing}")
-        functions = [{"name": tool_name} for tool_name in pinned]
+        # Microsoft's package validator (unlike the published JSON schema) requires a description on
+        # every declared function; reuse the server's own tool description so the two never drift.
+        described = {tool["name"]: tool["description"] for tool in tools}
+        functions = [{"name": tool_name, "description": described[tool_name]} for tool_name in pinned]
         runtime["run_for_functions"] = list(pinned)
         runtime["spec"]["mcp_tool_description"] = {"file": "mcp-tools.json"}
         package["mcp-tools.json"] = encode({"tools": [tool for tool in tools if tool["name"] in pinned]})

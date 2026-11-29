@@ -10,34 +10,44 @@
   "privacy_policy_url": "https://liquilens.in/privacy/",
   "functions": [
     {
-      "name": "universe_search"
+      "name": "universe_search",
+      "description": "Search the RBI NBFC register. Supply q or a filter; a filter without q browses that slice. Registration does not establish creditworthiness."
     },
     {
-      "name": "ontology_context"
+      "name": "ontology_context",
+      "description": "Start here for a named bank, NBFC, series, market or place. Resolves a name or key (CIN, LEI, ISIN, CUSIP, series code) to one canonical id: identity, links, events and which LiquiLens, Seiche, Undertow and Palimpsest reads serve it, with exact arguments. Routing, not evidence."
     },
     {
-      "name": "institution_research_coverage"
+      "name": "institution_research_coverage",
+      "description": "Search Indian dossiers, RBI rows or NAFSCOB co-op census. Overlapping populations; listing grants no coverage or score."
     },
     {
-      "name": "banking_specialisation_coverage"
+      "name": "banking_specialisation_coverage",
+      "description": "Bank/SFB/UCB coverage, stale/missing evidence and separate census counts. No rating."
     },
     {
-      "name": "bank_asset_quality_review"
+      "name": "bank_asset_quality_review",
+      "description": "Cited bank/SFB/UCB NPA, PCR and capital evidence. Keep provisional updates and periods separate. No score, credit or execution authority."
     },
     {
-      "name": "bank_npa_reconciliation"
+      "name": "bank_npa_reconciliation",
+      "description": "Reconcile NPA movements; keep recoveries, write-offs, sales and upgrades distinct. Inputs are not authenticated."
     },
     {
-      "name": "institution_review_packet"
+      "name": "institution_review_packet",
+      "description": "Cited human review packet for an exact slug or unique normalized full name. No fuzzy match or new score; stale/dark gaps retained. Content hash detects alteration, not attestation or publication-time proof."
     },
     {
-      "name": "institution_evidence_monitor"
+      "name": "institution_evidence_monitor",
+      "description": "Bank/NBFC evidence, gaps and review alerts. slug: one record; slugs: watchlist; neither: all tracked. End-of-day as_of. No scoring or delivery authority."
     },
     {
-      "name": "rbi_supervisory_tape"
+      "name": "rbi_supervisory_tape",
+      "description": "RBI penalties, licence cancellations and directions, newest first with source URLs; missing snapshots stay explicit."
     },
     {
-      "name": "lending_geography"
+      "name": "lending_geography",
+      "description": "Co-op operating areas and dated district environment. IDs: in-dccb-, in-stcb-, in-dist-, in-state-. No score."
     }
   ],
   "runtimes": [

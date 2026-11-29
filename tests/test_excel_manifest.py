@@ -33,12 +33,47 @@ class VerificationManifestTests(unittest.TestCase):
             BUILD.operator_manifest(bad)
 
     def test_preexisting_query_is_rejected(self):
+        bad = self.source.replace(b'/office/excel/taskpane"', b'/office/excel/taskpane?unexpected=1"')
+        self.assertNotEqual(bad, self.source)
         with self.assertRaises(ValueError):
-            BUILD.operator_manifest(self.source.replace(b'taskpane.html"', b'taskpane.html?unexpected=1"'))
+            BUILD.operator_manifest(bad)
 
     def test_unrecognized_id_format_cannot_reuse_production_identity(self):
         with self.assertRaises(ValueError):
             BUILD.operator_manifest(self.source.replace(b"<Id>", b"<Id >"))
+
+
+class ProductionHostingTests(unittest.TestCase):
+    """Version 1.0.3.0 moved the task pane from GitHub Pages to the publisher's own domain."""
+
+    BASE = "https://liquilens.in/office/excel/"
+
+    def setUp(self):
+        self.root = ET.fromstring((ROOT / "docs/office/excel/manifest.xml").read_bytes())
+
+    def test_every_hosted_url_is_on_the_publisher_domain(self):
+        urls = [element.attrib["DefaultValue"] for element in self.root.iter()
+                if element.attrib.get("DefaultValue", "").startswith("http")]
+        self.assertGreaterEqual(len(urls), 9)
+        for url in urls:
+            self.assertTrue(url.startswith(self.BASE), url)
+        bt = "{http://schemas.microsoft.com/office/officeappbasictypes/1.0}"
+        ribbon = next(element for element in self.root.iter(bt + "Url") if element.attrib.get("id") == "Review.TaskpaneUrl")
+        self.assertEqual(self.root.find("app:DefaultSettings/app:SourceLocation", NS).attrib["DefaultValue"], self.BASE + "taskpane")
+        self.assertEqual(ribbon.attrib["DefaultValue"], self.BASE + "taskpane")
+        self.assertEqual(self.root.find("app:SupportUrl", NS).attrib["DefaultValue"], self.BASE + "support/")
+        self.assertEqual([domain.text for domain in self.root.findall("app:AppDomains/app:AppDomain", NS)], ["https://liquilens.in"])
+
+    def test_moving_the_host_advanced_the_cached_manifest_identity(self):
+        version = tuple(int(part) for part in self.root.findtext("app:Version", namespaces=NS).split("."))
+        self.assertGreater(version, (1, 0, 2, 0))
+
+    def test_task_pane_policy_links_resolve_on_the_publisher_domain(self):
+        page = (ROOT / "docs/office/excel/taskpane.html").read_text(encoding="utf-8")
+        for url in (self.BASE + "privacy/", self.BASE + "support/", "https://liquilens.in/financial-evidence/terms/"):
+            self.assertIn(f'href="{url}"', page)
+        self.assertNotIn('href="../', page)
+        self.assertNotIn('href="./privacy.html"', page)
 
 
 if __name__ == "__main__":

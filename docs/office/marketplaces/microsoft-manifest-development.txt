@@ -24,29 +24,29 @@ The manifest source location URLs are valid.: The manifest source location URLs 
 Supported Office Identified: Supported Office products were successfully determined.
 
 Support URL Present: The manifest support URL is present.
-  - Details: https://beepboop2025.github.io/financial-evidence-skills/support/
+  - Details: https://liquilens.in/office/excel/support/
 
 Valid Support URL structure: The manifest support URL has valid structure.
 
 Valid OnlineMeetingCommandSurface ExtensionPoint.: OnlineMeetingCommandSurface ExtensionPoint extracted from manifest is found to be valid.
 
 High Resolution Icon Present: A high resolution icon element was expected and is present.
-  - Details: https://beepboop2025.github.io/financial-evidence-skills/office/excel/icon-64.png
+  - Details: https://liquilens.in/office/excel/icon-64.png
 
 Supported High Resolution Icon URL File Extension: The manifest high resolution icon URL has a valid image file extension.
   - Details: png
 
 Secure High Resolution Icon URL: The manifest high resolution icon URL uses HTTPS.
-  - Details: https://beepboop2025.github.io/financial-evidence-skills/office/excel/icon-64.png
+  - Details: https://liquilens.in/office/excel/icon-64.png
 
 Icon Present: A icon element was expected and is present.
-  - Details: https://beepboop2025.github.io/financial-evidence-skills/office/excel/icon-32.png
+  - Details: https://liquilens.in/office/excel/icon-32.png
 
 Supported Icon URL File Extension: The manifest icon URL has a valid image file extension.
   - Details: png
 
 The manifest icon URL uses HTTPS.: Secure Icon URL
-  - Details: https://beepboop2025.github.io/financial-evidence-skills/office/excel/icon-32.png
+  - Details: https://liquilens.in/office/excel/icon-32.png
 
 Acceptance Test Completed: Acceptance test service has finished checking provided add-in.
 

@@ -1,13 +1,18 @@
-# Financial Evidence for Excel — certification notes
+# Financial Evidence for Excel: certification notes
 
 Package: [manifest.xml](../excel/manifest.xml). ID:
-`acdb8bb2-280d-4c73-aadc-bbd4e1427bf0`, version `1.0.2.0`.
+`acdb8bb2-280d-4c73-aadc-bbd4e1427bf0`, version `1.0.3.0`.
 Host: Workbook. Requirement: ExcelApi 1.1. Permission: ReadWriteDocument.
 Publisher and manifest ProviderName: LIQUILENS PRIVATE LIMITED.
 
-The task pane is hosted at
-`https://beepboop2025.github.io/financial-evidence-skills/office/excel/taskpane.html`.
-Confirm these exact bytes are published before beginning host acceptance. Use
+The task pane is hosted at `https://liquilens.in/office/excel/taskpane`, with
+the icons beside it, support at `https://liquilens.in/office/excel/support/`,
+privacy at `https://liquilens.in/office/excel/privacy/` and terms at
+`https://liquilens.in/financial-evidence/terms/`. Confirm the served bytes match
+`docs/office/excel` and `docs/office/office-core.js` before beginning host
+acceptance. No account, sign in, API key, licence key or test credential is
+needed; the reviewer needs network access to liquilens.in, agents.seiche.info
+and appsforoffice.microsoft.com. Use
 [Microsoft's supported sideload procedure](https://learn.microsoft.com/en-us/office/dev/add-ins/testing/sideload-office-add-ins-for-testing)
 for the host under review. A tenant policy can prevent sideloading; that outcome
 is an access gate, not a passed or failed runtime test.
@@ -50,7 +55,7 @@ The task pane sends only entered currencies/slugs to the public research gateway
 It does not send cells, sheet names, Microsoft identity or credentials. The
 ReadWriteDocument permission is used to check worksheet names for collisions
 and create new review sheets. It does not read or update existing cells.
-See [the exact Excel privacy notice](../excel/privacy.html).
+See [the exact Excel privacy policy](https://liquilens.in/office/excel/privacy/).
 
 The publisher's own acceptance copy can add `?operator=1` to both its base
 `SourceLocation` and the `Review.TaskpaneUrl` resource so verification calls
@@ -74,8 +79,10 @@ Forward Tab, visible focus and Return-to-refresh passed on Windows. Reverse Tab,
 full ribbon keyboard traversal, the native all-requests-failed network case,
 Mac/mobile and a new web run are still unqualified. The production manifest's
 validation is separate from installation through the test-only operator manifest.
-Retest those gates and record host/build, release hashes and results before
-extending supported-host claims. The screenshot is the original 2932×1404
+Version `1.0.3.0` changes only the hosting origin, policy links and the preview's
+empty-cell label (`(blank)`); it has no native run yet. Retest those gates on
+1.0.3.0, at least in Excel on the web and Excel on Mac, and record host/build,
+release hashes and results before extending supported-host claims. The screenshot is the original 2932×1404
 capture; check the active Partner Center form's dimensions before upload.
 Use the actual Partner Center account to verify publisher identity and program
 enrollment. The source files and this checklist are not account approval or
@@ -97,4 +104,4 @@ approval or private institutional controls.
 
 ## Verification identity
 
-Generate synthetic verification manifests with `scripts/build_excel_office_addin.py --operator-manifest /path/to/verification.xml`. The generated manifest has its own app ID and verification display name; never reuse the production app identity for an operator URL. Version 1.0.2.0 advances the production configuration past the earlier shared test identity. Historical 1.0.1.0 operator acceptance does not establish native acceptance of 1.0.2.0.
+Generate synthetic verification manifests with `scripts/build_excel_office_addin.py --operator-manifest /path/to/verification.xml`. The generated manifest has its own app ID and verification display name; never reuse the production app identity for an operator URL. Version 1.0.2.0 advanced the production configuration past the earlier shared test identity, and 1.0.3.0 moved hosting to liquilens.in. Historical 1.0.1.0 operator acceptance does not establish native acceptance of 1.0.2.0 or 1.0.3.0.

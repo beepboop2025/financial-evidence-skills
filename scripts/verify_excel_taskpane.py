@@ -164,7 +164,7 @@ def run(args):
             assert page.locator("#preview details").first.locator("tr").count() == 6
             funding_cells = page.locator("#preview details").first.locator("tr").nth(1).locator("td").all_inner_texts()
             assert funding_cells[2] == "0"
-            assert page.locator("#preview details").first.locator("tr").nth(2).locator("td").nth(2).inner_text() == "—"
+            assert page.locator("#preview details").first.locator("tr").nth(2).locator("td").nth(2).inner_text() == "(blank)"
             page.get_by_text("Institutions preview", exact=True).click()
             assert "unknown-bank" in page.locator("#preview").inner_text()
             assert "not_covered" in page.locator("#preview").inner_text()

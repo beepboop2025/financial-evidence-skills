@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "d64645b0-1632-4827-90e5-058c17eaf964",
+  "developer": {
+    "name": "LIQUILENS PRIVATE LIMITED",
+    "websiteUrl": "https://liquilens.in/",
+    "privacyUrl": "https://liquilens.in/privacy/",
+    "termsOfUseUrl": "https://liquilens.in/terms/"
+  },
+  "name": {
+    "short": "Seiche",
+    "full": "Seiche: funding and money-market research"
+  },
+  "description": {
+    "short": "Free, source-dated funding, money-market and reference FX research",
+    "full": "Seiche brings source-dated funding and money-market research into Microsoft 365 Copilot. It is a free public research service from LIQUILENS PRIVATE LIMITED, and it stays free.\n\nAsk about dollar and Indian money-market conditions, country funding references, GIFT City and India-UAE funding context, or reference FX history, and the agent reads Seiche's research tools. Each value comes back with its source, observation date, unit and any restriction on its reuse. You can also check which sources are available today, review data freshness and source faults, discover related public datasets, and work through a gold inventory financing scenario from your own assumptions.\n\nSeiche keeps structural, observed, derived, restricted and unavailable evidence apart. Legacy forecasts, stress scores, backtests and replays are unavailable while their sources are qualified, and the agent reports them as unavailable rather than reconstructing them. Funding Pop, a separate research-only block, is quoted with its label.\n\nSeiche supports research. It does not execute trades, approve investments, certify compliance or read private records. Reference FX values are reference rates, not executable quotes."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#5AA9E6",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "seicheAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}

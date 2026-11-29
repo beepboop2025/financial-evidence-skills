@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "Seiche",
+  "namespace": "seiche",
+  "description_for_human": "Free, source-dated funding, money-market and reference FX research.",
+  "description_for_model": "Read-only research on public funding, money-market, policy-rate and reference FX evidence for the United States, India and other supported countries, with source rights, data freshness, GIFT City context, dataset discovery and a gold financing scenario computed from stated assumptions.",
+  "contact_email": "mrinal@liquilens.in",
+  "legal_info_url": "https://liquilens.in/terms/",
+  "privacy_policy_url": "https://liquilens.in/privacy/",
+  "functions": [],
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "auth": {
+        "type": "None"
+      },
+      "spec": {
+        "url": "https://api.seiche.info/mcp"
+      },
+      "run_for_functions": [
+        "*"
+      ]
+    }
+  ]
+}

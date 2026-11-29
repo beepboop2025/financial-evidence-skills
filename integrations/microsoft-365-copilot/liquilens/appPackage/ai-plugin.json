@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "LiquiLens",
+  "namespace": "liquilens",
+  "description_for_human": "Cited research on India's banks, NBFCs and co-operative banks from public records.",
+  "description_for_model": "Read-only research on Indian banks, non-bank lenders and co-operative banks from cited public records: institution identity lookups, filed asset quality and capital figures, NPA movement checks, the RBI register of non-bank lenders, RBI supervisory actions, evidence monitoring for a watchlist, co-operative bank lending geography and sourced review packets.",
+  "contact_email": "mrinal@liquilens.in",
+  "legal_info_url": "https://liquilens.in/terms/",
+  "privacy_policy_url": "https://liquilens.in/privacy/",
+  "functions": [
+    {
+      "name": "universe_search"
+    },
+    {
+      "name": "ontology_context"
+    },
+    {
+      "name": "institution_research_coverage"
+    },
+    {
+      "name": "banking_specialisation_coverage"
+    },
+    {
+      "name": "bank_asset_quality_review"
+    },
+    {
+      "name": "bank_npa_reconciliation"
+    },
+    {
+      "name": "institution_review_packet"
+    },
+    {
+      "name": "institution_evidence_monitor"
+    },
+    {
+      "name": "rbi_supervisory_tape"
+    },
+    {
+      "name": "lending_geography"
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "auth": {
+        "type": "None"
+      },
+      "spec": {
+        "url": "https://api.liquilens.in/mcp",
+        "mcp_tool_description": {
+          "file": "mcp-tools.json"
+        }
+      },
+      "run_for_functions": [
+        "universe_search",
+        "ontology_context",
+        "institution_research_coverage",
+        "banking_specialisation_coverage",
+        "bank_asset_quality_review",
+        "bank_npa_reconciliation",
+        "institution_review_packet",
+        "institution_evidence_monitor",
+        "rbi_supervisory_tape",
+        "lending_geography"
+      ]
+    }
+  ]
+}

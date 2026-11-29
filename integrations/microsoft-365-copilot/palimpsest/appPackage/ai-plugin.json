@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "Palimpsest",
+  "namespace": "palimpsest",
+  "description_for_human": "Open observatory of censorship, publication rights and AI model evaluations.",
+  "description_for_model": "Read-only public-interest research: internet censorship and information-control measurements, a cross-signal board verdict, China economic publication-rights metadata, a sourced evidence newsroom and tamper-evident evaluation records for deployed language models.",
+  "contact_email": "mrinal@liquilens.in",
+  "legal_info_url": "https://liquilens.in/terms/",
+  "privacy_policy_url": "https://liquilens.in/privacy/",
+  "functions": [],
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "auth": {
+        "type": "None"
+      },
+      "spec": {
+        "url": "https://api.seiche.info/palimpsest/mcp"
+      },
+      "run_for_functions": [
+        "*"
+      ]
+    }
+  ]
+}

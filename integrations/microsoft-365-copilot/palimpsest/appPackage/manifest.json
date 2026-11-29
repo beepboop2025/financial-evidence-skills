@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "8f5c53b7-d19f-4dab-a976-576bcac05416",
+  "developer": {
+    "name": "LIQUILENS PRIVATE LIMITED",
+    "websiteUrl": "https://liquilens.in/",
+    "privacyUrl": "https://liquilens.in/privacy/",
+    "termsOfUseUrl": "https://liquilens.in/terms/"
+  },
+  "name": {
+    "short": "Palimpsest",
+    "full": "Palimpsest: censorship, publication rights and model evaluations"
+  },
+  "description": {
+    "short": "Open observatory of censorship, publication rights and AI model evaluations",
+    "full": "Palimpsest is an open public-interest observatory published by LIQUILENS PRIVATE LIMITED. It sells nothing. In Microsoft 365 Copilot, the agent reads Palimpsest's timestamped signals across three separate applications.\n\nInternet censorship and information control: reachability measurements for websites, messengers and circumvention tools, takedown and redaction pressure, and a cross-signal board verdict, each with its generated time and upstream sources.\n\nChina economic publication rights: the current rights decision for China economic collections, with its evaluation time and counts. Under the current policy these collections are metadata only, so the agent returns no values or derivatives.\n\nAI model evaluation: tamper-evident, pre-registered evaluation records for deployed language models, with their published protocols and stated limits. Different evaluation suites answer different questions and are never pooled.\n\nEvery reading keeps its source, date and health state. Restricted or unavailable evidence is never reported as zero, calm or healthy. Palimpsest holds no private communications or personal data."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#2DD4BF",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "palimpsestAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}

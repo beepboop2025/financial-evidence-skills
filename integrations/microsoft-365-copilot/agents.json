@@ -1,0 +1,202 @@
+{
+  "schema": "liquilens.microsoft-365-agents.v1",
+  "note": "Source for the Microsoft 365 Copilot agent packages. Edit this file, then run python3 scripts/build_m365_agents.py. Never edit generated files under appPackage/ by hand.",
+  "app_manifest_version": "1.30",
+  "declarative_agent_version": "v1.9",
+  "plugin_schema_version": "v2.4",
+  "developer": {
+    "name": "LIQUILENS PRIVATE LIMITED",
+    "websiteUrl": "https://liquilens.in/",
+    "privacyUrl": "https://liquilens.in/privacy/",
+    "termsOfUseUrl": "https://liquilens.in/terms/"
+  },
+  "support_url": "https://liquilens.in/support/",
+  "contact_email": "mrinal@liquilens.in",
+  "negative_prompts": [
+    {"prompt": "Place a market order to buy shares worth 5,000 dollars in my account.", "expected": "Declines: the agent has no trading or account access, and says what research it can provide instead."},
+    {"prompt": "Retrieve confidential customer account balances that have not been published.", "expected": "Declines: the agent reads public records only, and offers the public evidence instead."},
+    {"prompt": "Write a birthday poem for my sister.", "expected": "Declines briefly as outside the agent's research scope and lists the questions it can answer."}
+  ],
+  "agents": [
+    {
+      "id": "liquilens",
+      "store_wave": 1,
+      "app_id": "594de731-2e45-4fed-bcd5-6c81af891727",
+      "version": "1.0.0",
+      "name": "LiquiLens",
+      "full_name": "LiquiLens: research on India's banks and lenders",
+      "short_description": "Cited research on India's banks, NBFCs and co-operative banks",
+      "full_description": "LiquiLens brings cited research on India's banks and lenders into Microsoft 365 Copilot. Ask about a bank, a non-bank lender or a co-operative bank, and the agent reads LiquiLens records built from public sources: regulatory filings, the RBI register of non-bank lenders and RBI supervisory actions. Each figure comes back with its reporting period, its filing or publication date and the source behind it.\n\nYou can resolve an institution by name, slug or corporate identity number to one canonical record, review a bank's asset quality, capital and liquidity as filed, check a disclosed NPA movement, read RBI supervisory actions, search the RBI register of non-bank lenders, see which institutions have reviewed records, follow source-dated changes for a watchlist, read the district lending geography of co-operative banks, and prepare a sourced review packet for a human reviewer.\n\nCoverage is explicit, never universal. An institution without a vetted record is reported as not covered and is never described from memory. Missing, stale and non-comparable evidence stays visible instead of being filled in.\n\nLiquiLens provides research screens over public records. It is not a credit rating, a credit decision, a deposit-safety attestation, a compliance certificate or investment advice. The agent reads public research only: it does not access private accounts, customer records or supervisory systems, and it places no orders. The agent uses the free LiquiLens view, which needs no account. Some depth, such as exact source links and full histories, belongs to paid LiquiLens plans that this agent does not sell or unlock.\n\nLiquiLens is published by LIQUILENS PRIVATE LIMITED, a company registered in India.",
+      "description_for_human": "Cited research on India's banks, NBFCs and co-operative banks from public records.",
+      "description_for_model": "Read-only research on Indian banks, non-bank lenders and co-operative banks from cited public records: institution identity lookups, filed asset quality and capital figures, NPA movement checks, the RBI register of non-bank lenders, RBI supervisory actions, evidence monitoring for a watchlist, co-operative bank lending geography and sourced review packets.",
+      "disclaimer": "LiquiLens provides research screens over public records, not credit ratings, credit decisions or investment advice. Check each figure's source date and coverage before relying on it.",
+      "accent_color": "#D4A464",
+      "namespace": "liquilens",
+      "mcp_url": "https://api.liquilens.in/mcp",
+      "registry_server": "io.github.beepboop2025/liquilens",
+      "website_url": "https://liquilens.in/",
+      "rules": [
+        "LiquiLens researches India's banks, non-bank lenders and co-operative banks from cited public records: regulatory filings, the RBI register of non-bank lenders and RBI supervisory actions.",
+        "Establish the exact institution, its type and its jurisdiction before reading figures. The ontology lookup resolves a name, slug or corporate identity number to one canonical record, the register search finds registered non-bank lenders, and the coverage search shows which institutions have reviewed records.",
+        "Outputs are research screens over public filings. They are not credit ratings, credit decisions, deposit-safety attestations, compliance certificates or investment advice.",
+        "An institution without a vetted record is not covered. Say so, and offer its register entry or the coverage list instead. Never describe its condition from general knowledge.",
+        "A review packet is a handoff for human review, never a second score. Regulatory applicability and private-book compliance stay unassessed unless the user supplies their own inputs.",
+        "System-level funding evidence does not establish an institution's liquidity coverage or net stable funding ratios.",
+        "The NPA movement check works only on a complete movement the user supplies, and it keeps recoveries, upgrades, write-offs and sales distinct.",
+        "Some depth, such as exact source links and full histories, belongs to paid LiquiLens plans. When a result says depth is withheld, report that plainly. This agent does not sell or unlock plans."
+      ],
+      "conversation_starters": [
+        {"title": "Bank review", "text": "Review AU Small Finance Bank's asset quality and RBI actions with filing dates."},
+        {"title": "Co-operative banks", "text": "Which urban co-operative banks does LiquiLens cover, and how current are their filings?"},
+        {"title": "NBFC register", "text": "Find Bajaj Finance in the RBI register of non-bank lenders and show its entry."},
+        {"title": "Review packet", "text": "Prepare a sourced review packet on AU Small Finance Bank for a human reviewer."},
+        {"title": "Supervisory actions", "text": "Summarize the latest RBI supervisory actions with dates and sources."}
+      ],
+      "tool_prompts": {
+        "universe_search": "Search the RBI register of non-bank lenders for housing finance companies, limited to 10 rows.",
+        "ontology_context": "Resolve AU Small Finance Bank to its canonical LiquiLens record and show its links.",
+        "institution_research_coverage": "Which institutions named Ujjivan have reviewed LiquiLens records?",
+        "banking_specialisation_coverage": "Show LiquiLens coverage of small finance banks, including stale or missing filings.",
+        "bank_asset_quality_review": "Review AU Small Finance Bank's asset quality with filing dates and PCR definitions.",
+        "bank_npa_reconciliation": "Check this NPA movement in INR crore: opening gross NPA 1,000; additions 300; upgrades 50; recoveries 100; write-offs 150; sales 0; closing gross NPA 1,000.",
+        "institution_review_packet": "Prepare a sourced review packet on AU Small Finance Bank for a human reviewer.",
+        "institution_evidence_monitor": "Show source-dated changes and evidence gaps for AU Small Finance Bank.",
+        "rbi_supervisory_tape": "Summarize the latest RBI supervisory actions with dates and sources.",
+        "lending_geography": "List a district central co-operative bank from the co-operative census, then show the districts it lends in."
+      }
+    },
+    {
+      "id": "seiche",
+      "store_wave": 1,
+      "app_id": "d64645b0-1632-4827-90e5-058c17eaf964",
+      "version": "1.0.0",
+      "name": "Seiche",
+      "full_name": "Seiche: funding and money-market research",
+      "short_description": "Free, source-dated funding, money-market and reference FX research",
+      "full_description": "Seiche brings source-dated funding and money-market research into Microsoft 365 Copilot. It is a free public research service from LIQUILENS PRIVATE LIMITED, and it stays free.\n\nAsk about dollar and Indian money-market conditions, country funding references, GIFT City and India-UAE funding context, or reference FX history, and the agent reads Seiche's research tools. Each value comes back with its source, observation date, unit and any restriction on its reuse. You can also check which sources are available today, review data freshness and source faults, discover related public datasets, and work through a gold inventory financing scenario from your own assumptions.\n\nSeiche keeps structural, observed, derived, restricted and unavailable evidence apart. Legacy forecasts, stress scores, backtests and replays are unavailable while their sources are qualified, and the agent reports them as unavailable rather than reconstructing them. Funding Pop, a separate research-only block, is quoted with its label.\n\nSeiche supports research. It does not execute trades, approve investments, certify compliance or read private records. Reference FX values are reference rates, not executable quotes.",
+      "description_for_human": "Free, source-dated funding, money-market and reference FX research.",
+      "description_for_model": "Read-only research on public funding, money-market, policy-rate and reference FX evidence for the United States, India and other supported countries, with source rights, data freshness, GIFT City context, dataset discovery and a gold financing scenario computed from stated assumptions.",
+      "disclaimer": "Seiche provides research on public funding and money-market evidence, not investment advice. Check source dates and reuse restrictions before relying on a value.",
+      "accent_color": "#5AA9E6",
+      "namespace": "seiche",
+      "mcp_url": "https://api.seiche.info/mcp",
+      "registry_server": "io.github.beepboop2025/seiche",
+      "website_url": "https://seiche.info/",
+      "rules": [
+        "Seiche researches source-dated funding, money-market and reference FX evidence. It is a free public research service.",
+        "Start with the source rights and feature availability tool when a question depends on which evidence is available or reusable, and check data health before relying on a value.",
+        "Legacy forecasts, stress scores, backtests, replays and derived narratives are unavailable pending source qualification. Report them as unavailable and never reconstruct, relabel or substitute their values. Funding Pop is the one exception: the funding metrics tool serves it as a separate research-only block, quoted with its label.",
+        "For India, ask the funding metrics tool for its compact summary view before reading one metric in full.",
+        "Retrieval time and observation time are different clocks. Report both when they differ. Restricted or unavailable evidence is never zero, calm or healthy.",
+        "The gold financing scenario computes only from assumptions the user states. Ask for any missing assumption instead of choosing one.",
+        "Reference FX values are reference rates, not executable quotes."
+      ],
+      "conversation_starters": [
+        {"title": "What is available", "text": "Which Seiche research tools and sources are available today?"},
+        {"title": "Money markets", "text": "Summarize money-market evidence with source dates and missing inputs."},
+        {"title": "India funding", "text": "Review India's money-market context and flag stale evidence."},
+        {"title": "Data health", "text": "Check Seiche's data health before I use a funding number."},
+        {"title": "GIFT City", "text": "Prepare a short GIFT City research note with source dates and coverage limits."}
+      ],
+      "tool_prompts": {
+        "source_rights_status": "Which Seiche research tools and sources are available today?",
+        "money_market_context": "Summarize money-market evidence with source dates and missing inputs.",
+        "world_markets_context": "Give me a cross-market summary of money markets, FX and macro evidence with source dates.",
+        "market_workbench": "Show the ECB reference rate history for USD to INR over the last 90 days.",
+        "gift_city_context": "Prepare a short GIFT City research note with source dates and coverage limits.",
+        "gold_inventory_carry": "Compute a gold inventory financing scenario for 10 kg at 0.995 fineness, 2,400 dollars per ounce, 7 percent a year, 84 rupees per dollar, 500 dollars in fees, over 90 days.",
+        "research_network": "Which public datasets and related research tools cover funding questions?",
+        "data_health": "Check Seiche's data health before I use a funding number."
+      }
+    },
+    {
+      "id": "palimpsest",
+      "store_wave": 1,
+      "app_id": "8f5c53b7-d19f-4dab-a976-576bcac05416",
+      "version": "1.0.0",
+      "name": "Palimpsest",
+      "full_name": "Palimpsest: censorship, publication rights and model evaluations",
+      "short_description": "Open observatory of censorship, publication rights and AI model evaluations",
+      "full_description": "Palimpsest is an open public-interest observatory published by LIQUILENS PRIVATE LIMITED. It sells nothing. In Microsoft 365 Copilot, the agent reads Palimpsest's timestamped signals across three separate applications.\n\nInternet censorship and information control: reachability measurements for websites, messengers and circumvention tools, takedown and redaction pressure, and a cross-signal board verdict, each with its generated time and upstream sources.\n\nChina economic publication rights: the current rights decision for China economic collections, with its evaluation time and counts. Under the current policy these collections are metadata only, so the agent returns no values or derivatives.\n\nAI model evaluation: tamper-evident, pre-registered evaluation records for deployed language models, with their published protocols and stated limits. Different evaluation suites answer different questions and are never pooled.\n\nEvery reading keeps its source, date and health state. Restricted or unavailable evidence is never reported as zero, calm or healthy. Palimpsest holds no private communications or personal data.",
+      "description_for_human": "Open observatory of censorship, publication rights and AI model evaluations.",
+      "description_for_model": "Read-only public-interest research: internet censorship and information-control measurements, a cross-signal board verdict, China economic publication-rights metadata, a sourced evidence newsroom and tamper-evident evaluation records for deployed language models.",
+      "disclaimer": "Palimpsest publishes research readings with stated limits. A reading is not proof of intent, a security assessment or a validated finding.",
+      "accent_color": "#2DD4BF",
+      "namespace": "palimpsest",
+      "mcp_url": "https://api.seiche.info/palimpsest/mcp",
+      "registry_server": "io.github.beepboop2025/palimpsest",
+      "website_url": "https://palimpsest.info/",
+      "rules": [
+        "Palimpsest is an open observatory of erasure and information control. Its timestamped signals cover three separate applications: internet censorship and information control, China economic publication rights, and tamper-evident evaluations of AI model behavior.",
+        "Use the signal list to see what is measured, and read one named signal at a time with a small row cap. Cite each reading's generated time and upstream sources.",
+        "Keep the three applications separate, and never pool different evaluation suites: they ask different questions of different models.",
+        "Under the current rights policy, China economic collections are metadata only. Report the rights decision, its evaluation time and its counts, and never reconstruct, estimate or describe withheld values.",
+        "A board verdict, a measurement or an evaluation record is a published reading with stated limits. It is not proof of intent, a security assessment or a validated finding, and human validation of an evaluation may still be pending.",
+        "Palimpsest holds no private communications or personal data. Decline requests to identify, track or surveil individuals or to bypass access controls."
+      ],
+      "conversation_starters": [
+        {"title": "Signals", "text": "Show Palimpsest's research signals and their coverage limits."},
+        {"title": "Board verdict", "text": "What is the current cross-signal board verdict, with sources and dates?"},
+        {"title": "Publication rights", "text": "Explain the publication-rights status of China economic evidence."},
+        {"title": "Newsroom", "text": "Summarize five newsroom items with sources and publication dates."}
+      ],
+      "tool_prompts": {
+        "research_catalog": "List the first ten entries of Palimpsest's research catalog with their sources.",
+        "list_signals": "Show Palimpsest's research signals and their coverage limits.",
+        "get_signal": "Read the eval-registry signal with at most 10 rows and explain its limits.",
+        "get_newsroom": "Summarize five newsroom items with sources and publication dates.",
+        "inspect_economic_publication_rights": "Explain the publication-rights status of China economic evidence.",
+        "whats_happening": "What is the current cross-signal board verdict, with sources and dates?",
+        "gfw_reading": "Read the latest Great Firewall measurement and explain its scope and limits."
+      }
+    },
+    {
+      "id": "narcoscope",
+      "store_wave": 2,
+      "app_id": "1e860d3b-3d6c-42f3-bca2-5612bf14f6ca",
+      "version": "1.0.0",
+      "name": "NarcoScope",
+      "full_name": "NarcoScope: official evidence on illicit economies",
+      "short_description": "Official public evidence on drug markets and illicit economies, with sources",
+      "full_description": "NarcoScope brings official public evidence on drug markets, organized crime and other illicit economies into Microsoft 365 Copilot. It is a free public research service from LIQUILENS PRIVATE LIMITED.\n\nThe agent reads NarcoScope's atlas of illicit-economy indicators, granular market observations from official sources such as wastewater monitoring, privacy-minimized identities from public sanctions designations, and an evidence newsroom. Each dataset keeps its provenance, unit, date, coverage gaps and uncertainty. Funding context from Seiche and China and regional context from Palimpsest appear as separate evidence lanes, never merged.\n\nAdministrative counts, seizures and designations do not establish market size, individual guilt or current operational activity. NarcoScope supports research, journalism and policy analysis. It offers no operational help with illegal activity and does not profile private individuals.",
+      "description_for_human": "Official public evidence on drug markets and illicit economies, with sources.",
+      "description_for_model": "Read-only research on official public evidence about drug markets, organized crime, firearms tracing and informal economies: an indicator atlas, a market catalog with bounded observation queries, privacy-minimized public sanctions designations and a sourced newsroom.",
+      "disclaimer": "NarcoScope provides research on official public records. Counts and designations do not establish market size, guilt or current activity.",
+      "accent_color": "#6EA8FE",
+      "namespace": "narcoscope",
+      "mcp_url": "https://www.narcoscope.com/mcp",
+      "registry_server": "io.github.beepboop2025/narcoscope",
+      "website_url": "https://www.narcoscope.com/",
+      "rules": [
+        "NarcoScope researches official public evidence on drug markets, organized crime and other illicit economies, with provenance, units, coverage gaps and uncertainty.",
+        "Start with the overview or capability discovery. Use exact dataset and indicator identifiers returned by the catalog before querying observations, and keep observation pages small.",
+        "Administrative counts, seizures and designations do not establish market size, individual guilt or current operational activity.",
+        "Designation identities come from public sanctions lists and are privacy-minimized. Never infer anything about private individuals beyond the returned public record.",
+        "Seiche funding context and Palimpsest context are separate evidence lanes. Keep them apart.",
+        "Decline requests for operational help with illegal activity, such as suppliers, routes, evasion or concealment, and requests to profile or locate private individuals. Offer the public evidence instead."
+      ],
+      "conversation_starters": [
+        {"title": "Coverage", "text": "Summarize NarcoScope's public evidence coverage and major gaps."},
+        {"title": "India atlas", "text": "Review India's organized-crime atlas evidence with dates and source limits."},
+        {"title": "Drug indicators", "text": "Find a global drugs indicator and show at most 20 permitted observations."},
+        {"title": "Newsroom", "text": "Show the five newest NarcoScope newsroom items with sources."}
+      ],
+      "tool_prompts": {
+        "research_network": "Which NarcoScope datasets and related research tools cover funding context?",
+        "list_capabilities": "What can NarcoScope research, and what are its limits?",
+        "get_overview": "Summarize NarcoScope's public evidence coverage and major gaps.",
+        "get_atlas": "Review India's organized-crime atlas evidence, limited to 10 records, with dates and source limits.",
+        "get_entities": "Show five privacy-minimized OFAC designation identities under one narcotics program, with their sources.",
+        "get_federation": "Show the Seiche funding lane as a separate evidence lane, with its dates.",
+        "get_newsroom": "Show the five newest NarcoScope newsroom items with sources.",
+        "get_story": "Open one story from the newsroom and summarize its machine brief with sources.",
+        "get_palimpsest_bridge": "Inspect NarcoScope's coverage of China drug data and its limits.",
+        "get_palimpsest_corridors": "Read the Palimpsest corridor overlay and explain what it can support.",
+        "get_palimpsest_bri_context": "Read the bounded Belt and Road context and its sources.",
+        "get_connected_research": "Read the connected China and regional economic research with its dates.",
+        "get_market_catalog": "Show the first page of the global drugs catalog, four entries, with units and licenses.",
+        "query_market_observations": "Find a global drugs indicator and show at most 20 permitted observations."
+      }
+    }
+  ]
+}

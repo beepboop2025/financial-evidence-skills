@@ -1,0 +1,1719 @@
+{
+  "schema": "liquilens.mcp-tools-snapshot.v1",
+  "url": "https://api.seiche.info/mcp",
+  "captured_at": "2026-11-29T11:48:29Z",
+  "server": {
+    "name": "seiche",
+    "title": "Seiche: World-markets evidence terminal",
+    "version": "0.16.18"
+  },
+  "method": "initialize, notifications/initialized, tools/list (read-only; no tools/call)",
+  "tools": [
+    {
+      "name": "source_rights_status",
+      "title": "Source rights and feature availability",
+      "description": "List the research tools available in this release, the one legacy reading shown research only (Funding Pop, in the funding metrics tool), and the legacy features withheld pending source qualification. Returns policy and source-rights metadata only; does not grant redistribution rights or certify freshness.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Release availability and source reuse boundaries.",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "False for a tool failure."
+          },
+          "status": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "policy": {
+            "type": "string"
+          },
+          "context_only": {
+            "type": "boolean"
+          },
+          "available_tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unavailable_tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rights_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "boundary": {
+            "type": "string"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "schema",
+              "status",
+              "policy",
+              "context_only",
+              "available_tools",
+              "unavailable_tools",
+              "rights_urls",
+              "boundary"
+            ],
+            "properties": {
+              "schema": {
+                "const": "seiche.source-rights-status.v1"
+              },
+              "context_only": {
+                "const": true
+              }
+            }
+          },
+          {
+            "required": [
+              "ok",
+              "status",
+              "category",
+              "reason"
+            ],
+            "properties": {
+              "ok": {
+                "const": false
+              },
+              "status": {
+                "const": "FAILED"
+              }
+            }
+          }
+        ],
+        "additionalProperties": true
+      },
+      "annotations": {
+        "title": "Source rights and feature availability",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "gift_city_context",
+      "title": "GIFT City and India-UAE funding desk",
+      "description": "Read dated USD/INR funding, separate ECB and CBUAE VAT FX references, and CFTC COMEX gold positioning. Cache-only research with source clocks; no executable prices or regulatory eligibility determination.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Dated India-UAE funding, FX and gold evidence.",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "False for a tool failure."
+          },
+          "status": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "generated_at": {
+            "type": "string"
+          },
+          "context_only": {
+            "type": "boolean"
+          },
+          "funding": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "forex": {
+            "type": "object"
+          },
+          "gold": {
+            "type": "object"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "methodology": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "eligibility": {
+            "type": "object"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "schema",
+              "status",
+              "generated_at",
+              "context_only",
+              "funding",
+              "forex",
+              "gold",
+              "sources",
+              "methodology",
+              "eligibility"
+            ],
+            "properties": {
+              "schema": {
+                "const": "seiche.gift-city.v1"
+              },
+              "context_only": {
+                "const": true
+              }
+            }
+          },
+          {
+            "required": [
+              "ok",
+              "status",
+              "category",
+              "reason"
+            ],
+            "properties": {
+              "ok": {
+                "const": false
+              },
+              "status": {
+                "const": "FAILED"
+              }
+            }
+          }
+        ],
+        "additionalProperties": true
+      },
+      "annotations": {
+        "title": "GIFT City and India-UAE funding desk",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "gold_inventory_carry",
+      "title": "Gold inventory financing scenario",
+      "description": "Calculate fine gold, simple financing cost and INR per fine gram from explicit decimal-string assumptions. All inputs are caller supplied, no quote is verified, and inputs are not persisted.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "quantity_kg": {
+            "type": "string",
+            "pattern": "^[0-9]{1,12}(\\.[0-9]{1,12})?$",
+            "maxLength": 25
+          },
+          "fineness": {
+            "type": "string",
+            "pattern": "^[0-9]{1,12}(\\.[0-9]{1,12})?$",
+            "maxLength": 25
+          },
+          "price_usd_per_oz": {
+            "type": "string",
+            "pattern": "^[0-9]{1,12}(\\.[0-9]{1,12})?$",
+            "maxLength": 25
+          },
+          "annual_rate_pct": {
+            "type": "string",
+            "pattern": "^[0-9]{1,12}(\\.[0-9]{1,12})?$",
+            "maxLength": 25
+          },
+          "fx_inr_per_usd": {
+            "type": "string",
+            "pattern": "^[0-9]{1,12}(\\.[0-9]{1,12})?$",
+            "maxLength": 25
+          },
+          "fees_usd": {
+            "type": "string",
+            "pattern": "^[0-9]{1,12}(\\.[0-9]{1,12})?$",
+            "maxLength": 25
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3660
+          },
+          "day_count": {
+            "type": "integer",
+            "enum": [
+              360,
+              365
+            ],
+            "default": 360
+          }
+        },
+        "required": [
+          "quantity_kg",
+          "fineness",
+          "price_usd_per_oz",
+          "annual_rate_pct",
+          "fx_inr_per_usd",
+          "fees_usd",
+          "days"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Explicit caller-assumption gold financing scenario.",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "False for a tool failure."
+          },
+          "status": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "context_only": {
+            "type": "boolean"
+          },
+          "inputs": {
+            "type": "object"
+          },
+          "outputs": {
+            "type": "object"
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "eligibility": {
+            "type": "object"
+          },
+          "persisted": {
+            "type": "boolean"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "schema",
+              "status",
+              "context_only",
+              "inputs",
+              "outputs",
+              "assumptions",
+              "eligibility",
+              "persisted"
+            ],
+            "properties": {
+              "schema": {
+                "const": "seiche.gold-carry.v1"
+              },
+              "status": {
+                "const": "scenario"
+              },
+              "context_only": {
+                "const": true
+              },
+              "persisted": {
+                "const": false
+              }
+            }
+          },
+          {
+            "required": [
+              "ok",
+              "status",
+              "category",
+              "reason"
+            ],
+            "properties": {
+              "ok": {
+                "const": false
+              },
+              "status": {
+                "const": "FAILED"
+              }
+            }
+          }
+        ],
+        "additionalProperties": true
+      },
+      "annotations": {
+        "title": "Gold inventory financing scenario",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "market_workbench",
+      "title": "Query FX and accepted China histories",
+      "description": "Query dated observations for a selected currency pair and optional accepted China annual series. Choose this for a time series, same-date FX cross, or observed-interval change; the cross-market summary gives a chartless overview and the funding metrics tool gives funding-desk metrics. Read cached official FX reference histories and same-date currency crosses, with native units, provenance, age and observed-interval changes. Inspect owner-accepted Palimpsest China annual economic series and revision-aware history beside the CNY reference. Daily fixings, annual context and licensed gaps remain distinct. No collection, model fitting, executable quotes or scoring.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "ecb",
+              "h10"
+            ],
+            "default": "ecb",
+            "description": "Official FX reference source. Both currencies must be supported by this provider; the response lists its currencies."
+          },
+          "base": {
+            "type": "string",
+            "enum": [
+              "AUD",
+              "BRL",
+              "CAD",
+              "CHF",
+              "CNY",
+              "CZK",
+              "DKK",
+              "EUR",
+              "GBP",
+              "HKD",
+              "HUF",
+              "IDR",
+              "ILS",
+              "INR",
+              "ISK",
+              "JPY",
+              "KRW",
+              "LKR",
+              "MXN",
+              "MYR",
+              "NOK",
+              "NZD",
+              "PHP",
+              "PLN",
+              "RON",
+              "SEK",
+              "SGD",
+              "THB",
+              "TRY",
+              "TWD",
+              "USD",
+              "ZAR"
+            ],
+            "default": "USD",
+            "description": "Base currency: each returned value is quote-currency units per one base unit. Must differ from quote."
+          },
+          "quote": {
+            "type": "string",
+            "enum": [
+              "AUD",
+              "BRL",
+              "CAD",
+              "CHF",
+              "CNY",
+              "CZK",
+              "DKK",
+              "EUR",
+              "GBP",
+              "HKD",
+              "HUF",
+              "IDR",
+              "ILS",
+              "INR",
+              "ISK",
+              "JPY",
+              "KRW",
+              "LKR",
+              "MXN",
+              "MYR",
+              "NOK",
+              "NZD",
+              "PHP",
+              "PLN",
+              "RON",
+              "SEK",
+              "SGD",
+              "THB",
+              "TRY",
+              "TWD",
+              "USD",
+              "ZAR"
+            ],
+            "default": "CNY",
+            "description": "Quote currency for the selected pair's dated history; must be supported by provider and differ from base."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 30,
+            "maximum": 3650,
+            "default": 365,
+            "description": "Calendar-day FX lookback from today, not an observation count. Only cached observations on shared dates are returned; gaps are not filled."
+          },
+          "china_series": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Optional exact cn.wdi.* identifier from the response's china.series catalog. Omit to select the first accepted series, if available; never invent an ID or infer withheld values."
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Dated reference FX history and accepted annual China structural evidence.",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "False for a tool failure."
+          },
+          "status": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "generated_at": {
+            "type": "string"
+          },
+          "context_only": {
+            "type": "boolean"
+          },
+          "selection": {
+            "type": "object"
+          },
+          "forex": {
+            "type": "object"
+          },
+          "china": {
+            "type": "object"
+          },
+          "money_markets": {
+            "type": "object"
+          },
+          "eligibility": {
+            "type": "object"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "schema",
+              "status",
+              "generated_at",
+              "context_only",
+              "selection",
+              "forex",
+              "china",
+              "money_markets",
+              "eligibility"
+            ],
+            "properties": {
+              "schema": {
+                "const": "seiche.market-workbench.v1"
+              },
+              "context_only": {
+                "const": true
+              }
+            }
+          },
+          {
+            "required": [
+              "ok",
+              "status",
+              "category",
+              "reason"
+            ],
+            "properties": {
+              "ok": {
+                "const": false
+              },
+              "status": {
+                "const": "FAILED"
+              }
+            }
+          }
+        ],
+        "additionalProperties": true
+      },
+      "annotations": {
+        "title": "Query FX and accepted China histories",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "research_network",
+      "title": "Discover datasets and sibling research tools",
+      "description": "Discover which published datasets and sibling-product tools can answer a research question. Choose this for catalog discovery and handoff links, not for market observations, which the cross-market summary and the FX and China history workbench serve. Explore the Palimpsest dataset catalog by topic, with source clocks, rights, freshness and pagination. Includes Seiche's separately completed funding context and explicit research steps into institution filings, exit liquidity and NarcoScope's granular global data. Source metadata and funding interpretations stay distinct. May fetch the published catalog; does not retrieve underlying dataset values or call the suggested sibling tools. No source collection, score changes, causal joins or trading authority.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "all",
+              "china",
+              "regions",
+              "information_controls",
+              "model_evaluations",
+              "funding",
+              "institutions",
+              "liquidity",
+              "global_data"
+            ],
+            "default": "all",
+            "description": "Research topic used to filter dataset metadata and select suggested sibling-product tools. This does not query those tools or retrieve dataset values."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "default": 0,
+            "description": "Zero-based offset within the filtered catalog. Use the returned next_offset while keeping topic and limit unchanged."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 12,
+            "description": "Maximum dataset metadata entries per page; suggested research steps are separate from this page size."
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Paginated source catalog and separate completed funding context.",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "False for a tool failure."
+          },
+          "status": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "context_only": {
+            "type": "boolean"
+          },
+          "selection": {
+            "type": "object"
+          },
+          "datasets": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "source": {
+            "type": "object"
+          },
+          "next_steps": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "funding_context": {
+            "type": "object"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "schema",
+              "status",
+              "context_only",
+              "selection",
+              "datasets",
+              "source",
+              "next_steps",
+              "funding_context"
+            ],
+            "properties": {
+              "schema": {
+                "const": "seiche.research-network.v1"
+              },
+              "context_only": {
+                "const": true
+              }
+            }
+          },
+          {
+            "required": [
+              "ok",
+              "status",
+              "category",
+              "reason"
+            ],
+            "properties": {
+              "ok": {
+                "const": false
+              },
+              "status": {
+                "const": "FAILED"
+              }
+            }
+          }
+        ],
+        "additionalProperties": true
+      },
+      "annotations": {
+        "title": "Discover datasets and sibling research tools",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "money_market_context",
+      "title": "Inspect USD, India and country funding metrics",
+      "description": "Inspect a funding desk's rates, spreads, policy corridor, liquidity buffers and source-level evidence for USD, India and supported countries. Choose this for detailed funding metrics; a cross-asset overview and FX or accepted China time series have their own tools. Start with section='summary' for USD; it also returns funding_pop, a separate research-only block with its skill, as the website shows it. Other sections cover USD desk detail, diagnostics, official rates, countries and India; the section parameter describes each. Returns exact-date alignment, native-cadence changes, empirical own-history statistics, freshness, coverage, formulas, sources, and caveats as applicable. Chart history is always omitted. USD reads only an already completed cached or persisted snapshot; it never triggers collection or engine recomputation, while freshness is re-evaluated at response time. Context only: no causal, predictive, probability, or trade claim.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string",
+            "description": "Projection to return; defaults to the compact USD desk summary, which also carries the research-only funding_pop block. Granular, descriptive USD sections from the already assembled desk: policy_corridor (policy corridor and overnight spreads), secured_distributions (SOFR/TGCR/BGCR distributions and tails), repo_segments (repo-segment rates and volumes), unsecured_funding (CP-Treasury spreads), bills_cash_curve (bills and cash curve), liquidity_buffers (liquidity buffers and Fed facilities) and mmf_plumbing (MMF repo plumbing). diagnostics counts funding persistence, compares secured/unsecured benchmarks and shows calendar cohorts with sample limits, without changing any score. rates_catalog, funding_conditions, curve, spread and rate_series form the official rates research desk: stored series with source clocks; overnight benchmarks against policy anchor and corridor across currencies; government curves with slopes and exact forwards where the convention allows; spread percentiles in their own history with the window stated. countries is the public-source country catalog. india_states covers RBI's weekly state government securities (SDL) auctions by state (latest auction, 52-week issuance, cut-offs and bid cover). india is the India funding, RBI liquidity, policy and sovereign-curve desk from a bounded canonical observation read; it keeps benchmark identities, date alignment, curve movements and mechanism hypotheses separate. sources, methodology and all add provenance, formulas and caveats.",
+            "enum": [
+              "summary",
+              "india",
+              "india_states",
+              "countries",
+              "rates_catalog",
+              "funding_conditions",
+              "curve",
+              "spread",
+              "rate_series",
+              "diagnostics",
+              "policy_corridor",
+              "secured_distributions",
+              "repo_segments",
+              "unsecured_funding",
+              "bills_cash_curve",
+              "liquidity_buffers",
+              "mmf_plumbing",
+              "sources",
+              "methodology",
+              "all"
+            ],
+            "default": "summary"
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "description": "Country code for section=countries only: a supported ISO alpha-2 code such as JP for dated policy, funding, liquidity and sovereign references. Omit to list supported countries; UK aliases GB. Country coverage is partial and monthly references are explicitly separate from daily curves."
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "full",
+              "summary",
+              "metric"
+            ],
+            "default": "full",
+            "description": "India only: legacy full desk, compact findings/catalog, or one exact metric card. full stays the default for compatibility; prefer summary for findings, constraints and an exact metric ID catalog, then metric with metric_id for one complete evidence card. These views are independent reads, not a pinned snapshot or pagination."
+          },
+          "metric_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Exact ID from the India summary metric_catalog; required only for view=metric."
+          },
+          "markets": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "funding_conditions only: comma list of market ids, for example US-USD,EA-EUR."
+          },
+          "window_days": {
+            "type": "integer",
+            "minimum": 250,
+            "maximum": 7300,
+            "default": 1095,
+            "description": "funding_conditions and spread only: own-history window in days for percentiles."
+          },
+          "curve": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "curve only: curve id, for example EA_AAA_SPOT. Omit to list curves."
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "curve only: ISO date; the latest curve date on or before it is used."
+          },
+          "compare": {
+            "type": "string",
+            "format": "date",
+            "description": "curve only: comparison ISO date, same rule as date."
+          },
+          "spread": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "spread only: spread id, for example EA_AAA_2S10S. Omit to list spreads."
+          },
+          "instrument": {
+            "type": "string",
+            "maxLength": 96,
+            "description": "rate_series only: instrument id from section=rates_catalog."
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Chartless USD, India and country funding envelopes for supported selectors.",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "asof": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "snapshot_generated_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "context_only": {
+            "type": "boolean"
+          },
+          "selection": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "india",
+              "india_states",
+              "countries",
+              "rates_catalog",
+              "funding_conditions",
+              "curve",
+              "spread",
+              "rate_series",
+              "diagnostics",
+              "policy_corridor",
+              "secured_distributions",
+              "repo_segments",
+              "unsecured_funding",
+              "bills_cash_curve",
+              "liquidity_buffers",
+              "mmf_plumbing",
+              "sources",
+              "methodology",
+              "all"
+            ]
+          },
+          "chart_history_included": {
+            "type": "boolean"
+          },
+          "plain_language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quant_read": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "strongest_signal": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "countercase": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "regime": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "coverage": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "freshness": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "caveats": {
+            "type": "array"
+          },
+          "section_catalog": {
+            "type": "array"
+          },
+          "available_selectors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "summary",
+                "india",
+                "india_states",
+                "countries",
+                "rates_catalog",
+                "funding_conditions",
+                "curve",
+                "spread",
+                "rate_series",
+                "diagnostics",
+                "policy_corridor",
+                "secured_distributions",
+                "repo_segments",
+                "unsecured_funding",
+                "bills_cash_curve",
+                "liquidity_buffers",
+                "mmf_plumbing",
+                "sources",
+                "methodology",
+                "all"
+              ]
+            }
+          },
+          "sections": {
+            "type": "array"
+          },
+          "source_metadata": {
+            "type": "array"
+          },
+          "sources": {
+            "type": "array"
+          },
+          "legal_notices": {
+            "type": "array"
+          },
+          "methodology": {
+            "type": "object"
+          },
+          "formulas": {
+            "type": "array"
+          },
+          "diagnostics": {
+            "type": "object"
+          },
+          "india": {
+            "type": "object",
+            "description": "Legacy full India desk, or opt-in summary with metric_catalog and freshness_summary, or exact metric with selection_status and selection_context. Missing/restricted cards retain their original status.",
+            "properties": {
+              "view": {
+                "type": "string",
+                "enum": [
+                  "summary",
+                  "metric"
+                ]
+              },
+              "metric_catalog": {
+                "type": "array"
+              },
+              "freshness_summary": {
+                "type": "object"
+              },
+              "selection_status": {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "not_found"
+                ]
+              },
+              "metric": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "selection_context": {
+                "type": "object"
+              }
+            }
+          },
+          "countries": {
+            "type": "object"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "ok",
+              "schema",
+              "context_only",
+              "selection",
+              "chart_history_included",
+              "caveats",
+              "section_catalog",
+              "available_selectors"
+            ],
+            "properties": {
+              "schema": {
+                "const": "seiche.money-market-desk.v1"
+              },
+              "context_only": {
+                "const": true
+              },
+              "chart_history_included": {
+                "const": false
+              }
+            }
+          },
+          {
+            "required": [
+              "ok",
+              "status",
+              "category",
+              "reason"
+            ],
+            "properties": {
+              "ok": {
+                "const": false
+              },
+              "status": {
+                "const": "FAILED"
+              }
+            }
+          }
+        ],
+        "additionalProperties": true
+      },
+      "annotations": {
+        "title": "Inspect USD, India and country funding metrics",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "world_markets_context",
+      "title": "Summarize cross-market conditions and coverage",
+      "description": "Summarize available money-market, FX, macro-capital and China evidence when a question spans markets or its scope is unclear, starting with section='summary'. A chartless overview, not a time-series query; funding metrics, dated FX or China observations and dataset discovery have their own tools. Responses carry snapshot/as-of clocks, canonical citation URLs and explicit observed, derived, structural, restricted and unavailable boundaries. The China structural catalog is unsigned; only status=restricted represents a verified Seiche owner-attested revision; both states keep NBS values, raw evidence, and history withheld. Coverage is curated and partial, not exhaustive or uniformly live. It never triggers collection, repository history reads or model fitting; omitting chart and history arrays is data minimization, not a per-record licensing audit. Executable depth, liquidity-provider concentration, and position-sized exit costs are outside this tool's scope.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string",
+            "description": "Projection to return; defaults to the compact cross-market summary. Sections project only completed/public state into money_markets, forex, capital_markets (macro-capital transmission), china_macro (China macro evidence), sources (official references), methodology or all. Capital coverage is limited to public positioning proxies, Treasury primary-market absorption, market stress, official liquidity and global dollar credit, not a security master, issuer-data service or consolidated tape. The sources selector is reference-only; use all when verified China context and its NBS source linkage must appear together. A separately operator-accepted economic_context may publish licensed World Bank WDI values with annual/structural freshness, distinct release, Palimpsest collection, and Seiche acceptance clocks; those values are context only and never a live print, score, gauge, forecast, or signal.",
+            "enum": [
+              "summary",
+              "money_markets",
+              "forex",
+              "capital_markets",
+              "china_macro",
+              "sources",
+              "methodology",
+              "all"
+            ],
+            "default": "summary"
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Versioned, chartless world-markets envelope with explicit clocks, coverage, citation, scope, and evidence-status boundaries.",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "observed",
+              "derived",
+              "structural",
+              "restricted",
+              "unavailable",
+              "FAILED"
+            ]
+          },
+          "category": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "selection": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "money_markets",
+              "forex",
+              "capital_markets",
+              "china_macro",
+              "sources",
+              "methodology",
+              "all"
+            ]
+          },
+          "generated_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "clocks": {
+            "type": "object",
+            "required": [
+              "snapshot_generated_at",
+              "evaluation_at",
+              "latest_domain_as_of",
+              "selected_evidence_as_of",
+              "domains",
+              "boundary"
+            ],
+            "properties": {
+              "snapshot_generated_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evaluation_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "latest_domain_as_of": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "selected_evidence_as_of": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "domains": {
+                "type": "object"
+              },
+              "boundary": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "context_only": {
+            "type": "boolean"
+          },
+          "chart_history_included": {
+            "type": "boolean"
+          },
+          "available_selectors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "summary",
+                "money_markets",
+                "forex",
+                "capital_markets",
+                "china_macro",
+                "sources",
+                "methodology",
+                "all"
+              ]
+            }
+          },
+          "canonical_urls": {
+            "type": "object",
+            "required": [
+              "world_markets",
+              "china_macro",
+              "api",
+              "mcp"
+            ],
+            "properties": {
+              "world_markets": {
+                "type": "string"
+              },
+              "china_macro": {
+                "type": "string"
+              },
+              "api": {
+                "type": "string"
+              },
+              "mcp": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "citation": {
+            "type": "object",
+            "required": [
+              "publisher",
+              "title",
+              "canonical_url",
+              "topic_url",
+              "api_url",
+              "generated_at",
+              "evidence_as_of"
+            ],
+            "properties": {
+              "publisher": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "canonical_url": {
+                "type": "string"
+              },
+              "topic_url": {
+                "type": "string",
+                "description": "Selector-specific human citation page; china_macro routes to the dedicated China macro evidence catalog."
+              },
+              "api_url": {
+                "type": "string"
+              },
+              "generated_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidence_as_of": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": true
+          },
+          "scope": {
+            "type": "object",
+            "required": [
+              "coverage_claim",
+              "included",
+              "not_claimed"
+            ],
+            "properties": {
+              "coverage_claim": {
+                "const": "curated_partial_non_exhaustive"
+              },
+              "included": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "not_claimed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": true
+          },
+          "coverage": {
+            "type": "object",
+            "required": [
+              "domains",
+              "available_domains",
+              "declared_domains",
+              "status_counts",
+              "boundaries"
+            ],
+            "properties": {
+              "domains": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "available_domains": {
+                "type": "integer"
+              },
+              "declared_domains": {
+                "type": "integer"
+              },
+              "status_counts": {
+                "type": "object"
+              },
+              "boundaries": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            },
+            "additionalProperties": true
+          },
+          "status_definitions": {
+            "type": "object",
+            "required": [
+              "observed",
+              "derived",
+              "structural",
+              "restricted",
+              "unavailable"
+            ],
+            "properties": {
+              "observed": {
+                "type": "string"
+              },
+              "derived": {
+                "type": "string"
+              },
+              "structural": {
+                "type": "string"
+              },
+              "restricted": {
+                "type": "string"
+              },
+              "unavailable": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "disclaimer": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "object"
+          },
+          "money_markets": {
+            "type": "object"
+          },
+          "forex": {
+            "type": "object"
+          },
+          "capital_markets": {
+            "type": "object"
+          },
+          "china_macro": {
+            "type": "object",
+            "description": "Metadata-only NBS catalog. Structural is an unsigned code-owned catalog; restricted means a Seiche owner-attested revision was verified. A separate optional economic_context contains only operator-accepted annual World Bank WDI observations and remains ineligible for scores and gauges.",
+            "required": [
+              "status",
+              "evidence_status",
+              "as_of",
+              "available",
+              "context_only",
+              "scoring_eligible",
+              "cn_cny_gauge_eligible",
+              "values_published",
+              "raw_evidence_included",
+              "history_included",
+              "series_catalog",
+              "series_count"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "structural",
+                  "restricted"
+                ]
+              },
+              "evidence_status": {
+                "type": "string",
+                "enum": [
+                  "unavailable",
+                  "restricted"
+                ]
+              },
+              "as_of": {
+                "const": null
+              },
+              "available": {
+                "type": "boolean"
+              },
+              "context_only": {
+                "const": true
+              },
+              "scoring_eligible": {
+                "const": false
+              },
+              "cn_cny_gauge_eligible": {
+                "const": false
+              },
+              "values_published": {
+                "const": false
+              },
+              "raw_evidence_included": {
+                "const": false
+              },
+              "history_included": {
+                "const": false
+              },
+              "series_catalog": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "object"
+                }
+              },
+              "series_count": {
+                "const": 4
+              },
+              "revision_id": {
+                "type": "string"
+              },
+              "knowledge_time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "economic_context": {
+                "type": "object",
+                "required": [
+                  "schema",
+                  "status",
+                  "available",
+                  "context_only",
+                  "scoring_eligible",
+                  "cn_cny_gauge_eligible",
+                  "market_observation_eligible",
+                  "clocks",
+                  "freshness",
+                  "channel_families"
+                ],
+                "properties": {
+                  "schema": {
+                    "const": "seiche.palimpsest-china-economic-context.v1"
+                  },
+                  "status": {
+                    "const": "structural"
+                  },
+                  "available": {
+                    "const": true
+                  },
+                  "context_only": {
+                    "const": true
+                  },
+                  "scoring_eligible": {
+                    "const": false
+                  },
+                  "cn_cny_gauge_eligible": {
+                    "const": false
+                  },
+                  "market_observation_eligible": {
+                    "const": false
+                  },
+                  "clocks": {
+                    "type": "object"
+                  },
+                  "freshness": {
+                    "type": "object",
+                    "properties": {
+                      "native_cadence": {
+                        "const": "annual"
+                      },
+                      "classification": {
+                        "const": "structural"
+                      },
+                      "state": {
+                        "const": "annual_structural"
+                      }
+                    },
+                    "required": [
+                      "native_cadence",
+                      "classification",
+                      "state"
+                    ]
+                  },
+                  "channel_families": {
+                    "type": "object",
+                    "required": [
+                      "money_market",
+                      "capital_market"
+                    ]
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "oneOf": [
+              {
+                "properties": {
+                  "status": {
+                    "const": "structural"
+                  },
+                  "evidence_status": {
+                    "const": "unavailable"
+                  },
+                  "available": {
+                    "const": false
+                  }
+                }
+              },
+              {
+                "required": [
+                  "revision_id",
+                  "knowledge_time"
+                ],
+                "properties": {
+                  "status": {
+                    "const": "restricted"
+                  },
+                  "evidence_status": {
+                    "const": "restricted"
+                  },
+                  "available": {
+                    "const": true
+                  }
+                }
+              }
+            ],
+            "additionalProperties": true
+          },
+          "sources": {
+            "type": "array"
+          },
+          "methodology": {
+            "type": "object"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "ok",
+              "schema",
+              "status",
+              "selection",
+              "generated_at",
+              "as_of",
+              "clocks",
+              "context_only",
+              "chart_history_included",
+              "available_selectors",
+              "canonical_urls",
+              "citation",
+              "scope",
+              "coverage",
+              "status_definitions",
+              "disclaimer"
+            ],
+            "properties": {
+              "schema": {
+                "const": "seiche.world-markets.v1"
+              },
+              "context_only": {
+                "const": true
+              },
+              "chart_history_included": {
+                "const": false
+              }
+            }
+          },
+          {
+            "required": [
+              "ok",
+              "status",
+              "category",
+              "reason"
+            ],
+            "properties": {
+              "ok": {
+                "const": false
+              },
+              "status": {
+                "const": "FAILED"
+              }
+            }
+          }
+        ],
+        "additionalProperties": true
+      },
+      "annotations": {
+        "title": "Summarize cross-market conditions and coverage",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "data_health",
+      "title": "Data freshness & provenance",
+      "description": "Freshness, provenance, and fault status for every underlying series (FRED, NY Fed, OFR, Treasury). Call this to confirm the board is current before relying on a reading.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Current source freshness, provenance, and fail-loud fault ledger.",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "False for a tool failure."
+          },
+          "status": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "generated_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "faults": {
+            "type": "array"
+          },
+          "provenance": {
+            "type": [
+              "object",
+              "array",
+              "null"
+            ]
+          },
+          "reading": {
+            "type": "string"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "generated_at",
+              "version",
+              "faults",
+              "provenance",
+              "reading"
+            ]
+          },
+          {
+            "required": [
+              "ok",
+              "status",
+              "category",
+              "reason"
+            ],
+            "properties": {
+              "ok": {
+                "const": false
+              },
+              "status": {
+                "const": "FAILED"
+              }
+            }
+          }
+        ],
+        "additionalProperties": true
+      },
+      "annotations": {
+        "title": "Data freshness & provenance",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

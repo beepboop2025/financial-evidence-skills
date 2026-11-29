@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.0.0",
+  "id": "1e860d3b-3d6c-42f3-bca2-5612bf14f6ca",
+  "developer": {
+    "name": "LIQUILENS PRIVATE LIMITED",
+    "websiteUrl": "https://liquilens.in/",
+    "privacyUrl": "https://liquilens.in/privacy/",
+    "termsOfUseUrl": "https://liquilens.in/terms/"
+  },
+  "name": {
+    "short": "NarcoScope",
+    "full": "NarcoScope: official evidence on illicit economies"
+  },
+  "description": {
+    "short": "Official public evidence on drug markets and illicit economies, with sources",
+    "full": "NarcoScope brings official public evidence on drug markets, organized crime and other illicit economies into Microsoft 365 Copilot. It is a free public research service from LIQUILENS PRIVATE LIMITED.\n\nThe agent reads NarcoScope's atlas of illicit-economy indicators, granular market observations from official sources such as wastewater monitoring, privacy-minimized identities from public sanctions designations, and an evidence newsroom. Each dataset keeps its provenance, unit, date, coverage gaps and uncertainty. Funding context from Seiche and China and regional context from Palimpsest appear as separate evidence lanes, never merged.\n\nAdministrative counts, seizures and designations do not establish market size, individual guilt or current operational activity. NarcoScope supports research, journalism and policy analysis. It offers no operational help with illegal activity and does not profile private individuals."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#6EA8FE",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "narcoscopeAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}

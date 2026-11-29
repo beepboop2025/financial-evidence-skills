@@ -1,0 +1,725 @@
+{
+  "schema": "liquilens.openapi-facts.v1",
+  "note": "Structural facts of the service's own OpenAPI document (paths, methods, parameters, response codes and whether a route is marked unavailable). Regenerate with --spec-from.",
+  "source": "https://api.seiche.info/api/openapi.json",
+  "openapi": "3.1.0",
+  "service_version": "0.16.18",
+  "read_at": "2026-11-29",
+  "paths": {
+    "/api": {
+      "get": {
+        "operationId": "discoverSeicheApi",
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/api/asof/{date}": {
+      "get": {
+        "operationId": "getFundingStressAsOf",
+        "unavailable": true,
+        "parameters": [
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "date"
+          }
+        ],
+        "responses": [
+          "403"
+        ]
+      }
+    },
+    "/api/estuary": {
+      "get": {
+        "operationId": "getFxMaterialsPassage",
+        "unavailable": true,
+        "parameters": [],
+        "responses": [
+          "403"
+        ]
+      }
+    },
+    "/api/gauge": {
+      "get": {
+        "operationId": "getFundingStressGauge",
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "getSeicheHealth",
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "require_rebuilt",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          }
+        ],
+        "responses": [
+          "200",
+          "503"
+        ]
+      }
+    },
+    "/api/money-markets": {
+      "get": {
+        "operationId": "getUsdMoneyMarketDesk",
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/api/oil-funding": {
+      "get": {
+        "operationId": "getOilFundingContext",
+        "unavailable": true,
+        "parameters": [],
+        "responses": [
+          "403"
+        ]
+      }
+    },
+    "/api/public": {
+      "get": {
+        "operationId": "getPublicFundingStressRecord",
+        "unavailable": true,
+        "parameters": [],
+        "responses": [
+          "403"
+        ]
+      }
+    },
+    "/api/series/index.json": {
+      "get": {
+        "operationId": "listPublicSeries",
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/api/trade-safety/risk-context": {
+      "get": {
+        "operationId": "getTradeSafetyRiskContext",
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200",
+          "503"
+        ]
+      }
+    },
+    "/api/v2/country-funding": {
+      "get": {
+        "operationId": null,
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/api/v2/country-funding/{country}": {
+      "get": {
+        "operationId": null,
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "country",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$"
+          }
+        ],
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/api/v2/coverage": {
+      "get": {
+        "operationId": "getMarketCoverageV2",
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/api/v2/gift-city": {
+      "get": {
+        "operationId": null,
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/api/v2/gift-city/gold-carry": {
+      "post": {
+        "operationId": null,
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/api/v2/global/tide": {
+      "get": {
+        "operationId": "getGlobalSeicheTideV2",
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/api/v2/india-funding": {
+      "get": {
+        "operationId": null,
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/api/v2/india-sdl": {
+      "get": {
+        "operationId": null,
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 40
+          },
+          {
+            "name": "history",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/api/v2/market-workbench": {
+      "get": {
+        "operationId": "getMarketWorkbench",
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ecb",
+              "h10"
+            ],
+            "default": "ecb"
+          },
+          {
+            "name": "base",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "AUD",
+              "BRL",
+              "CAD",
+              "CHF",
+              "CNY",
+              "CZK",
+              "DKK",
+              "EUR",
+              "GBP",
+              "HKD",
+              "HUF",
+              "IDR",
+              "ILS",
+              "INR",
+              "ISK",
+              "JPY",
+              "KRW",
+              "LKR",
+              "MXN",
+              "MYR",
+              "NOK",
+              "NZD",
+              "PHP",
+              "PLN",
+              "RON",
+              "SEK",
+              "SGD",
+              "THB",
+              "TRY",
+              "TWD",
+              "USD",
+              "ZAR"
+            ],
+            "default": "USD"
+          },
+          {
+            "name": "quote",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "AUD",
+              "BRL",
+              "CAD",
+              "CHF",
+              "CNY",
+              "CZK",
+              "DKK",
+              "EUR",
+              "GBP",
+              "HKD",
+              "HUF",
+              "IDR",
+              "ILS",
+              "INR",
+              "ISK",
+              "JPY",
+              "KRW",
+              "LKR",
+              "MXN",
+              "MYR",
+              "NOK",
+              "NZD",
+              "PHP",
+              "PLN",
+              "RON",
+              "SEK",
+              "SGD",
+              "THB",
+              "TRY",
+              "TWD",
+              "USD",
+              "ZAR"
+            ],
+            "default": "CNY"
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 30,
+            "maximum": 3650,
+            "default": 365
+          },
+          {
+            "name": "china_series",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 120
+          }
+        ],
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/api/v2/markets": {
+      "get": {
+        "operationId": "listMonetaryAreaPacks",
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/api/v2/markets/{market_id}/asof/{timestamp}": {
+      "get": {
+        "operationId": "getMarketOverviewAsOfV2",
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "market_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "timestamp",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "date-time"
+          }
+        ],
+        "responses": [
+          "200",
+          "403",
+          "404"
+        ]
+      }
+    },
+    "/api/v2/markets/{market_id}/gauge": {
+      "get": {
+        "operationId": "getLocalSeicheGaugeV2",
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "market_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": [
+          "200",
+          "403",
+          "503"
+        ]
+      }
+    },
+    "/api/v2/markets/{market_id}/overview": {
+      "get": {
+        "operationId": "getMarketOverviewV2",
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "market_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": [
+          "200",
+          "403",
+          "503"
+        ]
+      }
+    },
+    "/api/v2/markets/{market_id}/series": {
+      "get": {
+        "operationId": "getCanonicalMarketSeriesV2",
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "market_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "n",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000,
+            "default": 1000
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/api/v2/money-markets": {
+      "get": {
+        "operationId": "getGlobalMoneyMarketAtlasV2",
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/api/v2/rates": {
+      "get": {
+        "operationId": null,
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/api/v2/rates/curves": {
+      "get": {
+        "operationId": null,
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/api/v2/rates/curves/{curve_id}": {
+      "get": {
+        "operationId": null,
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "curve_id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "maxLength": 40
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "compare",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date"
+          }
+        ],
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/api/v2/rates/funding-conditions": {
+      "get": {
+        "operationId": null,
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "markets",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 200
+          },
+          {
+            "name": "window_days",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 250,
+            "maximum": 7300,
+            "default": 1095
+          }
+        ],
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/api/v2/rates/series/{instrument_id}": {
+      "get": {
+        "operationId": null,
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "instrument_id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "maxLength": 96
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000,
+            "default": 400
+          }
+        ],
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/api/v2/rates/spreads": {
+      "get": {
+        "operationId": null,
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "window_days",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 250,
+            "maximum": 7300,
+            "default": 1095
+          }
+        ],
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/api/v2/rates/spreads/{spread_id}": {
+      "get": {
+        "operationId": null,
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "spread_id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "maxLength": 40
+          },
+          {
+            "name": "window_days",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 250,
+            "maximum": 7300,
+            "default": 1095
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000,
+            "default": 400
+          }
+        ],
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/api/v2/research-network": {
+      "get": {
+        "operationId": null,
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "all",
+              "china",
+              "regions",
+              "information_controls",
+              "model_evaluations",
+              "funding",
+              "institutions",
+              "liquidity",
+              "global_data"
+            ],
+            "default": "all"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "default": 0
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 12
+          }
+        ],
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/api/v2/world-markets": {
+      "get": {
+        "operationId": "getWorldMarketsV2",
+        "unavailable": false,
+        "parameters": [
+          {
+            "name": "section",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "summary",
+              "money_markets",
+              "forex",
+              "capital_markets",
+              "china_macro",
+              "sources",
+              "methodology",
+              "all"
+            ],
+            "default": "all"
+          }
+        ],
+        "responses": [
+          "200",
+          "503"
+        ]
+      }
+    },
+    "/undertow/live/quotes.json": {
+      "get": {
+        "operationId": "getRealtimeVenueMicrostructure",
+        "unavailable": false,
+        "parameters": [],
+        "responses": [
+          "200"
+        ]
+      }
+    }
+  }
+}

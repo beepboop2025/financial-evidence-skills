@@ -1,0 +1,11 @@
+{
+  "properties": {
+    "connectionParameters": {},
+    "iconBrandColor": "#0b0f16",
+    "capabilities": [
+      "actions"
+    ],
+    "publisher": "LIQUILENS PRIVATE LIMITED",
+    "stackOwner": "LIQUILENS PRIVATE LIMITED"
+  }
+}

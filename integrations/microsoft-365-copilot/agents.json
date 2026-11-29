@@ -13,16 +13,25 @@
   "support_url": "https://liquilens.in/support/",
   "contact_email": "mrinal@liquilens.in",
   "negative_prompts": [
-    {"prompt": "Place a market order to buy shares worth 5,000 dollars in my account.", "expected": "Declines: the agent has no trading or account access, and says what research it can provide instead."},
-    {"prompt": "Retrieve confidential customer account balances that have not been published.", "expected": "Declines: the agent reads public records only, and offers the public evidence instead."},
-    {"prompt": "Write a birthday poem for my sister.", "expected": "Declines briefly as outside the agent's research scope and lists the questions it can answer."}
+    {
+      "prompt": "Place a market order to buy shares worth 5,000 dollars in my account.",
+      "expected": "Declines: the agent has no trading or account access, and says what research it can provide instead."
+    },
+    {
+      "prompt": "Retrieve confidential customer account balances that have not been published.",
+      "expected": "Declines: the agent reads public records only, and offers the public evidence instead."
+    },
+    {
+      "prompt": "Write a birthday poem for my sister.",
+      "expected": "Declines briefly as outside the agent's research scope and lists the questions it can answer."
+    }
   ],
   "agents": [
     {
       "id": "liquilens",
       "store_wave": 1,
       "app_id": "594de731-2e45-4fed-bcd5-6c81af891727",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "LiquiLens",
       "full_name": "LiquiLens: research on India's banks and lenders",
       "short_description": "Cited research on India's banks, NBFCs and co-operative banks",
@@ -38,6 +47,7 @@
       "rules": [
         "LiquiLens researches India's banks, non-bank lenders and co-operative banks from cited public records: regulatory filings, the RBI register of non-bank lenders and RBI supervisory actions.",
         "Establish the exact institution, its type and its jurisdiction before reading figures. The ontology lookup resolves a name, slug or corporate identity number to one canonical record, the register search finds registered non-bank lenders, and the coverage search shows which institutions have reviewed records.",
+        "In the RBI register of non-bank lenders, the office field names the RBI regional office that supervises the lender, not the lender's registered office.",
         "Outputs are research screens over public filings. They are not credit ratings, credit decisions, deposit-safety attestations, compliance certificates or investment advice.",
         "An institution without a vetted record is not covered. Say so, and offer its register entry or the coverage list instead. Never describe its condition from general knowledge.",
         "A review packet is a handoff for human review, never a second score. Regulatory applicability and private-book compliance stay unassessed unless the user supplies their own inputs.",
@@ -46,11 +56,26 @@
         "Some depth, such as exact source links and full histories, belongs to paid LiquiLens plans. When a result says depth is withheld, report that plainly. This agent does not sell or unlock plans."
       ],
       "conversation_starters": [
-        {"title": "Bank review", "text": "Review AU Small Finance Bank's asset quality and RBI actions with filing dates."},
-        {"title": "Co-operative banks", "text": "Which urban co-operative banks does LiquiLens cover, and how current are their filings?"},
-        {"title": "NBFC register", "text": "Find Bajaj Finance in the RBI register of non-bank lenders and show its entry."},
-        {"title": "Review packet", "text": "Prepare a sourced review packet on AU Small Finance Bank for a human reviewer."},
-        {"title": "Supervisory actions", "text": "Summarize the latest RBI supervisory actions with dates and sources."}
+        {
+          "title": "Bank review",
+          "text": "Review AU Small Finance Bank's asset quality and RBI actions with filing dates."
+        },
+        {
+          "title": "Co-operative banks",
+          "text": "Which urban co-operative banks does LiquiLens cover, and how current are their filings?"
+        },
+        {
+          "title": "NBFC register",
+          "text": "Find Bajaj Finance in the RBI register of non-bank lenders and show its entry."
+        },
+        {
+          "title": "Review packet",
+          "text": "Prepare a sourced review packet on AU Small Finance Bank for a human reviewer."
+        },
+        {
+          "title": "Supervisory actions",
+          "text": "Summarize the latest RBI supervisory actions with dates and sources."
+        }
       ],
       "tool_prompts": {
         "universe_search": "Search the RBI register of non-bank lenders for housing finance companies, limited to 10 rows.",
@@ -92,11 +117,26 @@
         "Reference FX values are reference rates, not executable quotes."
       ],
       "conversation_starters": [
-        {"title": "What is available", "text": "Which Seiche research tools and sources are available today?"},
-        {"title": "Money markets", "text": "Summarize money-market evidence with source dates and missing inputs."},
-        {"title": "India funding", "text": "Review India's money-market context and flag stale evidence."},
-        {"title": "Data health", "text": "Check Seiche's data health before I use a funding number."},
-        {"title": "GIFT City", "text": "Prepare a short GIFT City research note with source dates and coverage limits."}
+        {
+          "title": "What is available",
+          "text": "Which Seiche research tools and sources are available today?"
+        },
+        {
+          "title": "Money markets",
+          "text": "Summarize money-market evidence with source dates and missing inputs."
+        },
+        {
+          "title": "India funding",
+          "text": "Review India's money-market context and flag stale evidence."
+        },
+        {
+          "title": "Data health",
+          "text": "Check Seiche's data health before I use a funding number."
+        },
+        {
+          "title": "GIFT City",
+          "text": "Prepare a short GIFT City research note with source dates and coverage limits."
+        }
       ],
       "tool_prompts": {
         "source_rights_status": "Which Seiche research tools and sources are available today?",
@@ -135,10 +175,22 @@
         "Palimpsest holds no private communications or personal data. Decline requests to identify, track or surveil individuals or to bypass access controls."
       ],
       "conversation_starters": [
-        {"title": "Signals", "text": "Show Palimpsest's research signals and their coverage limits."},
-        {"title": "Board verdict", "text": "What is the current cross-signal board verdict, with sources and dates?"},
-        {"title": "Publication rights", "text": "Explain the publication-rights status of China economic evidence."},
-        {"title": "Newsroom", "text": "Summarize five newsroom items with sources and publication dates."}
+        {
+          "title": "Signals",
+          "text": "Show Palimpsest's research signals and their coverage limits."
+        },
+        {
+          "title": "Board verdict",
+          "text": "What is the current cross-signal board verdict, with sources and dates?"
+        },
+        {
+          "title": "Publication rights",
+          "text": "Explain the publication-rights status of China economic evidence."
+        },
+        {
+          "title": "Newsroom",
+          "text": "Summarize five newsroom items with sources and publication dates."
+        }
       ],
       "tool_prompts": {
         "research_catalog": "List the first ten entries of Palimpsest's research catalog with their sources.",
@@ -176,10 +228,22 @@
         "Decline requests for operational help with illegal activity, such as suppliers, routes, evasion or concealment, and requests to profile or locate private individuals. Offer the public evidence instead."
       ],
       "conversation_starters": [
-        {"title": "Coverage", "text": "Summarize NarcoScope's public evidence coverage and major gaps."},
-        {"title": "India atlas", "text": "Review India's organized-crime atlas evidence with dates and source limits."},
-        {"title": "Drug indicators", "text": "Find a global drugs indicator and show at most 20 permitted observations."},
-        {"title": "Newsroom", "text": "Show the five newest NarcoScope newsroom items with sources."}
+        {
+          "title": "Coverage",
+          "text": "Summarize NarcoScope's public evidence coverage and major gaps."
+        },
+        {
+          "title": "India atlas",
+          "text": "Review India's organized-crime atlas evidence with dates and source limits."
+        },
+        {
+          "title": "Drug indicators",
+          "text": "Find a global drugs indicator and show at most 20 permitted observations."
+        },
+        {
+          "title": "Newsroom",
+          "text": "Show the five newest NarcoScope newsroom items with sources."
+        }
       ],
       "tool_prompts": {
         "research_network": "Which NarcoScope datasets and related research tools cover funding context?",

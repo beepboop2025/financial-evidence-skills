@@ -8,7 +8,48 @@
   "contact_email": "mrinal@liquilens.in",
   "legal_info_url": "https://liquilens.in/terms/",
   "privacy_policy_url": "https://liquilens.in/privacy/",
-  "functions": [],
+  "functions": [
+    {
+      "name": "research_network",
+      "description": "Read Palimpsest’s complete source catalog by topic alongside Seiche funding context, with next steps into LiquiLens filings and Undertow liquidity. Source dates, rights and missingness stay attached; no actor, route, criminal or causal inference is implied."
+    },
+    {
+      "name": "list_capabilities",
+      "description": "List the evidence explorer, newsroom, API, feeds, MCP tools, audiences, and safety boundaries."
+    },
+    {
+      "name": "get_overview",
+      "description": "Return bounded headline aggregates across official prices, seizures, overdose mortality, wastewater, and public designations."
+    },
+    {
+      "name": "get_atlas",
+      "description": "Return country-year organized-crime and firearms-tracing observations with source metadata, native caveats, explicit null fields, and stable cursor pagination. No records identify people or operational locations."
+    },
+    {
+      "name": "get_entities",
+      "description": "Return approved public designation identity fields only. A designation is an administrative action, not an adjudication or proof of guilt; aliases, addresses, dates of birth, identity documents, and allegation text are withheld."
+    },
+    {
+      "name": "get_federation",
+      "description": "Return bounded public money-market, capital-market, BRI, or publication-rights context without cross-lane scoring, composites, causal inference, or culpability inference. Upstream unavailability stays typed."
+    },
+    {
+      "name": "get_newsroom",
+      "description": "List current deterministic analyses with citations, correction metadata, publication gates, and explicit evidence limits."
+    },
+    {
+      "name": "get_story",
+      "description": "Fetch one story as metadata, a machine brief, or the cited dossier. Use the machine brief first for agent workflows."
+    },
+    {
+      "name": "get_market_catalog",
+      "description": "Page drugs, arms and informal-economy indicators (page/limit, maximum 4), with native units, full coverage totals and licenses for sources on the page. Country/category/subgroup/selection lists have independent dimensionPagination; follow dimensionPage with the same dataset/indicator filters (dimensionLimit maximum 50). Retain dataset hashes across pages. Legacy atlas and prices remain distinct resources."
+    },
+    {
+      "name": "query_market_observations",
+      "description": "Filter published observations by dataset, indicator, geography, category, subgroup and inclusive reference period with bounded stable pagination (default 200, maximum 500). Retain dataset hashes across pages. Units, source locators, estimates and unavailable values remain explicit. No market-size aggregation, unit conversion or causal inference."
+    }
+  ],
   "runtimes": [
     {
       "type": "RemoteMCPServer",
@@ -16,10 +57,22 @@
         "type": "None"
       },
       "spec": {
-        "url": "https://www.narcoscope.com/mcp"
+        "url": "https://www.narcoscope.com/mcp",
+        "mcp_tool_description": {
+          "file": "mcp-tools.json"
+        }
       },
       "run_for_functions": [
-        "*"
+        "research_network",
+        "list_capabilities",
+        "get_overview",
+        "get_atlas",
+        "get_entities",
+        "get_federation",
+        "get_newsroom",
+        "get_story",
+        "get_market_catalog",
+        "query_market_observations"
       ]
     }
   ]

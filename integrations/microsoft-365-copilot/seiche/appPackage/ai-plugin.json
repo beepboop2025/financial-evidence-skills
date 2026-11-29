@@ -8,7 +8,40 @@
   "contact_email": "mrinal@liquilens.in",
   "legal_info_url": "https://liquilens.in/terms/",
   "privacy_policy_url": "https://liquilens.in/privacy/",
-  "functions": [],
+  "functions": [
+    {
+      "name": "source_rights_status",
+      "description": "List the research tools available in this release, the one legacy reading shown research only (Funding Pop, in the funding metrics tool), and the legacy features withheld pending source qualification. Returns policy and source-rights metadata only; does not grant redistribution rights or certify freshness."
+    },
+    {
+      "name": "gift_city_context",
+      "description": "Read dated USD/INR funding, separate ECB and CBUAE VAT FX references, and CFTC COMEX gold positioning. Cache-only research with source clocks; no executable prices or regulatory eligibility determination."
+    },
+    {
+      "name": "gold_inventory_carry",
+      "description": "Calculate fine gold, simple financing cost and INR per fine gram from explicit decimal-string assumptions. All inputs are caller supplied, no quote is verified, and inputs are not persisted."
+    },
+    {
+      "name": "market_workbench",
+      "description": "Query dated observations for a selected currency pair and optional accepted China annual series. Choose this for a time series, same-date FX cross, or observed-interval change; the cross-market summary gives a chartless overview and the funding metrics tool gives funding-desk metrics. Read cached official FX reference histories and same-date currency crosses, with native units, provenance, age and observed-interval changes. Inspect owner-accepted Palimpsest China annual economic series and revision-aware history beside the CNY reference. Daily fixings, annual context and licensed gaps remain distinct. No collection, model fitting, executable quotes or scoring."
+    },
+    {
+      "name": "research_network",
+      "description": "Discover which published datasets and sibling-product tools can answer a research question. Choose this for catalog discovery and handoff links, not for market observations, which the cross-market summary and the FX and China history workbench serve. Explore the Palimpsest dataset catalog by topic, with source clocks, rights, freshness and pagination. Includes Seiche's separately completed funding context and explicit research steps into institution filings, exit liquidity and NarcoScope's granular global data. Source metadata and funding interpretations stay distinct. May fetch the published catalog; does not retrieve underlying dataset values or call the suggested sibling tools. No source collection, score changes, causal joins or trading authority."
+    },
+    {
+      "name": "money_market_context",
+      "description": "Inspect a funding desk's rates, spreads, policy corridor, liquidity buffers and source-level evidence for USD, India and supported countries. Choose this for detailed funding metrics; a cross-asset overview and FX or accepted China time series have their own tools. Start with section='summary' for USD; it also returns funding_pop, a separate research-only block with its skill, as the website shows it. Other sections cover USD desk detail, diagnostics, official rates, countries and India; the section parameter describes each. Returns exact-date alignment, native-cadence changes, empirical own-history statistics, freshness, coverage, formulas, sources, and caveats as applicable. Chart history is always omitted. USD reads only an already completed cached or persisted snapshot; it never triggers collection or engine recomputation, while freshness is re-evaluated at response time. Context only: no causal, predictive, probability, or trade claim."
+    },
+    {
+      "name": "world_markets_context",
+      "description": "Summarize available money-market, FX, macro-capital and China evidence when a question spans markets or its scope is unclear, starting with section='summary'. A chartless overview, not a time-series query; funding metrics, dated FX or China observations and dataset discovery have their own tools. Responses carry snapshot/as-of clocks, canonical citation URLs and explicit observed, derived, structural, restricted and unavailable boundaries. The China structural catalog is unsigned; only status=restricted represents a verified Seiche owner-attested revision; both states keep NBS values, raw evidence, and history withheld. Coverage is curated and partial, not exhaustive or uniformly live. It never triggers collection, repository history reads or model fitting; omitting chart and history arrays is data minimization, not a per-record licensing audit. Executable depth, liquidity-provider concentration, and position-sized exit costs are outside this tool's scope."
+    },
+    {
+      "name": "data_health",
+      "description": "Freshness, provenance, and fault status for every underlying series (FRED, NY Fed, OFR, Treasury). Call this to confirm the board is current before relying on a reading."
+    }
+  ],
   "runtimes": [
     {
       "type": "RemoteMCPServer",
@@ -16,10 +49,20 @@
         "type": "None"
       },
       "spec": {
-        "url": "https://api.seiche.info/mcp"
+        "url": "https://api.seiche.info/mcp",
+        "mcp_tool_description": {
+          "file": "mcp-tools.json"
+        }
       },
       "run_for_functions": [
-        "*"
+        "source_rights_status",
+        "gift_city_context",
+        "gold_inventory_carry",
+        "market_workbench",
+        "research_network",
+        "money_market_context",
+        "world_markets_context",
+        "data_health"
       ]
     }
   ]

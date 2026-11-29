@@ -148,7 +148,7 @@ class MicrosoftAgentPackageTests(unittest.TestCase):
                 for function in plugin["functions"]:
                     self.assertEqual(function["description"], snapshot[function["name"]]["description"])
                     self.assertTrue(function["description"].strip())
-                    self.assertEqual(builder.lint(function["description"]), [], function["name"])
+                    self.assertEqual(builder.lint(function["description"], builder.MICROSOFT_TEXT_RULES), [], function["name"])
                 self.assertEqual(runtime["run_for_functions"], names)
                 self.assertEqual(runtime["spec"]["mcp_tool_description"], {"file": "mcp-tools.json"})
                 shipped = json.loads(files["mcp-tools.json"])["tools"]

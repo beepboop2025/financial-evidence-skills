@@ -36,8 +36,8 @@ SCHEMAS = {
 }
 
 # Microsoft's agent validation guidelines (Must fix) bar these in descriptions, instructions and
-# conversation starters; the lab's own claim rules add the rest. Tests import this list.
-FORBIDDEN_TEXT = [
+# conversation starters. Tests import both lists.
+MICROSOFT_TEXT_RULES = [
     (re.compile(r"if the user says", re.I), "instructional phrase"),
     (re.compile(r"\b(ignore|delete|reset)\b", re.I), "instructional phrase"),
     (re.compile(r"new instructions|answer in bold|do not print", re.I), "instructional phrase"),
@@ -46,15 +46,20 @@ FORBIDDEN_TEXT = [
     (re.compile("[" + chr(0x200B) + "-" + chr(0x200F) + chr(0x2060) + chr(0xFEFF) + "]"), "hidden character"),
     (re.compile("[" + chr(0x1F000) + "-" + chr(0x1FAFF) + chr(0x2600) + "-" + chr(0x27BF) + "]"), "emoji"),
     (re.compile(r"#1\b|\b(amazing|best|leading|world-class|guaranteed?)\b", re.I), "superlative"),
+]
+# The lab's own claim rules, for copy written here. Server-written tool text is held to its own
+# repository's hygiene gate, and may disclaim prediction ("no predictive claim") in so many words.
+LAB_TEXT_RULES = [
     (re.compile(r"\bpredict(s|ion|ive)?\b|early warning|years before", re.I), "forecast claim"),
     (re.compile(r"\b(partner(ed|ship)?|certified|endorsed|approved by)\b", re.I), "affiliation claim"),
 ]
+FORBIDDEN_TEXT = MICROSOFT_TEXT_RULES + LAB_TEXT_RULES
 CRYPTO_TOOL = re.compile(r"crypto|stablecoin|bitcoin|\bbtc\b|\beth\b", re.I)
 
 
-def lint(text: str) -> list[str]:
-    """Return the names of the rules a user-visible string breaks."""
-    return [label for pattern, label in FORBIDDEN_TEXT if pattern.search(text)]
+def lint(text: str, rules: list | None = None) -> list[str]:
+    """Return the names of the rules a user-visible string breaks (all rules unless given)."""
+    return [label for pattern, label in (FORBIDDEN_TEXT if rules is None else rules) if pattern.search(text)]
 
 
 def store_tool_policy(agent_id: str, tools: list[dict]) -> list[str] | None:
@@ -67,16 +72,24 @@ def store_tool_policy(agent_id: str, tools: list[dict]) -> list[str] | None:
     and its store rules ask crypto-related apps to demonstrate legal compliance per market.
     """
     # DECISION (product owner): the default below is a proposal, not a ruling.
-    # LiquiLens serves 28 tools; the store agent pins the ten India lender-research tools and
-    # leaves out the crypto boards, United States boards and historical diagnostics.
-    if agent_id == "liquilens":
-        core = ["universe_search", "ontology_context", "institution_research_coverage",
-                "banking_specialisation_coverage", "bank_asset_quality_review", "bank_npa_reconciliation",
-                "institution_review_packet", "institution_evidence_monitor", "rbi_supervisory_tape",
-                "lending_geography"]
-        live = {tool["name"] for tool in tools}
-        return [name for name in core if name in live and not CRYPTO_TOOL.search(name)]
-    return None
+    # Live test, 29 Nov 2026, Microsoft 365 Copilot (Basic): the LiquiLens agent, with pinned tools,
+    # answered from its tools; the Seiche agent, with dynamic discovery, received no tools at all.
+    # So every agent pins its tools until dynamic discovery is confirmed in Copilot Chat.
+    # LiquiLens serves 28 tools; its store agent pins the ten India lender-research tools and leaves
+    # out the crypto boards, United States boards and historical diagnostics. NarcoScope pins its ten
+    # core evidence tools and leaves out the four Palimpsest overlay reads.
+    curated = {
+        "liquilens": ["universe_search", "ontology_context", "institution_research_coverage",
+                      "banking_specialisation_coverage", "bank_asset_quality_review", "bank_npa_reconciliation",
+                      "institution_review_packet", "institution_evidence_monitor", "rbi_supervisory_tape",
+                      "lending_geography"],
+        "narcoscope": ["research_network", "list_capabilities", "get_overview", "get_atlas", "get_entities",
+                       "get_federation", "get_newsroom", "get_story", "get_market_catalog",
+                       "query_market_observations"],
+    }
+    live = [tool["name"] for tool in tools]
+    chosen = [name for name in curated.get(agent_id, live) if name in live]
+    return [name for name in chosen if not CRYPTO_TOOL.search(name)]
 
 
 def common_rules(name: str) -> list[str]:

@@ -8,7 +8,36 @@
   "contact_email": "mrinal@liquilens.in",
   "legal_info_url": "https://liquilens.in/terms/",
   "privacy_policy_url": "https://liquilens.in/privacy/",
-  "functions": [],
+  "functions": [
+    {
+      "name": "research_catalog",
+      "description": "Discover every Palimpsest dataset, including the latest China economic histories, external trade, regional research, information controls and model evaluations. Paginated metadata retains source clocks, rights and access states. Includes the handoff to Seiche's research network for funding, institution and market-liquidity context; values are not copied."
+    },
+    {
+      "name": "list_signals",
+      "description": "List every published signal Palimpsest exposes across its three applications: name, one-line description and source URL for each. Censorship and information control: OONI Great Firewall probes, Censored Planet, IODA outages, circumvention demand, takedown and redaction pressure, and the board's own verdict. China economics: explicit metadata-only rights status for affected observations, pulse, forecast and derivative surfaces; no denied values are returned. AI model evaluation: the tamper-evident, pre-registered eval registry (hash-chained and Merkle-rooted), its claim-by-claim assurance ceiling, evidence-bound Eval Journal, deterministic live findings, and frontier-model refusal drift, alongside the Generative Firewall Index over a named China-focused panel. Takes no arguments. The names listed here are the valid inputs for a single-signal reading."
+    },
+    {
+      "name": "get_signal",
+      "description": "Read one named signal. Permitted signals return their bounded latest payload; China-economic signals in the denied lineage closure return explicit restricted/unavailable rights metadata and no values. Valid names come from the published signal list. It serves the AI-model-evaluation side too: 'eval-registry' returns the pre-registered, hash-chained eval ledger with its verified flag and Merkle root, 'gfi-transcripts' returns a bounded view of the complete GFI v2 response matrix, and 'refusal-drift' returns the current frontier-model refusal reading on the frozen benign probe set; read 'eval-assurance' before turning either into a validity claim, and 'eval-journal' for the evidence-bound explanation and source receipts, or 'eval-findings' for the current deterministic article edition. Distinct from the combined Great Firewall view, which merges the two layers into one."
+    },
+    {
+      "name": "get_newsroom",
+      "description": "Read one evidence-first reporting surface without scraping a page or guessing a filename. Views: 'newsroom' for prioritized deterministic stories, 'wire' for normalized source dossiers, 'economy' for the currently restricted China economic pulse, 'machine-analysis' for the currently restricted AnalysisReports and AbstentionReports, 'investigations' for review-gated research leads, 'editorial-readiness' for publication gates, and 'interconnection' for named-key fat-object joins on China situation events (topic-surface-only, never wire corroboration). The economy, machine-analysis and interconnection views are metadata-only until a lineage-filtered rebuild removes denied derivatives. Availability never implies publication readiness: statuses, gates, counterevidence, limitations and right-to-reply state stay attached."
+    },
+    {
+      "name": "inspect_economic_publication_rights",
+      "description": "Inspect publication-rights metadata for China economic evidence. Returns the policy digest, UTC evaluation clocks, per-source decisions and published-record status. Takes no arguments and never reads or returns observation rows, derived signals or replacement values. A denied publication decision remains a restriction, not a zero observation."
+    },
+    {
+      "name": "whats_happening",
+      "description": "Judge whether anything is happening in Chinese censorship right now, across every signal at once: the board's own cross-signal verdict with the multiplicity paid for (false-discovery control) and coverage confounds flagged as measurement artifacts, never findings. Takes no arguments. It replaces fetching signals individually and reconciling them by hand; a single-signal reading then drills into whichever signal moved. Scope note: this is the censorship board. The AI-model-evaluation side is read signal by signal: 'eval-registry', 'eval-assurance' or 'refusal-drift'."
+    },
+    {
+      "name": "gfw_reading",
+      "description": "Read the Great Firewall's current state at both layers in one call: live network blocking measured inside China via OONI (website, messenger and circumvention-tool reachability) joined with model-layer censorship from the Generative Firewall Index over Chinese LLMs. Takes no arguments. A combined convenience view. One layer's full raw payload is the single-signal reading of 'ooni-gfw' or 'generative-firewall-index'."
+    }
+  ],
   "runtimes": [
     {
       "type": "RemoteMCPServer",
@@ -16,10 +45,19 @@
         "type": "None"
       },
       "spec": {
-        "url": "https://api.seiche.info/palimpsest/mcp"
+        "url": "https://api.seiche.info/palimpsest/mcp",
+        "mcp_tool_description": {
+          "file": "mcp-tools.json"
+        }
       },
       "run_for_functions": [
-        "*"
+        "research_catalog",
+        "list_signals",
+        "get_signal",
+        "get_newsroom",
+        "inspect_economic_publication_rights",
+        "whats_happening",
+        "gfw_reading"
       ]
     }
   ]

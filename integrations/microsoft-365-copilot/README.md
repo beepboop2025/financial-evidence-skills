@@ -7,9 +7,9 @@ only action is the product's public, read-only MCP server.
 | Agent | MCP server | Tools | Store wave |
 | --- | --- | --- | --- |
 | LiquiLens | `https://api.liquilens.in/mcp` | 10 pinned (India lender research) of 28 | 1 |
-| Seiche | `https://api.seiche.info/mcp` | all 8, discovered at runtime | 1 |
-| Palimpsest | `https://api.seiche.info/palimpsest/mcp` | all 7, discovered at runtime | 1 |
-| NarcoScope | `https://www.narcoscope.com/mcp` | all 14, discovered at runtime | 2 |
+| Seiche | `https://api.seiche.info/mcp` | all 8, pinned | 1 |
+| Palimpsest | `https://api.seiche.info/palimpsest/mcp` | all 7, pinned | 1 |
+| NarcoScope | `https://www.narcoscope.com/mcp` | 10 pinned of 14 (core evidence reads) | 2 |
 
 LiquiLens Undertow is held: most of its tools are crypto market research, which the Microsoft store
 asks to clear a per-market legal compliance review, and its site mark is the LiquiLens mark. Riptide
@@ -43,8 +43,10 @@ python3 -m unittest tests.test_m365_agents
 ```
 
 Which tools an agent exposes is decided in one place, `store_tool_policy()` in
-`scripts/build_m365_agents.py`. Pinned tools ship inside the package and need a new store review when
-they change; dynamic discovery follows the server and Microsoft screens each new tool at runtime.
+`scripts/build_m365_agents.py`. Every agent pins its tools: in the 29 November 2026 live test in
+Microsoft 365 Copilot (Basic) the pinned LiquiLens agent answered from its tools while a Seiche build
+that relied on dynamic discovery received none. Pinned tools ship inside the package and need a new
+store review when they change.
 
 ## What the tests already enforce
 

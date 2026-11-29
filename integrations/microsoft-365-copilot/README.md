@@ -52,8 +52,11 @@ store review.
 Run in the LiquiLens tenant as a Copilot Chat (Basic) user with no Copilot licence, after uploading
 each package through the Microsoft 365 admin center (Agents, All agents, Add agent).
 
-- **LiquiLens works.** Two minutes after upload it answered register and bank questions from its
-  tools, with citations and the verified publisher name.
+- **LiquiLens works, but not on every prompt.** Two minutes after upload it answered register and
+  bank questions from its tools, with citations and the verified publisher name. Later the same
+  starter sometimes got no tools: of nine LiquiLens prompts during the afternoon's heavy testing,
+  four answered from tools. Microsoft's developer-mode page says an empty match after earlier successes
+  can mean throttling. Do not submit an agent to the store until it answers reliably.
 - **Seiche and Palimpsest got no tools, and neither did four diagnostic builds.** Copilot's developer
   mode shows why. Type `-developer on` in the agent's chat, ask a starter, then open Agent debug info
   and Raw info. For LiquiLens the `enabledPlugins` entry carries the plugin's `name` and `iconUrl`.
@@ -66,10 +69,20 @@ each package through the Microsoft 365 admin center (Agents, All agents, Add age
   answer a Copilot-shaped request (user agent `Microsoft-Copilot/1.0`, no Origin header) correctly,
   and the Seiche edge log recorded no request from Copilot during a failing prompt. Service health
   showed Copilot Chat healthy.
-- **What to do next.** Re-test each agent with the developer-mode check a day after upload. If an
-  agent is still missing from the index, report it through Copilot's feedback box with the
-  `#extensibility` tag, or to the store concierge, quoting the conversation and request ids kept in
-  the evidence folder.
+- **What decides indexing: how the agent reached the user.** The two agents that were indexed,
+  LiquiLens and a later Seiche copy, reached the user only through the admin's pre-install. Every
+  agent that stayed unindexed had been added by the user with Add in Copilot before the pre-install
+  arrived. The Seiche copy's pre-install took about 40 minutes to land, and its plugin entry then
+  carried `name` and `iconUrl`. Both indexed agents had also been tried through Teams' "Upload an app
+  to your org's app catalog" first (refused by the tenant's custom-app policy), so that step may
+  matter too. Until this is settled: publish from the admin center with pre-install, wait for the
+  agent to appear, and do not click Add.
+- **Indexed is not yet enough for Seiche.** The indexed Seiche copy still matched no function, even
+  for a prompt that named the agent. Seiche's tool definitions carry `outputSchema` blocks that
+  LiquiLens's do not; a copy without them is in the tenant for a re-test.
+- **What to do next.** Re-run the developer-mode check after a quiet period. If an indexed agent
+  still matches nothing, report it through Copilot's feedback box with the `#extensibility` tag, or
+  to the store concierge, quoting the conversation and request ids kept in the evidence folder.
 - **Even an indexed agent needs prompts that match a function.** In one LiquiLens chat, "Summarize
   the latest RBI supervisory actions with dates and sources" matched no function. Microsoft's
   guidance is to write function descriptions as "Use this function when ..." and to keep them under

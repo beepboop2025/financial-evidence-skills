@@ -1,12 +1,12 @@
 {
   "schema": "financial-evidence.marketplace-listing-draft.v1",
-  "state": "draft_not_submitted",
+  "state": "submitted_for_certification",
   "platform": "microsoft_marketplace_office_addin",
   "display_name": "Financial Evidence",
   "publisher": "LIQUILENS PRIVATE LIMITED",
   "language": "en-US",
   "short_description": "Insert source-dated funding data and lender research screens as new sheets, with every gap shown.",
-  "description_html": "<p>Financial Evidence brings public financial research into your workbook without touching your existing analysis. Type up to five currency codes and up to five institution identifiers, select Refresh research, check what came back in the task pane, then insert six new review sheets: Read me, Funding, Institutions, Gaps, Other data and Status.</p><p>Funding rows are published source observations from Seiche, each with its unit, observation date and source link. Institution rows come from LiquiLens and are research screens over public filings, not credit ratings or investment advice. An institution outside coverage is marked not covered, never matched to a similar name. Missing or withheld numbers stay blank, never zero, and every row keeps its source URL, dates, rights state and request status.</p><p>Built for analysts, treasury and risk teams, researchers and auditors who review lenders, counterparties and funding conditions and need the dates and gaps beside every number. Use it to start a counterparty review, compare funding levels across currencies, or keep a dated evidence trail beside your own analysis.</p><p>Nothing runs until you click. The add-in reads only worksheet names, so new sheets never collide with existing ones; it never reads, edits or overwrites your cells. Each insertion creates new sheets, and you can download the original evidence JSON to keep with the workbook.</p><p>For Excel on the web, Windows and Mac. No account, sign in, API key or purchase is required; an internet connection is. Coverage is limited to the published sources and covered institutions. Sources can be delayed, partial or unavailable, and retrieval time is not source freshness.</p><p>Published by LIQUILENS PRIVATE LIMITED, a company registered in India.</p>",
+  "description_html": "<p>Financial Evidence brings public financial research into your workbook without touching your existing analysis. Type up to five currency codes and up to five institution identifiers, select Refresh research, check what came back in the task pane, then insert six new review sheets: Read me, Funding, Institutions, Gaps, Other data and Status.</p><p>Funding rows are published source observations from Seiche, each with its unit, observation date and source link. Institution rows come from LiquiLens and are research screens over public filings, not credit ratings or investment advice. An institution outside coverage is marked not covered, never matched to a similar name. Missing or withheld numbers stay blank, never zero, and every row keeps its source URL, dates, rights state and request status.</p><p>Built for analysts, treasury and risk teams, researchers and auditors who review lenders, counterparties and funding conditions and need the dates and gaps beside every number. Use it to start a counterparty review, compare funding levels across currencies, or keep a dated evidence trail beside your own analysis.</p><p>Nothing runs until you click. The add-in reads only worksheet names, so new sheets never collide with existing ones; it never reads, edits or overwrites your cells. Each insertion creates new sheets. In Excel on the web and on Windows you can also download the original evidence JSON to keep with the workbook.</p><p>For Excel on the web, Windows and Mac. No account, sign in, API key or purchase is required; an internet connection is. Coverage is limited to the published sources and covered institutions. Sources can be delayed, partial or unavailable, and retrieval time is not source freshness.</p><p>Published by LIQUILENS PRIVATE LIMITED, a company registered in India.</p>",
   "pricing": "Free",
   "additional_purchase_required": false,
   "homepage_url": "https://liquilens.in/office/excel/support/",
@@ -22,7 +22,7 @@
   "permissions": "ReadWriteDocument",
   "source_url": "https://liquilens.in/office/excel/taskpane",
   "reviewer_instructions": "microsoft-reviewer.md",
-  "release_claim_gate": "Production manifest 1.0.3.0 passes development validation. Production validation waits for the liquilens.in /office/excel/ deploy, and native web and Mac acceptance of 1.0.3.0 is pending. Historical Windows 1.0.1.0 operator and web 1.0.0.0 evidence remain separate.",
+  "release_claim_gate": "Submitted to Microsoft for certification on 30 November 2026; it is not listed until Microsoft approves it. Partner Center's package checks passed manifest 1.0.3.0. A web run of 1.0.3.0 in Chrome passed on 30 November 2026; Mac acceptance is pending, and on Mac and iPad the pane shows a note in place of the evidence download, which those hosts cannot save. Historical Windows 1.0.1.0 operator and web 1.0.0.0 evidence remain separate.",
   "publisher_gates": [
     "Approved Partner Center account enrolled in the Microsoft 365 and Copilot program",
     "ProviderName matches the verified Partner Center publisher identity",
@@ -31,19 +31,19 @@
     "Accessibility and keyboard tests, real native screenshot and reviewer instructions",
     "Review approval and independently accessible public listing"
   ],
-  "account_status": "publisher_identity_verified_and_microsoft_365_and_copilot_program_enrolled_2026-11-29; offer_not_created",
+  "account_status": "publisher_identity_verified_and_microsoft_365_and_copilot_program_enrolled_2026-11-29; offer_created_2026-11-29; submitted_for_certification_2026-11-30",
   "manifest_validation": {
     "development": "passed_office_addin_manifest_3.0.1",
-    "production": "pending_liquilens_deploy",
+    "production": "passed_partner_center_package_checks_2026-11-29",
     "receipt": "microsoft-manifest-validation.json",
     "manifest_sha256": "77e2a14f46375e14431485d0a8c251046ac005956e8349b725944aaefa1768e9",
     "development_receipt": "microsoft-manifest-development.txt",
     "production_receipt": null,
     "previous_receipt": "microsoft-manifest-validation-1.0.2.0.json"
   },
-  "native_host_validation": "1.0.3.0_web_and_mac_pending; windows_1.0.1.0_operator_ribbon_capture_repeat_634_inserted_cells_and_sentinels_passed; earlier_web_1.0.0.0_receipt_retained",
+  "native_host_validation": "1.0.3.0_web_chrome_passed_2026-11-30_mac_pending; windows_1.0.1.0_operator_ribbon_capture_repeat_634_inserted_cells_and_sentinels_passed; earlier_web_1.0.0.0_receipt_retained",
   "native_screenshot": "assets/native-excel-windows-20261028.png",
-  "submission_id": null,
+  "submission_id": "partner-center-offer:financial-evidence-excel",
   "public_listing_url": null,
   "official_requirements": [
     "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/checklist",

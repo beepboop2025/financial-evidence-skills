@@ -39,6 +39,9 @@ is an access gate, not a passed or failed runtime test.
    original `Keep my analysis` and `42` cells remain unchanged.
 6. Select **Download original evidence** and inspect its original responses,
    selected requests, source clocks and capture time. Save it with the workbook.
+   Excel for Mac and iPad cannot save a file from an add-in pane (office-js
+   issue 2700), so on those hosts the pane shows a note in place of this button;
+   the Status sheet still records every request.
 7. Select **Insert new review sheets** again. The add-in must either create a
    distinct new capture group or report a safe collision; it must not overwrite
    existing sheets. Refresh again to obtain new data on a later review.
@@ -75,12 +78,18 @@ The deployment was removed after testing. The earlier
 [18 October web receipt](../excel/native-acceptance.json) remains separate and
 covers version `1.0.0.0`.
 
+On 30 November 2026 a web run of version `1.0.3.0` (Excel for the web in
+Chrome on macOS) passed ribbon launch, refresh, two six-sheet insertions, the
+evidence download, edit invalidation and both invalid-input messages; the
+offline, narrow-pane and removal steps were not run.
+
 Forward Tab, visible focus and Return-to-refresh passed on Windows. Reverse Tab,
 full ribbon keyboard traversal, the native all-requests-failed network case,
-Mac/mobile and a new web run are still unqualified. The production manifest's
+Mac and mobile are still unqualified. The production manifest's
 validation is separate from installation through the test-only operator manifest.
 Version `1.0.3.0` changes only the hosting origin, policy links and the preview's
-empty-cell label (`(blank)`); it has no native run yet. Retest those gates on
+empty-cell label (`(blank)`), plus, from 30 November, the Mac and iPad note in place of
+the download; its only native run so far is the 30 November web run. Retest those gates on
 1.0.3.0, at least in Excel on the web and Excel on Mac, and record host/build,
 release hashes and results before extending supported-host claims. The screenshot is the original 2932×1404
 capture; check the active Partner Center form's dimensions before upload.

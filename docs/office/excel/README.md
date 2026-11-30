@@ -51,6 +51,8 @@ ribbon icons are renders of the unchanged publisher SVG at
    Read me, Funding, Institutions, Gaps, Other data and Status.
 5. Select **Download original evidence** to retain the original JSON responses
    beside your workbook. Review source clocks and gaps before using values.
+   Excel for Mac and iPad cannot save a file from an add-in pane, so there the
+   pane shows a note in place of this button; use the office desk in a browser.
 6. Refresh again when the next review is due. Each insertion uses new sheet
    names. The add-in never edits existing analysis or schedules background work.
 

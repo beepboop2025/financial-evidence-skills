@@ -16,6 +16,8 @@
   }
   if(typeof Office!=='undefined') Office.onReady(function(info){
     hostReady=info.host===Office.HostType.Excel&&Office.context.requirements.isSetSupported('ExcelApi','1.1');
+    // Excel for Mac and iPad host the pane in WKWebView, which cannot save a file from the pane (office-js #2700).
+    var unsaved=/^(Mac|iOS)$/.test(String(info.platform));$('evidence').hidden=unsaved;$('evidence-hint').hidden=unsaved;$('evidence-unsaved').hidden=!unsaved;
     $('host-status').textContent=hostReady?'Connected to Excel. Insertions create new sheets.':'Open this add-in inside Excel to insert sheets. Browser downloads are available at the office desk.';controls();
   });
   else $('host-status').textContent='Excel is unavailable here. Use the office desk to download a workbook.';
@@ -44,7 +46,7 @@
     catch(error){message(error.message,true);}finally{busy=false;controls();}
   });
   $('evidence').addEventListener('click',function(){
-    if(!capture)return;var url=URL.createObjectURL(new Blob([JSON.stringify(capture,null,2)+'\n'],{type:'application/json'}));
+    if(!capture||$('evidence').hidden)return;var url=URL.createObjectURL(new Blob([JSON.stringify(capture,null,2)+'\n'],{type:'application/json'}));
     var a=document.createElement('a');a.href=url;a.download='financial-evidence.json';document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
   });
 }());

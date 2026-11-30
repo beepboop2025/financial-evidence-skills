@@ -38,7 +38,8 @@ MOCK_HOST = r"""
     sync: async () => { window.__excelMock.syncs++; }})};
   window.Office = {HostType: {Excel: 'Excel'},
     context: {requirements: {isSetSupported: (set, version) => !window.__unsupportedHost && set === 'ExcelApi' && version === '1.1'}},
-    onReady: fn => Promise.resolve().then(() => fn({host: window.__unsupportedHost ? 'Word' : 'Excel'}))};
+    onReady: fn => Promise.resolve().then(() => fn({host: window.__unsupportedHost ? 'Word' : 'Excel',
+      platform: window.__macHost ? 'Mac' : 'OfficeOnline'}))};
 })();
 """
 
@@ -246,6 +247,18 @@ def run(args):
             unsupported.get_by_text("Open this add-in inside Excel to insert sheets.", exact=False).wait_for()
             assert unsupported.locator("#insert").is_disabled()
             checked("unsupported_host_cannot_insert")
+
+            mac = context.new_page()
+            mac.add_init_script("window.__macHost=true")
+            mac.on("pageerror", lambda error: errors.append(str(error)))
+            mac.goto(local + "/office/excel/taskpane.html?operator=1", wait_until="networkidle")
+            mac.get_by_text("Connected to Excel. Insertions create new sheets.").wait_for()
+            assert mac.locator("#evidence").get_attribute("hidden") is not None
+            assert mac.locator("#evidence-hint").get_attribute("hidden") is not None
+            assert mac.locator("#evidence-unsaved").get_attribute("hidden") is None
+            assert page.locator("#evidence").get_attribute("hidden") is None
+            assert page.locator("#evidence-unsaved").get_attribute("hidden") is not None
+            checked("mac_host_replaces_the_download_it_cannot_save_with_a_note")
 
             assert not errors, errors
             assert not network["unexpected"], network["unexpected"]

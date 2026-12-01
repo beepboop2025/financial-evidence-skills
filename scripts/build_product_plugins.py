@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://beepboop2025.github.io/financial-evidence-skills"
 REPO = "https://github.com/beepboop2025/financial-evidence-skills"
 VERSION = "1.0.2"
-PRODUCT_VERSIONS = {"liquilens": "1.0.4", "palimpsest": "1.0.3", "seiche": "1.0.4", "undertow": "1.0.4",
+PRODUCT_VERSIONS = {"liquilens": "1.0.5", "palimpsest": "1.0.3", "seiche": "1.0.5", "undertow": "1.0.5",
                     "narcoscope": "1.0.3", "noisefloor": "1.0.3", "riptide": "1.0.3"}
 AUTHOR = {"name": "LIQUILENS PRIVATE LIMITED", "url": "https://liquilens.in/"}
 

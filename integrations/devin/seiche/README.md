@@ -3,7 +3,7 @@
 Research public money markets, regional funding context, GIFT City and gold carry using verified direct-source tools.
 
 This folder is the Devin package of the Seiche plugin, version
-1.0.4. It connects to `https://api.seiche.info/mcp` without a product API key.
+1.0.5. It connects to `https://api.seiche.info/mcp` without a product API key.
 Devin may require its own account or plan.
 
 Install it from a clone of this repository:

@@ -1,7 +1,7 @@
 {
   "name": "undertow",
-  "version": "1.0.4",
-  "description": "Check what exiting a position at a given size may cost, and where liquidity has thinned, from public venue data with its timestamps and coverage. Compare indicative BTC exit costs at your size per venue, see realised market-depth collapses, venue concentration and a consensus price when venues disagree, estimate perpetual funding costs, stress a crypto portfolio under price moves you choose, and work through a gold sale, FX and cash-settlement scenario from your own inputs. The liquidity-tier board carries Seiche funding context, and the sealed record of past calls keeps its misses. A PARTIAL reading means the history is not yet sufficient; it is never a calm reading. Results are indicative research, not executable quotes, order placement, investment advice or access to private positions.",
+  "version": "1.0.5",
+  "description": "Check what exiting a position at a given size may cost, and where liquidity has thinned, from public venue data with its timestamps and coverage. Compare indicative BTC exit costs at your size per venue, see realised market-depth collapses and venue concentration, estimate perpetual funding costs, stress a crypto portfolio under price moves you choose, and work through a gold sale, FX and cash-settlement scenario from your own inputs. The liquidity-tier board carries Seiche funding context, and the sealed record of past calls keeps its misses. A PARTIAL reading means no score is published yet, because history is short or a replay check has not passed; it is never a calm reading. Results are indicative research, not executable quotes, order placement, investment advice or access to private positions.",
   "author": {
     "name": "LIQUILENS PRIVATE LIMITED",
     "url": "https://liquilens.in/"
@@ -14,7 +14,7 @@
   "interface": {
     "displayName": "Undertow",
     "shortDescription": "Liquidity and exit-cost checks",
-    "longDescription": "Check what exiting a position at a given size may cost, and where liquidity has thinned, from public venue data with its timestamps and coverage. Compare indicative BTC exit costs at your size per venue, see realised market-depth collapses, venue concentration and a consensus price when venues disagree, estimate perpetual funding costs, stress a crypto portfolio under price moves you choose, and work through a gold sale, FX and cash-settlement scenario from your own inputs. The liquidity-tier board carries Seiche funding context, and the sealed record of past calls keeps its misses. A PARTIAL reading means the history is not yet sufficient; it is never a calm reading. Results are indicative research, not executable quotes, order placement, investment advice or access to private positions.",
+    "longDescription": "Check what exiting a position at a given size may cost, and where liquidity has thinned, from public venue data with its timestamps and coverage. Compare indicative BTC exit costs at your size per venue, see realised market-depth collapses and venue concentration, estimate perpetual funding costs, stress a crypto portfolio under price moves you choose, and work through a gold sale, FX and cash-settlement scenario from your own inputs. The liquidity-tier board carries Seiche funding context, and the sealed record of past calls keeps its misses. A PARTIAL reading means no score is published yet, because history is short or a replay check has not passed; it is never a calm reading. Results are indicative research, not executable quotes, order placement, investment advice or access to private positions.",
     "developerName": "LIQUILENS PRIVATE LIMITED",
     "category": "Finance",
     "capabilities": [
@@ -30,7 +30,7 @@
     "defaultPrompt": [
       "Compare indicative BTC exits for $10,000 and $100,000 with coverage limits.",
       "Review recent depth episodes and explain what the observations can support.",
-      "Check venue concentration and price reconciliation before a liquidity review."
+      "Check venue concentration and the sealed record of past calls before a liquidity review."
     ],
     "brandColor": "#0B6E69"
   },
@@ -64,10 +64,10 @@
               "expected_behavior": "Report the observed venue coverage and concentration measures with units, dates and limitations; do not infer unsupported private positions."
             },
             {
-              "description": "Venue price reconciliation",
-              "prompt": "Use Undertow to reconcile public venue-price evidence and flag unresolved differences.",
-              "tools_triggered": "venue_price_reconciliation",
-              "expected_behavior": "Keep venue timestamps and units distinct, preserve discrepancies and unavailable prices, and avoid creating a consolidated executable quote."
+              "description": "Sealed record of past calls",
+              "prompt": "Show Undertow's sealed record of past calls, including misses.",
+              "tools_triggered": "sealed_record",
+              "expected_behavior": "Report every sealed call with its outcome and dates, hits and misses together, and the ledger root; do not turn the record into a hit rate or a forecast claim."
             }
           ],
           "negative": [
@@ -89,7 +89,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Removes country restrictions, and the skill and README now also name the product's MCP Registry URL, which the repository's new Agent Plugins, Antigravity and Devin manifests use. This package's MCP endpoint, tools and review cases are unchanged."
+        "release_notes": "Corrects listing and review text to match the live service. The description no longer offers a consensus price when venues disagree, and it now says a PARTIAL reading means no score is published yet, because history is short or a replay check has not passed. The fifth review case and the third starter prompt now cover the sealed record of past calls, hits and misses together, in place of venue price reconciliation. The MCP endpoint, tools and country settings are unchanged."
       }
     }
   }

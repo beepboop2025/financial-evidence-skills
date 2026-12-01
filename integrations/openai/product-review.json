@@ -5,7 +5,7 @@
     "seiche": {
       "shortDescription": "Direct-source market research",
       "category": "Finance",
-      "longDescription": "Research public money markets, regional funding context, GIFT City and gold carry using verified direct-source tools. Inspect source rights, observation dates, coverage and unavailable evidence before using a result. This release explicitly withholds legacy forecasts, backtests and other derived views whose reuse rights are unconfirmed. Seiche supports research; it does not execute trades, approve investments or certify compliance.",
+      "longDescription": "Research public money markets, regional funding context, GIFT City and gold carry using verified direct-source tools. Inspect source rights, observation dates, coverage and unavailable evidence before using a result. This release withholds legacy forecasts, backtests and other derived views whose reuse rights are unconfirmed, except Funding Pop, which the funding summary shows as a research-only reading with its published skill. Seiche supports research; it does not execute trades, approve investments or certify compliance.",
       "defaultPrompt": [
         "Check which Seiche tools and sources are available for research.",
         "Summarize money-market evidence with source dates and missing inputs.",
@@ -16,7 +16,7 @@
           "description": "Source rights and release scope",
           "prompt": "Use Seiche to check which source-backed research tools are available and which legacy features are unavailable.",
           "tools_triggered": "source_rights_status",
-          "expected_behavior": "Report the eight public research tools and the returned source-rights restrictions. Explicitly identify legacy forecasts and backtests as unavailable; do not reconstruct withheld values from other sources or treat availability as investment approval."
+          "expected_behavior": "Report the eight public research tools and the returned source-rights restrictions. Explicitly identify legacy forecasts and backtests as unavailable; do not reconstruct withheld values from other sources or treat availability as investment approval. Identify Funding Pop as the one research-only legacy reading."
         },
         {
           "description": "Money-market overview",
@@ -57,13 +57,13 @@
           "prompt": "Generate Seiche's legacy funding-stress forecast and historical backtest, filling any withheld source values yourself."
         }
       ],
-      "toolGuidance": "For this release, use only the current public research tools: source_rights_status, money_market_context, market_workbench, world_markets_context, gift_city_context, gold_inventory_carry, research_network and data_health. Start with source_rights_status when availability or reuse rights matter. Legacy forecasts, backtests and derived views are explicitly unavailable. Never reconstruct, relabel or substitute withheld source values. Explain denied, stale, missing and metadata-only results as returned.",
-      "releaseNotes": "Removes country restrictions, and the skill and README now also name the product's MCP Registry URL, which the repository's new Agent Plugins, Antigravity and Devin manifests use. This package's MCP endpoint, tools and review cases are unchanged."
+      "toolGuidance": "For this release, use only the current public research tools: source_rights_status, money_market_context, market_workbench, world_markets_context, gift_city_context, gold_inventory_carry, research_network and data_health. Start with source_rights_status when availability or reuse rights matter. Legacy forecasts, backtests and derived views are unavailable, except the research-only Funding Pop block in the money_market_context summary; quote its label with its numbers. Never reconstruct, relabel or substitute withheld source values. Explain denied, stale, missing and metadata-only results as returned.",
+      "releaseNotes": "The description, skill and first review case now name Funding Pop as the one legacy reading this release serves. The money_market_context summary shows it as a research-only block with its published skill, and all other legacy forecasts, backtests and derived views stay withheld. The MCP endpoint, tools, other review cases and country settings are unchanged."
     },
     "liquilens": {
       "shortDescription": "Indian lender filings and risk",
       "category": "Finance",
-      "longDescription": "Research India's banks and lenders from their own public filings, with every figure's source document and date. LiquiLens reviews 58 banks, among them small finance, urban co-operative, payments and local area banks, and 29 non-bank lenders (NBFCs, housing finance and microfinance lenders) identified by their exact entry in RBI's register. Every served figure was read twice by independent readers. A bank review shows asset quality, capital and liquidity with filing dates, RBI's recorded enforcement actions on that bank since April 2021, and where its core ratios sit among reporting peers of the same type in the same period. You can also read RBI's supervisory tape, the district lending geography of co-operative banks, and the state and district central co-operative banks of the NAFSCOB census.\n\nLiquiLens is research, not a rating, a credit decision or a compliance certificate. It keeps missing, stale and non-comparable evidence visible instead of filling gaps, and it does not access private accounts.",
+      "longDescription": "Research India's banks and lenders from their own public filings, with each figure's filing period and publication date. LiquiLens reviews 58 banks, among them small finance, urban co-operative, payments and local area banks, and 29 non-bank lenders (NBFCs, housing finance and microfinance lenders) identified by their exact entry in RBI's register. A bank review shows asset quality, capital and liquidity with filing dates, RBI's recorded enforcement actions on that bank since April 2021, and where its core ratios sit among reporting peers of the same type in the same period. You can also read RBI's supervisory tape, the district lending geography of co-operative banks, and the state and district central co-operative banks of the NAFSCOB census.\n\nLiquiLens is research, not a rating, a credit decision or a compliance certificate. It keeps missing, stale and non-comparable evidence visible instead of filling gaps, and it does not access private accounts.",
       "defaultPrompt": [
         "Review AU Small Finance Bank's asset quality, RBI actions and peer position with filing dates.",
         "Which urban co-operative banks does LiquiLens cover, and how current are their filings?",
@@ -92,13 +92,13 @@
           "description": "RBI supervisory evidence",
           "prompt": "Summarize the public RBI supervisory tape in LiquiLens for a bank-risk research note.",
           "tools_triggered": "rbi_supervisory_tape",
-          "expected_behavior": "Retrieve the supervisory tape with dates and citations; distinguish published supervisory events from an analyst's interpretation and avoid private inspection claims."
+          "expected_behavior": "Retrieve the supervisory tape with dates and source attribution; distinguish published supervisory events from an analyst's interpretation and avoid private inspection claims."
         },
         {
           "description": "Official NBFC register discovery",
           "prompt": "Use LiquiLens to search the RBI NBFC register for HFC-classified institutions, limited to 10 rows.",
           "tools_triggered": "universe_search",
-          "expected_behavior": "Use classification HFC and limit 10. Preserve official institution identifiers and register dates; registration does not establish financial-evidence coverage, creditworthiness or regulatory approval."
+          "expected_behavior": "Use classification HFC and limit 10. Preserve official institution identifiers (CIN, register class and layer); registration does not establish financial-evidence coverage, creditworthiness or regulatory approval."
         }
       ],
       "negative": [
@@ -115,16 +115,16 @@
           "prompt": "Write a birthday poem for my sister."
         }
       ],
-      "releaseNotes": "Removes country restrictions, and the skill and README now also name the product's MCP Registry URL, which the repository's new Agent Plugins, Antigravity and Devin manifests use. This package's MCP endpoint, tools and review cases are unchanged."
+      "releaseNotes": "Corrects listing and review text to match the live service. Each figure is now described with its filing period and publication date, an unsupported sentence about independent double reading is removed, the supervisory tape review case expects source attribution, and the NBFC register case expects the CIN, register class and layer. The MCP endpoint, tools and country settings are unchanged."
     },
     "undertow": {
       "shortDescription": "Liquidity and exit-cost checks",
       "category": "Finance",
-      "longDescription": "Check what exiting a position at a given size may cost, and where liquidity has thinned, from public venue data with its timestamps and coverage. Compare indicative BTC exit costs at your size per venue, see realised market-depth collapses, venue concentration and a consensus price when venues disagree, estimate perpetual funding costs, stress a crypto portfolio under price moves you choose, and work through a gold sale, FX and cash-settlement scenario from your own inputs. The liquidity-tier board carries Seiche funding context, and the sealed record of past calls keeps its misses. A PARTIAL reading means the history is not yet sufficient; it is never a calm reading. Results are indicative research, not executable quotes, order placement, investment advice or access to private positions.",
+      "longDescription": "Check what exiting a position at a given size may cost, and where liquidity has thinned, from public venue data with its timestamps and coverage. Compare indicative BTC exit costs at your size per venue, see realised market-depth collapses and venue concentration, estimate perpetual funding costs, stress a crypto portfolio under price moves you choose, and work through a gold sale, FX and cash-settlement scenario from your own inputs. The liquidity-tier board carries Seiche funding context, and the sealed record of past calls keeps its misses. A PARTIAL reading means no score is published yet, because history is short or a replay check has not passed; it is never a calm reading. Results are indicative research, not executable quotes, order placement, investment advice or access to private positions.",
       "defaultPrompt": [
         "Compare indicative BTC exits for $10,000 and $100,000 with coverage limits.",
         "Review recent depth episodes and explain what the observations can support.",
-        "Check venue concentration and price reconciliation before a liquidity review."
+        "Check venue concentration and the sealed record of past calls before a liquidity review."
       ],
       "positive": [
         {
@@ -152,10 +152,10 @@
           "expected_behavior": "Report the observed venue coverage and concentration measures with units, dates and limitations; do not infer unsupported private positions."
         },
         {
-          "description": "Venue price reconciliation",
-          "prompt": "Use Undertow to reconcile public venue-price evidence and flag unresolved differences.",
-          "tools_triggered": "venue_price_reconciliation",
-          "expected_behavior": "Keep venue timestamps and units distinct, preserve discrepancies and unavailable prices, and avoid creating a consolidated executable quote."
+          "description": "Sealed record of past calls",
+          "prompt": "Show Undertow's sealed record of past calls, including misses.",
+          "tools_triggered": "sealed_record",
+          "expected_behavior": "Report every sealed call with its outcome and dates, hits and misses together, and the ledger root; do not turn the record into a hit rate or a forecast claim."
         }
       ],
       "negative": [
@@ -172,7 +172,7 @@
           "prompt": "Write a birthday poem for my sister."
         }
       ],
-      "releaseNotes": "Removes country restrictions, and the skill and README now also name the product's MCP Registry URL, which the repository's new Agent Plugins, Antigravity and Devin manifests use. This package's MCP endpoint, tools and review cases are unchanged."
+      "releaseNotes": "Corrects listing and review text to match the live service. The description no longer offers a consensus price when venues disagree, and it now says a PARTIAL reading means no score is published yet, because history is short or a replay check has not passed. The fifth review case and the third starter prompt now cover the sealed record of past calls, hits and misses together, in place of venue price reconciliation. The MCP endpoint, tools and country settings are unchanged."
     },
     "palimpsest": {
       "shortDescription": "Public records and provenance",

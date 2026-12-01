@@ -377,9 +377,9 @@ keep the documented gateway alias that their directory submissions use.
 
 | Product | Plugin | Registry MCP URL | Gateway alias |
 | --- | --- | --- | --- |
-| LiquiLens | 1.0.4 | `https://api.liquilens.in/mcp` | `https://agents.seiche.info/products/liquilens/mcp` |
-| Seiche | 1.0.4 | `https://api.seiche.info/mcp` | `https://agents.seiche.info/products/seiche/mcp` |
-| LiquiLens Undertow | 1.0.4 | `https://api.seiche.info/undertow/mcp` | `https://agents.seiche.info/products/undertow/mcp` |
+| LiquiLens | 1.0.5 | `https://api.liquilens.in/mcp` | `https://agents.seiche.info/products/liquilens/mcp` |
+| Seiche | 1.0.5 | `https://api.seiche.info/mcp` | `https://agents.seiche.info/products/seiche/mcp` |
+| LiquiLens Undertow | 1.0.5 | `https://api.seiche.info/undertow/mcp` | `https://agents.seiche.info/products/undertow/mcp` |
 
 - Antigravity, from a clone of this repository: `agy plugin install ./plugins/<product>`
 - Kiro: open the powers panel, choose Add Custom Power, then Import power from a repository URL,

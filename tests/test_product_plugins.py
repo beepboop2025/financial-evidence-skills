@@ -69,7 +69,7 @@ class ProductPluginTests(unittest.TestCase):
         for slug in metadata:
             item = builder.review_metadata(slug, metadata, inventory)
             manifest = json.loads((ROOT / f"plugins/{slug}/.codex-plugin/plugin.json").read_text())
-            expected = ("1.0.4" if slug in {"liquilens", "seiche", "undertow"}
+            expected = ("1.0.5" if slug in {"liquilens", "seiche", "undertow"}
                         else "1.0.3" if slug in {"palimpsest", "narcoscope", "noisefloor", "riptide"} else "1.0.2")
             self.assertEqual(manifest["version"], expected)
             self.assertEqual(manifest["interface"]["defaultPrompt"], item["defaultPrompt"])
@@ -105,7 +105,56 @@ class ProductPluginTests(unittest.TestCase):
         })
         skill = (root / "skills/seiche/SKILL.md").read_text()
         self.assertIn("source_rights_status", skill)
-        self.assertIn("Legacy forecasts, backtests and derived views are explicitly unavailable", skill)
+        self.assertIn("Legacy forecasts, backtests and derived views are unavailable, except the research-only "
+                      "Funding Pop block in the money_market_context summary; quote its label with its numbers.", skill)
+
+    def test_listing_text_matches_the_1_december_2026_live_verification(self):
+        def manifest(slug):
+            return json.loads((ROOT / f"plugins/{slug}/.codex-plugin/plugin.json").read_text())
+
+        def listing(slug):
+            plugin = manifest(slug)
+            return [plugin["description"], plugin["interface"]["longDescription"],
+                    (ROOT / f"plugins/{slug}/skills/{slug}/SKILL.md").read_text(),
+                    (ROOT / f"plugins/{slug}/README.md").read_text()]
+
+        def positive(slug):
+            return manifest(slug)["extensions"]["com.openai"]["review"]["test_cases"]["positive"]
+
+        for text in listing("liquilens"):
+            self.assertIn("with each figure's filing period and publication date.", text)
+            self.assertNotIn("source document", text)
+            self.assertNotIn("read twice", text)
+        cases = positive("liquilens")
+        self.assertIn("with dates and source attribution;", cases[3]["expected_behavior"])
+        self.assertIn("identifiers (CIN, register class and layer);", cases[4]["expected_behavior"])
+
+        for text in listing("undertow"):
+            self.assertIn("see realised market-depth collapses and venue concentration,", text)
+            self.assertNotIn("consensus price", text)
+            self.assertIn("A PARTIAL reading means no score is published yet, because history is short or a "
+                          "replay check has not passed; it is never a calm reading.", text)
+        self.assertEqual(manifest("undertow")["interface"]["defaultPrompt"][2],
+                         "Check venue concentration and the sealed record of past calls before a liquidity review.")
+        sealed = positive("undertow")[4]
+        self.assertEqual((sealed["prompt"], sealed["tools_triggered"]),
+                         ("Show Undertow's sealed record of past calls, including misses.", "sealed_record"))
+
+        for text in listing("seiche"):
+            self.assertIn("except Funding Pop, which the funding summary shows as a research-only reading "
+                          "with its published skill.", text)
+        cases = positive("seiche")
+        self.assertTrue(cases[0]["expected_behavior"].endswith(
+            "Identify Funding Pop as the one research-only legacy reading."))
+        self.assertEqual(cases[3]["tools_triggered"], "data_health")
+
+        dashes = "[" + chr(0x2013) + chr(0x2014) + "]"
+        for slug in ("liquilens", "undertow", "seiche"):
+            plugin = manifest(slug)
+            self.assertEqual(plugin["extensions"]["com.openai"]["publication"]["countries"], [])
+            for text in listing(slug) + [json.dumps(plugin, ensure_ascii=False)]:
+                self.assertNotRegex(text, dashes)
+                self.assertNotRegex(text, r"(?i)\bpredicts?\b|RBI approved|\bpartner|backed by")
 
     def test_invalid_review_counts_and_undiscovered_tools_fail_the_build(self):
         metadata = json.loads((ROOT / "integrations/openai/product-review.json").read_text())["products"]

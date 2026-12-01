@@ -1,8 +1,8 @@
 # Seiche plugin
 
-Research public money markets, regional funding context, GIFT City and gold carry using verified direct-source tools. Inspect source rights, observation dates, coverage and unavailable evidence before using a result. This release explicitly withholds legacy forecasts, backtests and other derived views whose reuse rights are unconfirmed. Seiche supports research; it does not execute trades, approve investments or certify compliance.
+Research public money markets, regional funding context, GIFT City and gold carry using verified direct-source tools. Inspect source rights, observation dates, coverage and unavailable evidence before using a result. This release withholds legacy forecasts, backtests and other derived views whose reuse rights are unconfirmed, except Funding Pop, which the funding summary shows as a research-only reading with its published skill. Seiche supports research; it does not execute trades, approve investments or certify compliance.
 
-This independent plugin package is version 1.0.4; the hosted product has its
+This independent plugin package is version 1.0.5; the hosted product has its
 own release version. It connects without a product API key:
 
 - to the MCP Registry URL `https://api.seiche.info/mcp` from its Agent Plugins
@@ -32,7 +32,7 @@ copilot plugin marketplace add beepboop2025/financial-evidence-skills
 copilot plugin install seiche@liquidity-lab
 ```
 
-Gemini CLI: download and extract `seiche-gemini-1.0.4.zip`, then run
+Gemini CLI: download and extract `seiche-gemini-1.0.5.zip`, then run
 `gemini extensions install ./extracted-directory`. Inspect the included server
 and tool list before enabling it. Native Gemini installation is not yet verified.
 

@@ -9,7 +9,7 @@
       "mcp_url": "https://agents.seiche.info/products/seiche/mcp",
       "guide_url": "https://seiche.info/developers.html",
       "kind": "core_product",
-      "plugin_version": "1.0.4",
+      "plugin_version": "1.0.5",
       "source_path": "plugins/seiche",
       "distribution": "publisher_maintained_marketplace",
       "official_directory_approved": false,
@@ -18,14 +18,14 @@
       "review_tool_inventory": "review-tool-inventory-20261028.json",
       "downloads": {
         "openai": {
-          "url": "downloads/seiche-openai-1.0.4.zip",
-          "sha256": "923fe5903ff089c9693a26b7356754a8ae6804046e78c86ddf35f950055d91e8",
-          "bytes": 31157
+          "url": "downloads/seiche-openai-1.0.5.zip",
+          "sha256": "f0c2f7276e9a73d87aad20771a96ec223816ca3933a0bc1c60a4c03ec54bb4ad",
+          "bytes": 31331
         },
         "gemini": {
-          "url": "downloads/seiche-gemini-1.0.4.zip",
-          "sha256": "01126618c899a89cce1d54f7f8ba730bd050224747f6a0a39a9fefde95d0098c",
-          "bytes": 29604
+          "url": "downloads/seiche-gemini-1.0.5.zip",
+          "sha256": "68ed59086b9d5f4f8a1cd502120d6072cddd1752819cdfba5ec4706739faaaf7",
+          "bytes": 29775
         }
       },
       "canonical_mcp_url": "https://api.seiche.info/mcp",
@@ -46,7 +46,7 @@
       "mcp_url": "https://agents.seiche.info/products/liquilens/mcp",
       "guide_url": "https://liquilens.in/developers/",
       "kind": "core_product",
-      "plugin_version": "1.0.4",
+      "plugin_version": "1.0.5",
       "source_path": "plugins/liquilens",
       "distribution": "publisher_maintained_marketplace",
       "official_directory_approved": false,
@@ -55,14 +55,14 @@
       "review_tool_inventory": "review-tool-inventory-20261028.json",
       "downloads": {
         "openai": {
-          "url": "downloads/liquilens-openai-1.0.4.zip",
-          "sha256": "948dbf8e71d7b820a795af8862473726681a456d5be7add406f969b605f0632e",
-          "bytes": 31925
+          "url": "downloads/liquilens-openai-1.0.5.zip",
+          "sha256": "031402f2ff71fa02bd37ba7cf34c574be50e231557247b99910e5e82b3d0b19d",
+          "bytes": 31878
         },
         "gemini": {
-          "url": "downloads/liquilens-gemini-1.0.4.zip",
-          "sha256": "295e249269edf39cbbbe5a3f15d6ad3b92abcf67dcb64f53c68765c388ca3833",
-          "bytes": 30438
+          "url": "downloads/liquilens-gemini-1.0.5.zip",
+          "sha256": "cb1403f95cd37a0d18cec0c89b455384a50052449efc895f29456c716f37178d",
+          "bytes": 30353
         }
       },
       "canonical_mcp_url": "https://api.liquilens.in/mcp",
@@ -83,7 +83,7 @@
       "mcp_url": "https://agents.seiche.info/products/undertow/mcp",
       "guide_url": "https://liquilens-undertow.com/developers/",
       "kind": "core_product",
-      "plugin_version": "1.0.4",
+      "plugin_version": "1.0.5",
       "source_path": "plugins/undertow",
       "distribution": "publisher_maintained_marketplace",
       "official_directory_approved": false,
@@ -92,14 +92,14 @@
       "review_tool_inventory": "review-tool-inventory-20261028.json",
       "downloads": {
         "openai": {
-          "url": "downloads/undertow-openai-1.0.4.zip",
-          "sha256": "3875c961d23f853f0a72ec851967b786512d262aa41c7bf8d58cecfaddfa4791",
-          "bytes": 31490
+          "url": "downloads/undertow-openai-1.0.5.zip",
+          "sha256": "572bb189c3d13fbdef7169a54537b44348cc292249f87553824d9fe436fdbec6",
+          "bytes": 31539
         },
         "gemini": {
-          "url": "downloads/undertow-gemini-1.0.4.zip",
-          "sha256": "b83caf52f6c5035526e2b31b60ffb150cb41da3003c7b5af1f8e237d24a93e8d",
-          "bytes": 30073
+          "url": "downloads/undertow-gemini-1.0.5.zip",
+          "sha256": "cdd4f44bcfff2e690da99fed042b0f6644a75da53888c3e4a8f9348b7ff0edcf",
+          "bytes": 30100
         }
       },
       "canonical_mcp_url": "https://api.seiche.info/undertow/mcp",

@@ -1,9 +1,9 @@
 # LiquiLens for Devin
 
-Research India's banks and lenders from their own public filings, with every figure's source document and date.
+Research India's banks and lenders from their own public filings, with each figure's filing period and publication date.
 
 This folder is the Devin package of the LiquiLens plugin, version
-1.0.4. It connects to `https://api.liquilens.in/mcp` without a product API key.
+1.0.5. It connects to `https://api.liquilens.in/mcp` without a product API key.
 Devin may require its own account or plan.
 
 Install it from a clone of this repository:

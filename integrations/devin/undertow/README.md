@@ -3,7 +3,7 @@
 Check what exiting a position at a given size may cost, and where liquidity has thinned, from public venue data with its timestamps and coverage.
 
 This folder is the Devin package of the LiquiLens Undertow plugin, version
-1.0.4. It connects to `https://api.seiche.info/undertow/mcp` without a product API key.
+1.0.5. It connects to `https://api.seiche.info/undertow/mcp` without a product API key.
 Devin may require its own account or plan.
 
 Install it from a clone of this repository:

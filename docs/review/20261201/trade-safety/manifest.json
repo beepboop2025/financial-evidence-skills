@@ -1,0 +1,73 @@
+{
+  "schema": "liquilens.plugin-demo-recording.v1",
+  "product": "trade-safety",
+  "name": "LiquiLens Trade Safety",
+  "recording": "walkthrough.mp4",
+  "sha256": "086904b497b7cd497cf27116513014045053c44c76db3335ca3e176b6127dd51",
+  "bytes": 629598,
+  "duration_seconds": 96,
+  "fps": 24,
+  "capture_type": "edited browser recording of direct MCP evidence captures",
+  "native_plugin_installation_test": false,
+  "model_api_calls_for_this_recording": 0,
+  "case_count": 5,
+  "capture_sha256": "52362c0fbe32276936881bcdefc89618faf772fccdafac0f961a77434c973144",
+  "capture_url": "../service-viewer/data/trade-safety.json",
+  "timeline": [
+    {
+      "label": "Authority flags remain false",
+      "seconds": 12,
+      "frame_sha256": "7f0fb07da7143d57cb080b03861cd08e086339435fa1eb7750539154ea4badba"
+    },
+    {
+      "label": "x402 payment access is disabled",
+      "seconds": 12,
+      "frame_sha256": "0ee737a0b36b97c40925be5b91c541c2d5f2d9d1384130791c78e985990205df"
+    },
+    {
+      "label": "Runtime version 0.2.4",
+      "seconds": 12,
+      "frame_sha256": "a661370d62163acb510b3868065ce17fcc8812895d4cc2a3ee077e14ad49bdda"
+    },
+    {
+      "label": "Sandbox authority interpretation boundaries",
+      "seconds": 12,
+      "frame_sha256": "553de0859506db219222e3d06216a5685fd96c48541b08c5ff447272ea65220f"
+    },
+    {
+      "label": "Fixed source discovery interpretation boundaries",
+      "seconds": 12,
+      "frame_sha256": "771e2d8603176c895e4c04837855827c5234989d166c129c7edec7d688363fe3"
+    },
+    {
+      "label": "Assessment preparation interpretation boundaries",
+      "seconds": 12,
+      "frame_sha256": "c9c1aa928e436c593eb5fe12133cf8d82c8f2618ff179a417c74c4b060daa55c"
+    },
+    {
+      "label": "Receipt interpretation interpretation boundaries",
+      "seconds": 12,
+      "frame_sha256": "d4a03a2fe4dfc87d50d8bd93dacef3dc6d3bde7d571d153e38951a8a93682974"
+    },
+    {
+      "label": "Integration boundaries interpretation boundaries",
+      "seconds": 12,
+      "frame_sha256": "7f5cf4ee1f884f7dbc9161bb6ecdc61a99847598198b7fb95f157f85e5674a4e"
+    }
+  ],
+  "limitations": "Direct public MCP calls only. Product-skill routing and negative model-routing cases are review expectations, not newly executed model tests. No trading, enrollment, collection, private-record access or execution was performed. Preserve service-provided source clocks, missingness and reuse restrictions.",
+  "plugin_version": "1.0.2",
+  "runtime_version": "0.2.4",
+  "runtime_source_revision": "7cb6f532e22d51f0699d3dddae0dbdb0c36bde15",
+  "frame_count": 2304,
+  "width": 960,
+  "height": 686,
+  "direct_tool_calls": 1,
+  "distinct_tool_names": [
+    "trade_safety_capabilities"
+  ],
+  "captured_at": "2026-12-01T10:13:50.257485+00:00",
+  "endpoint": "https://agents.seiche.info/products/trade-safety/mcp",
+  "mcp_protocol_version": "2025-06-18",
+  "previous_recording": "../../20261029/trade-safety/manifest.json"
+}

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "liquilens",
-  "version": "1.0.4",
-  "description": "Research India's banks and lenders from their own public filings, with every figure's source document and date.",
+  "version": "1.0.5",
+  "description": "Research India's banks and lenders from their own public filings, with each figure's filing period and publication date.",
   "author": {
     "name": "LIQUILENS PRIVATE LIMITED",
     "url": "https://liquilens.in/"

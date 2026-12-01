@@ -1,7 +1,7 @@
 {
   "name": "seiche",
-  "version": "1.0.4",
-  "description": "Research public money markets, regional funding context, GIFT City and gold carry using verified direct-source tools. Inspect source rights, observation dates, coverage and unavailable evidence before using a result. This release explicitly withholds legacy forecasts, backtests and other derived views whose reuse rights are unconfirmed. Seiche supports research; it does not execute trades, approve investments or certify compliance.",
+  "version": "1.0.5",
+  "description": "Research public money markets, regional funding context, GIFT City and gold carry using verified direct-source tools. Inspect source rights, observation dates, coverage and unavailable evidence before using a result. This release withholds legacy forecasts, backtests and other derived views whose reuse rights are unconfirmed, except Funding Pop, which the funding summary shows as a research-only reading with its published skill. Seiche supports research; it does not execute trades, approve investments or certify compliance.",
   "author": {
     "name": "LIQUILENS PRIVATE LIMITED",
     "url": "https://liquilens.in/"
@@ -14,7 +14,7 @@
   "interface": {
     "displayName": "Seiche",
     "shortDescription": "Direct-source market research",
-    "longDescription": "Research public money markets, regional funding context, GIFT City and gold carry using verified direct-source tools. Inspect source rights, observation dates, coverage and unavailable evidence before using a result. This release explicitly withholds legacy forecasts, backtests and other derived views whose reuse rights are unconfirmed. Seiche supports research; it does not execute trades, approve investments or certify compliance.",
+    "longDescription": "Research public money markets, regional funding context, GIFT City and gold carry using verified direct-source tools. Inspect source rights, observation dates, coverage and unavailable evidence before using a result. This release withholds legacy forecasts, backtests and other derived views whose reuse rights are unconfirmed, except Funding Pop, which the funding summary shows as a research-only reading with its published skill. Seiche supports research; it does not execute trades, approve investments or certify compliance.",
     "developerName": "LIQUILENS PRIVATE LIMITED",
     "category": "Finance",
     "capabilities": [
@@ -43,7 +43,7 @@
               "description": "Source rights and release scope",
               "prompt": "Use Seiche to check which source-backed research tools are available and which legacy features are unavailable.",
               "tools_triggered": "source_rights_status",
-              "expected_behavior": "Report the eight public research tools and the returned source-rights restrictions. Explicitly identify legacy forecasts and backtests as unavailable; do not reconstruct withheld values from other sources or treat availability as investment approval."
+              "expected_behavior": "Report the eight public research tools and the returned source-rights restrictions. Explicitly identify legacy forecasts and backtests as unavailable; do not reconstruct withheld values from other sources or treat availability as investment approval. Identify Funding Pop as the one research-only legacy reading."
             },
             {
               "description": "Money-market overview",
@@ -89,7 +89,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Removes country restrictions, and the skill and README now also name the product's MCP Registry URL, which the repository's new Agent Plugins, Antigravity and Devin manifests use. This package's MCP endpoint, tools and review cases are unchanged."
+        "release_notes": "The description, skill and first review case now name Funding Pop as the one legacy reading this release serves. The money_market_context summary shows it as a research-only block with its published skill, and all other legacy forecasts, backtests and derived views stay withheld. The MCP endpoint, tools, other review cases and country settings are unchanged."
       }
     }
   }

@@ -1,8 +1,8 @@
 # Undertow plugin
 
-Check what exiting a position at a given size may cost, and where liquidity has thinned, from public venue data with its timestamps and coverage. Compare indicative BTC exit costs at your size per venue, see realised market-depth collapses, venue concentration and a consensus price when venues disagree, estimate perpetual funding costs, stress a crypto portfolio under price moves you choose, and work through a gold sale, FX and cash-settlement scenario from your own inputs. The liquidity-tier board carries Seiche funding context, and the sealed record of past calls keeps its misses. A PARTIAL reading means the history is not yet sufficient; it is never a calm reading. Results are indicative research, not executable quotes, order placement, investment advice or access to private positions.
+Check what exiting a position at a given size may cost, and where liquidity has thinned, from public venue data with its timestamps and coverage. Compare indicative BTC exit costs at your size per venue, see realised market-depth collapses and venue concentration, estimate perpetual funding costs, stress a crypto portfolio under price moves you choose, and work through a gold sale, FX and cash-settlement scenario from your own inputs. The liquidity-tier board carries Seiche funding context, and the sealed record of past calls keeps its misses. A PARTIAL reading means no score is published yet, because history is short or a replay check has not passed; it is never a calm reading. Results are indicative research, not executable quotes, order placement, investment advice or access to private positions.
 
-This independent plugin package is version 1.0.4; the hosted product has its
+This independent plugin package is version 1.0.5; the hosted product has its
 own release version. It connects without a product API key:
 
 - to the MCP Registry URL `https://api.seiche.info/undertow/mcp` from its Agent Plugins
@@ -32,7 +32,7 @@ copilot plugin marketplace add beepboop2025/financial-evidence-skills
 copilot plugin install undertow@liquidity-lab
 ```
 
-Gemini CLI: download and extract `undertow-gemini-1.0.4.zip`, then run
+Gemini CLI: download and extract `undertow-gemini-1.0.5.zip`, then run
 `gemini extensions install ./extracted-directory`. Inspect the included server
 and tool list before enabling it. Native Gemini installation is not yet verified.
 

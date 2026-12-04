@@ -30,22 +30,24 @@ class ResearchMeasurementTests(unittest.TestCase):
     def test_workflow_counts_distinct_evidence_and_keeps_capture_clocks(self):
         import copy
         import hashlib
+        import json
         from financial_evidence import workflows
-        from financial_evidence.research import encoded
 
         token = self.enroll()["token"]
         headers = {"Authorization": "Bearer " + token}
 
         def read(workflow, evidence):
             original = copy.deepcopy(evidence)
+            payload = json.dumps(original, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+            original_hash = hashlib.sha256(payload).hexdigest()
             result = {"workflow": workflow, "selection": workflows.DEFAULTS[workflow],
                       "prepared_response": True, "evidence": evidence,
-                      "content_sha256": hashlib.sha256(encoded(evidence)).hexdigest()}
+                      "content_sha256": original_hash}
             with patch.object(workflows, "run", return_value=result):
                 response = self.client.get("/api/v1/workflow", params={"workflow": workflow}, headers=headers)
             self.assertEqual(response.status_code, 200, response.text)
             self.assertEqual(response.json()["evidence"], original)
-            self.assertEqual(response.json()["content_sha256"], hashlib.sha256(encoded(original)).hexdigest())
+            self.assertEqual(response.json()["content_sha256"], original_hash)
             return response.headers["X-Financial-Evidence-Measurement"]
 
         funding = workflows.run(self.service, "funding")["evidence"]

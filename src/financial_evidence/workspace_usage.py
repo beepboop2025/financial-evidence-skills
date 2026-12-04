@@ -16,7 +16,6 @@ from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from . import application_usage as usage
-from .research import encoded
 
 
 def _workflow_signature(workflow, result):
@@ -38,7 +37,7 @@ def _workflow_signature(workflow, result):
             for observation in venues.values():
                 if isinstance(observation, dict):
                     observation.pop("age_seconds", None)
-        content_hash = hashlib.sha256(encoded(stable)).hexdigest()
+        return {"workflow": workflow, "evidence": stable}
     return {"workflow": workflow, "content_sha256": content_hash}
 
 

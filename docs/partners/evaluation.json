@@ -2,6 +2,7 @@
   "schema": "financial-evidence.platform-evaluation.v1",
   "reviewed_on": "2026-10-15",
   "publisher": "LIQUILENS PRIVATE LIMITED",
+  "browser_guide_url": "https://beepboop2025.github.io/financial-evidence-skills/partners/adoption.html",
   "guide_url": "https://beepboop2025.github.io/financial-evidence-skills/partners/adoption.md",
   "catalog_url": "https://beepboop2025.github.io/financial-evidence-skills/connect/catalog.json",
   "source_status_url": "https://agents.seiche.info/v1/research/api/v1/sources",

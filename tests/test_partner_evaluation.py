@@ -1,5 +1,6 @@
 """The platform pilot contact must work with or without a configured mail app."""
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import unittest
 from zipfile import ZipFile
@@ -13,18 +14,23 @@ class PartnerPage(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = {}
+        self.anchors = []
+        self.tags = []
         self.href = None
         self.label = []
         self.text = []
 
     def handle_starttag(self, tag, attrs):
+        self.tags.append(tag)
         if tag == "a":
             self.href = dict(attrs).get("href")
             self.label = []
 
     def handle_endtag(self, tag):
         if tag == "a" and self.href is not None:
-            self.links["".join(self.label).strip()] = self.href
+            label = "".join(self.label).strip()
+            self.anchors.append((label, self.href))
+            self.links[label] = self.href
             self.href = None
 
     def handle_data(self, data):
@@ -94,3 +100,38 @@ class PartnerEvaluationTests(unittest.TestCase):
             "(https://beepboop2025.github.io/financial-evidence-skills/partners/#institution-review)",
             guide,
         )
+
+    def test_every_protocol_entry_opens_the_browser_guide(self):
+        docs = PAGE.parents[1]
+        calls_to_action = [(label, href) for label, href in self.page.anchors
+                           if label in {"Read the evaluation protocol", "Run the evaluation"}]
+        self.assertEqual(len(calls_to_action), 3)
+        self.assertEqual({href for _, href in calls_to_action}, {"adoption.html"})
+        plugins = PartnerPage()
+        plugins.feed((docs / "plugins/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(plugins.links["Evaluate a recurring task with your team"], "../partners/adoption.html")
+
+    def test_portable_browser_guide_opens_the_same_tasks_as_the_contract(self):
+        docs = PAGE.parents[1]
+        with ZipFile(docs / "platforms/finance-platform-kit.zip") as kit:
+            html = kit.read("docs/partners/adoption.html")
+            self.assertEqual(html, (docs / "partners/adoption.html").read_bytes())
+            self.assertIn("docs/partners/adoption.html", kit.read("README.md").decode())
+            contract = json.loads(kit.read("docs/partners/evaluation.json"))
+            self.assertTrue(contract["guide_url"].endswith("/partners/adoption.md"))
+            self.assertTrue(contract["browser_guide_url"].endswith("/partners/adoption.html"))
+            page = PartnerPage()
+            page.feed(html.decode("utf-8"))
+            self.assertEqual(page.tags.count("h1"), 1)
+            self.assertIn("table", page.tags)
+            self.assertIn("ol", page.tags)
+            for route in contract["evaluations"]:
+                self.assertIn(route["start_url"], page.links.values())
+            for _, href in page.anchors:
+                with self.subTest(href=href):
+                    if urlsplit(href).scheme == "https":
+                        continue
+                    self.assertFalse(urlsplit(href).scheme)
+                    self.assertIn("docs/partners/" + href, kit.namelist())
+            for asset in ("docs/media/media.css", "docs/styles.css"):
+                self.assertEqual(kit.read(asset), (docs.parent / asset).read_bytes())

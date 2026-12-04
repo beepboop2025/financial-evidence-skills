@@ -8,6 +8,9 @@ on:
       - 'docs/platforms/**'
       - 'docs/distribution/provider-packets-20261011/**'
       - 'scripts/build_platform_hub.py'
+      - 'scripts/build_partner_guide.py'
+      - 'scripts/requirements-partner-guide.txt'
+      - 'docs/partners/**'
       - 'tests/test_finance_research_*.py'
       - '.github/workflows/finance-platforms.yml'
   push:
@@ -18,6 +21,9 @@ on:
       - 'docs/platforms/**'
       - 'docs/distribution/provider-packets-20261011/**'
       - 'scripts/build_platform_hub.py'
+      - 'scripts/build_partner_guide.py'
+      - 'scripts/requirements-partner-guide.txt'
+      - 'docs/partners/**'
       - 'tests/test_finance_research_*.py'
       - '.github/workflows/finance-platforms.yml'
   workflow_dispatch:
@@ -41,6 +47,8 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
           python-version: '3.12'
+      - run: python -m pip install -r scripts/requirements-partner-guide.txt
+      - run: python scripts/build_partner_guide.py --check
       - run: python -m pip install . -r integrations/finance-research/requirements-native.txt
       - run: python -m unittest discover -s tests -p 'test_finance_research_*.py' -v
       - run: python scripts/build_platform_hub.py --check

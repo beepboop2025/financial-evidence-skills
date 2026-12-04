@@ -22,7 +22,14 @@ export function mcpHandoffs(endpoint, config) {
   return {cursor: cursor.href, insomnia: insomnia.href};
 }
 
+export function updateTeamLinks(taskId, links = document.querySelectorAll('[data-team-evaluation]')) {
+  const destinations = {funding: '../partners/dollar-funding.html', institutions: '../partners/#institution-review'};
+  const href = Object.hasOwn(destinations, taskId) ? destinations[taskId] : '../partners/';
+  for (const link of links) link.href = href;
+}
+
 function render() {
+  updateTeamLinks(task.id);
   for (const button of document.querySelectorAll('[data-task]')) button.setAttribute('aria-pressed', String(button.dataset.task === task.id));
   for (const button of document.querySelectorAll('[data-client]')) button.setAttribute('aria-pressed', String(button.dataset.client === client));
   $('task-scope').textContent = task.scope;
@@ -57,6 +64,7 @@ async function copy(value, success) {
 }
 
 if (typeof document !== 'undefined') try {
+  updateTeamLinks(params.get('task'));
   const response = await fetch('catalog.json', {cache: 'no-cache'});
   if (!response.ok) throw new Error('Catalog unavailable');
   catalog = await response.json();

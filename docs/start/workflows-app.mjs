@@ -10,6 +10,9 @@ function load() { try { return loadBaseline(localStorage, current); } catch { re
 function choose(value, selection) {
   const selected = settings(value, selection), task = TASKS[value]; workflow = value; current = null;
   $('selection').value = selected.selection; text('selection-label',task.label); text('selection-hint',task.hint); text('run',`Run ${task.name.toLowerCase()}`);
+  const institutionReview = value === 'institutions';
+  $('institution-pilot').hidden = !institutionReview;
+  $('team-evaluation').href = institutionReview ? $('institution-pilot').querySelector('a').href : '../partners/';
   $('result-section').hidden = true; text('status', 'Run this check to retrieve the current published evidence.');
   for (const button of document.querySelectorAll('[data-workflow]')) button.setAttribute('aria-pressed',String(button.dataset.workflow === value));
 }

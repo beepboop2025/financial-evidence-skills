@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import unittest
+from zipfile import ZipFile
 from urllib.parse import parse_qs, urlsplit
 
 
@@ -55,3 +56,41 @@ class PartnerEvaluationTests(unittest.TestCase):
         self.assertIn("workflow you want to evaluate", text)
         self.assertIn("tools you use today", text)
         self.assertIn("how you would measure success", text)
+
+    def test_institution_pilot_composes_a_fixed_inquiry_without_watchlist_details(self):
+        href = self.page.links["Email about an institution review pilot"]
+        mailto = urlsplit(href)
+        self.assertEqual((mailto.scheme, mailto.path), ("mailto", "mrinal@liquilens.in"))
+        self.assertEqual(parse_qs(mailto.query, strict_parsing=True), {
+            "subject": ["Financial Evidence 14-day covered-institution pilot inquiry"],
+            "body": [
+                "Workflow to evaluate: Covered-institution disclosure review\r\n"
+                "Current tools: \r\nSuccess measure: "
+            ],
+        })
+        self.assertEqual(self.page.links["Discuss an institution review pilot"], "#institution-review")
+        text = " ".join(" ".join(self.page.text).split())
+        self.assertIn("confidential institution names and IDs, watchlists", text)
+        self.assertIn("with the subject Financial Evidence 14-day covered-institution pilot inquiry", text)
+
+    def test_comparison_and_noninteractive_connection_link_to_the_specific_pilot(self):
+        docs = PAGE.parents[1]
+        for filename, label in [
+            ("start/workflows.html", "Evaluate this institution review with your team"),
+            ("connect/index.html", "Evaluate an institution review with your team"),
+        ]:
+            with self.subTest(page=filename):
+                page = PartnerPage()
+                page.feed((docs / filename).read_text(encoding="utf-8"))
+                self.assertEqual(page.links[label], "../partners/#institution-review")
+
+    def test_downloaded_kit_can_open_the_hosted_institution_evaluation(self):
+        docs = PAGE.parents[1]
+        with ZipFile(docs / "platforms/finance-platform-kit.zip") as kit:
+            guide = kit.read("docs/partners/adoption.md").decode("utf-8")
+        self.assertEqual(guide, (docs / "partners/adoption.md").read_text(encoding="utf-8"))
+        self.assertIn(
+            "[Discuss a covered-institution pilot]"
+            "(https://beepboop2025.github.io/financial-evidence-skills/partners/#institution-review)",
+            guide,
+        )

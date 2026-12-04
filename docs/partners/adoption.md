@@ -64,5 +64,5 @@ operational measurements. Verified customer and repeat-use counts remain
 unknown until supported by participant records. The scorecard's targets are
 planning targets, not measured traction.
 
-[Discuss a scoped evaluation](../support/) · [Pricing](../pricing.md) ·
+[Discuss a covered-institution pilot](https://beepboop2025.github.io/financial-evidence-skills/partners/#institution-review) · [Discuss a scoped evaluation](https://beepboop2025.github.io/financial-evidence-skills/partners/) · [Pricing](../pricing.md) ·
 [Integration and marketplace status](../marketplaces.json) · [Privacy](../privacy/)

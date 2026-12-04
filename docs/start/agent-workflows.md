@@ -137,11 +137,20 @@ result does not establish profitability.
 
 ## Enable optional contributions explicitly
 
-Local records remain local by default. The public gateway still receives
-ordinary operational requests under its existing usage policy. To contribute
-learning records, obtain a separate enrollment with the required purposes and
-retention terms. Configure `FINANCIAL_LEARNING_CREDENTIAL` through your secret
-manager, then explicitly queue:
+To keep your records local, run the workflow without `--share-usage` or
+`--share` and skip `deliver`. Public data requests still follow the gateway's
+existing usage policy.
+
+To ask about [hosted learning enrollment](https://beepboop2025.github.io/financial-evidence-skills/support/#hosted-learning-enrollment),
+email mrinal@liquilens.in. Give the workflow name, the kind of records you
+want to share and how long you would like them kept. For example, “funding
+reviews, usefulness feedback, 30 days” is enough. Keep credentials and private
+research out of the request.
+
+An operator reviews the request. If approved, the operator creates the hosted
+workspace and provides its separate credential privately. Store it in your
+secret manager as `FINANCIAL_LEARNING_CREDENTIAL`. To queue a run and its
+feedback and then deliver them, use these commands.
 
 ```sh
 financial-evidence workflow run funding --state ./shared-reviews --share-usage

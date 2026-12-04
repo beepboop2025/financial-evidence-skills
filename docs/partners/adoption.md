@@ -12,9 +12,9 @@ Reviewed 15 October 2026. [Machine-readable evaluation paths](evaluation.json).
 
 | Team | Start here | Useful output | Connect through |
 | --- | --- | --- | --- |
-| AI agents and workflow builders | [USD funding review](../connect/?task=funding) | A cited observation with original dates, units and missingness | [MCP, REST, editors and native adapters](../platforms/) |
-| Financial platforms, treasury and bank-risk teams | [Covered-institution review](../connect/?task=institutions) | Available disclosures and a queue of evidence gaps | [API client kit](../api/), [Python, notebooks and spreadsheets](../tools/) |
-| Trading and quantitative research teams | [Indicative BTC liquidity review](../connect/?task=exit) | Supported sizes, venues, observation clocks and limits | [Research workflow guide](../agents/WORKFLOWS.md) and source-preserving exports |
+| AI agents and workflow builders | [USD funding review](https://beepboop2025.github.io/financial-evidence-skills/connect/?task=funding) | A cited observation with original dates, units and missingness | [MCP, REST, editors and native adapters](https://beepboop2025.github.io/financial-evidence-skills/platforms/) |
+| Financial platforms, treasury and bank-risk teams | [Covered-institution review](https://beepboop2025.github.io/financial-evidence-skills/connect/?task=institutions) | Available disclosures and a queue of evidence gaps | [API client kit](https://beepboop2025.github.io/financial-evidence-skills/api/), [Python, notebooks and spreadsheets](https://beepboop2025.github.io/financial-evidence-skills/tools/) |
+| Trading and quantitative research teams | [Indicative BTC liquidity review](https://beepboop2025.github.io/financial-evidence-skills/connect/?task=exit) | Supported sizes, venues, observation clocks and limits | [Research workflow guide](https://beepboop2025.github.io/financial-evidence-skills/agents/WORKFLOWS.md) and source-preserving exports |
 
 Seiche supplies funding context, LiquiLens supplies covered-institution evidence,
 and Undertow supplies indicative liquidity research. Their meanings and sources
@@ -42,7 +42,7 @@ Before adopting a recurring integration, agree the exact dataset and entities,
 publication cadence, allowable source age, outage behavior, quotas, support
 expectations and permitted downstream use. Check
 [source status](https://agents.seiche.info/v1/research/api/v1/sources) and
-[the API contract](../api/openapi.json). Test how your workflow handles missing
+[the API contract](https://beepboop2025.github.io/financial-evidence-skills/api/openapi.json). Test how your workflow handles missing
 data and service errors before increasing traffic.
 
 The open adapter software is MIT licensed. Upstream data keeps its own rights;
@@ -54,7 +54,7 @@ candidate is outside these public research evaluations.
 
 ## Measure the evaluation
 
-Use the existing [14-day pilot scorecard](../agents/pilot-scorecard.md). With
+Use the existing [14-day pilot scorecard](https://beepboop2025.github.io/financial-evidence-skills/agents/pilot-scorecard.md). With
 participant consent, record first useful completion, return use on another day,
 setup time, coverage blockers and the decision to continue. Count independent
 organizations separately from their installations and from individuals.
@@ -64,5 +64,5 @@ operational measurements. Verified customer and repeat-use counts remain
 unknown until supported by participant records. The scorecard's targets are
 planning targets, not measured traction.
 
-[Discuss a covered-institution pilot](https://beepboop2025.github.io/financial-evidence-skills/partners/#institution-review) · [Discuss a scoped evaluation](https://beepboop2025.github.io/financial-evidence-skills/partners/) · [Pricing](../pricing.md) ·
-[Integration and marketplace status](../marketplaces.json) · [Privacy](../privacy/)
+[Discuss a covered-institution pilot](https://beepboop2025.github.io/financial-evidence-skills/partners/#institution-review) · [Discuss a scoped evaluation](https://beepboop2025.github.io/financial-evidence-skills/partners/) · [Pricing](https://beepboop2025.github.io/financial-evidence-skills/pricing.md) ·
+[Integration and marketplace status](https://beepboop2025.github.io/financial-evidence-skills/marketplaces.json) · [Privacy](https://beepboop2025.github.io/financial-evidence-skills/privacy/)

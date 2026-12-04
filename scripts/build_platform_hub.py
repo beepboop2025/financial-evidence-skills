@@ -102,7 +102,8 @@ def assets() -> dict[str, bytes]:
                 DEST / "n8n-creator-submission-20261011.json",
                 DEST / "n8n-creator-submission-20261015.json",
                 DEST / "activepieces.md", DEST / "activepieces-verification-20261015.json",
-                ROOT / "docs/partners/adoption.md", ROOT / "docs/partners/evaluation.json"]
+                ROOT / "docs/partners/adoption.md", ROOT / "docs/partners/adoption.html",
+                ROOT / "docs/partners/evaluation.json", ROOT / "docs/media/media.css", ROOT / "docs/styles.css"]
     # Explicit public allowlist: never collect the native runtime or its state.
     flowise_files = ("README.md", "NOTICE.md", "FLOWISE-LICENSE.md", "publication.json",
                      "native-proof.json", "financial-evidence-flowise-marketplace-candidate.json")
@@ -184,7 +185,8 @@ def assets() -> dict[str, bytes]:
                     selected.append(path)
     readme = b"""# Financial Evidence platform kit
 
-Start at docs/platforms/agent-clients.md or choose a platform in routes.json.
+Open docs/partners/adoption.html in your browser to choose a research task.
+For client setup, start at docs/platforms/agent-clients.md or choose a platform in routes.json.
 Forward quant examples: integrations/finance-research/README.md.
 Recurring agent reviews and optional outcome delivery: docs/start/agent-workflows.md.
 Desktop candidate: integrations/finance-desktop/README.md.

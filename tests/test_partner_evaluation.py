@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import unittest
+from zipfile import ZipFile
 from urllib.parse import parse_qs, urlsplit
 
 
@@ -82,3 +83,14 @@ class PartnerEvaluationTests(unittest.TestCase):
                 page = PartnerPage()
                 page.feed((docs / filename).read_text(encoding="utf-8"))
                 self.assertEqual(page.links[label], "../partners/#institution-review")
+
+    def test_downloaded_kit_can_open_the_hosted_institution_evaluation(self):
+        docs = PAGE.parents[1]
+        with ZipFile(docs / "platforms/finance-platform-kit.zip") as kit:
+            guide = kit.read("docs/partners/adoption.md").decode("utf-8")
+        self.assertEqual(guide, (docs / "partners/adoption.md").read_text(encoding="utf-8"))
+        self.assertIn(
+            "[Discuss a covered-institution pilot]"
+            "(https://beepboop2025.github.io/financial-evidence-skills/partners/#institution-review)",
+            guide,
+        )

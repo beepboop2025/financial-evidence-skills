@@ -29,9 +29,9 @@
       <h2 id="history-title">Return to what you saved.</h2>
       <p id="coverage">Loading forward archive coverage…</p>
       <p>Archive time is when this service first verified the packet. Earlier observation dates do not create earlier knowledge. This is captured research history, not complete publisher-vintage backtesting data.</p>
-      <div class="controls"><label>Known by (UTC)<input type="datetime-local" id="as-of"></label><button class="button" id="query-history">Find saved reviews</button><button class="button" id="show-latest">Return to latest</button></div>
+      <div class="controls"><label>Known by (UTC, optional)<input type="datetime-local" id="as-of"></label><button class="button" id="query-history">Find saved reviews</button><button class="button" id="show-latest">Return to latest</button></div>
       <div class="controls"><label>Earlier packet<select id="before"><option value="">No packets loaded</option></select></label><label>Later packet<select id="after"><option value="">No packets loaded</option></select></label><button class="button" id="compare">Compare inputs</button><button class="button" id="open-history">Open later packet</button></div>
-      <p id="history-status" role="status" aria-live="polite"></p><div id="comparison"></div>
+      <p id="history-status" role="status" aria-live="polite"></p><p id="comparison-status" role="status" aria-live="polite"></p><div id="comparison"></div>
     </section>
     <section id="reliability" aria-labelledby="reliability-title">
       <h2 id="reliability-title">Reliability, with the gaps visible.</h2>

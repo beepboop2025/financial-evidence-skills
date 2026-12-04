@@ -5,14 +5,17 @@ const operator = new URLSearchParams(location.search).get('operator') === '1';
 let current = null;
 let generation = 0;
 let historical = false;
+let historyGeneration = 0;
+let comparisonGeneration = 0;
+const archiveTimeoutMs = 60000;
 const storageKey = 'funding-measurement-v1';
 
-async function response(path) {
-  const result = await fetch(BASE + path, {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(15000)});
+async function response(path, timeoutMs=15000) {
+  const result = await fetch(BASE + path, {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(timeoutMs)});
   if (!result.ok) throw new Error(`Evidence request unavailable (${result.status}).`);
   return result;
 }
-async function get(path) { return (await response(path)).json(); }
+async function get(path, timeoutMs) { return (await response(path, timeoutMs)).json(); }
 async function sha(bytes) { return [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(x=>x.toString(16).padStart(2,'0')).join(''); }
 function date(value) { return value ? new Date(value).toISOString().replace('T',' ').replace('.000Z',' UTC').replace(/\.\d+Z$/, ' UTC') : 'Unknown'; }
 function text(id, value) { $(id).textContent = value; }
@@ -89,25 +92,74 @@ async function forget() {
 }
 $('forget').addEventListener('click',forget);
 
-async function loadHistory(asOf='') {
-  try {
-    const data=await get('/history'+(asOf?'?as_of='+encodeURIComponent(asOf):''));
-    text('coverage',data.packet_count ? `${data.packet_count} packets first archived from ${date(data.first_archived_at)}. ${data.truncated?'Showing the latest 96.':''}` : 'No packet had been verified in this archive by that time.');
-    for(const id of ['before','after']) { const select=$(id); select.replaceChildren(); for(const item of data.packets) { const option=document.createElement('option'); option.value=item.packet_id; option.textContent=`${date(item.archived_at)} · review ${item.review_asof||'mixed dates'}`; select.append(option); } }
-    if(data.packets.length) $('after').value=data.packets.at(-1).packet_id;
-    text('history-status',data.latest_attempt?.error ? 'The latest acquisition by that time failed. Earlier packets remain historical evidence.' : '');
-  } catch(error) { text('history-status',error.message); }
+function clearComparison() {
+  comparisonGeneration++;
+  $('comparison').replaceChildren();
+  text('comparison-status', '');
 }
-$('query-history').addEventListener('click',()=>{ const value=$('as-of').value; if(!value){text('history-status','Choose a UTC time first.');return;} void loadHistory(value+(value.length===16?':00Z':'Z')); });
+
+async function loadHistory(asOf='') {
+  const run = ++historyGeneration;
+  clearComparison();
+  $('before').replaceChildren();
+  $('after').replaceChildren();
+  $('compare').disabled = true;
+  $('open-history').disabled = true;
+  text('coverage', '');
+  text('history-status', 'Loading saved reviews…');
+  try {
+    const query = asOf ? '?as_of=' + encodeURIComponent(asOf) : '';
+    const data = await get('/history' + query, archiveTimeoutMs);
+    if (run !== historyGeneration) return;
+    text('coverage', data.packet_count ? `${data.packet_count} packets first archived from ${date(data.first_archived_at)}. ${data.truncated ? 'Showing the latest 96.' : ''}` : 'No packet had been verified in this archive by that time.');
+    for (const id of ['before', 'after']) {
+      for (const item of data.packets) {
+        const option = document.createElement('option');
+        option.value = item.packet_id;
+        option.textContent = `${date(item.archived_at)} · review ${item.review_asof || 'mixed dates'}`;
+        $(id).append(option);
+      }
+    }
+    if (data.packets.length) $('after').value = data.packets.at(-1).packet_id;
+    $('open-history').disabled = data.packets.length === 0;
+    $('compare').disabled = data.packets.length < 2;
+    text('history-status', data.latest_attempt?.error ? 'The latest acquisition by that time failed. Earlier packets remain historical evidence.' : '');
+  } catch (error) {
+    if (run === historyGeneration) text('history-status', `Could not load the archive. ${error.message}. Choose Find saved reviews to retry.`);
+  }
+}
+
+$('query-history').addEventListener('click', () => {
+  const value = $('as-of').value;
+  void loadHistory(value ? value + (value.length === 16 ? ':00Z' : 'Z') : '');
+});
 $('open-history').addEventListener('click',()=>{const id=$('after').value;if(id)void loadLatest(id);});
 $('show-latest').addEventListener('click',()=>{ $('as-of').value=''; void loadLatest(); void loadHistory(); });
-$('compare').addEventListener('click',async()=>{
-  const before=$('before').value, after=$('after').value;
-  if(!before||!after){text('history-status','Select two retained packets.');return;}
-  try { const result=await get('/compare?before='+encodeURIComponent(before)+'&after='+encodeURIComponent(after)); const list=document.createElement('ul'); for(const change of result.changes){const li=document.createElement('li');li.textContent=`${NAMES[change.metric_id]||change.metric_id}: ${change.before.value??change.before.value_state} → ${change.after.value??change.after.value_state}; ${change.before.observation_date} → ${change.after.observation_date}. ${change.kind.replaceAll('_',' ')}.`;list.append(li);} $('comparison').replaceChildren(list); text('history-status',result.changes.length ? 'Differences between saved observations; not a claim of publisher revision events.' : 'No input values, dates, units, sources or availability states changed between these packets.'); }
-  catch(error){text('history-status',error.message);}
+for (const id of ['before', 'after']) $(id).addEventListener('change', clearComparison);
+$('compare').addEventListener('click', async () => {
+  clearComparison();
+  const run = comparisonGeneration;
+  const before = $('before').value;
+  const after = $('after').value;
+  if (!before || !after) return;
+  text('comparison-status', 'Comparing the selected packets…');
+  try {
+    const query = new URLSearchParams({before, after});
+    const result = await get('/compare?' + query, archiveTimeoutMs);
+    if (run !== comparisonGeneration) return;
+    const list = document.createElement('ul');
+    for (const change of result.changes) {
+      const li = document.createElement('li');
+      li.textContent = `${NAMES[change.metric_id] || change.metric_id}: ${change.before.value ?? change.before.value_state} → ${change.after.value ?? change.after.value_state}; ${change.before.observation_date} → ${change.after.observation_date}. ${change.kind.replaceAll('_',' ')}.`;
+      list.append(li);
+    }
+    $('comparison').replaceChildren(list);
+    text('comparison-status', result.changes.length ? 'Differences between saved observations; not a claim of publisher revision events.' : 'No input values, dates, units, sources or availability states changed between these packets.');
+  } catch (error) {
+    if (run === comparisonGeneration) text('comparison-status', error.message);
+  }
 });
-async function loadReliability(){try{const data=await get('/reliability'), p=data.perspectives.hetzner_same_host;if(!p){text('reliability-status','The observation record has just started.');return;}text('reliability-status',`${p.observed_slots} observed / ${p.expected_slots} expected sampling slots; ${p.missing_slots} missing. ${p.available_observed_slots} available and ${p.ready_observed_slots} data-ready. Record spans ${p.baseline_elapsed_days.toFixed(2)} days. ${p.thirty_days_elapsed?'A 30-day window is available for review.':'The 30-day record is still accumulating.'}`);}catch(error){text('reliability-status',error.message);}}
+async function loadReliability(){try{const data=await get('/reliability',archiveTimeoutMs), p=data.perspectives.hetzner_same_host;if(!p){text('reliability-status','The observation record has just started.');return;}text('reliability-status',`${p.observed_slots} observed / ${p.expected_slots} expected sampling slots; ${p.missing_slots} missing. ${p.available_observed_slots} available and ${p.ready_observed_slots} data-ready. Record spans ${p.baseline_elapsed_days.toFixed(2)} days. ${p.thirty_days_elapsed?'A 30-day window is available for review.':'The 30-day record is still accumulating.'}`);}catch(error){text('reliability-status',error.message);}}
 void Promise.allSettled([loadLatest(),loadHistory(),loadReliability()]);
 setInterval(()=>{ if(!document.hidden && !historical) void Promise.allSettled([loadLatest(),loadReliability()]); },300000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden && !historical) void loadLatest(); });

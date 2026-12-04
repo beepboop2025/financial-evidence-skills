@@ -667,6 +667,7 @@ openbb = [
 workspace = [
     { name = "fastapi" },
     { name = "mcp" },
+    { name = "opentelemetry-api" },
     { name = "pyjwt", extra = ["crypto"] },
     { name = "uvicorn" },
 ]
@@ -676,6 +677,7 @@ requires-dist = [
     { name = "fastapi", marker = "extra == 'workspace'", specifier = ">=0.115,<1" },
     { name = "mcp", marker = "extra == 'workspace'", specifier = ">=1.30,<2" },
     { name = "openbb-core", marker = "extra == 'openbb'", specifier = ">=1.6.13,<3" },
+    { name = "opentelemetry-api", marker = "extra == 'workspace'", specifier = "<1.46" },
     { name = "pandas", marker = "extra == 'openbb'", specifier = ">=1.5.3,<4" },
     { name = "pyjwt", extras = ["crypto"], marker = "extra == 'workspace'", specifier = ">=2.15.1,<3" },
     { name = "uvicorn", marker = "extra == 'workspace'", specifier = ">=0.30,<1" },
@@ -1372,6 +1374,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/42/9e/0cbc623a38f7c72cebce47c7c71968dd3276259422f9eb2eb49fca73a219/openbb_core-1.6.13.tar.gz", hash = "sha256:c26cfc2ae37c1700e01db9ca0fd2cd02118715cec2097ea870f47a70186402bb", size = 245113, upload-time = "2026-06-17T20:41:47.785Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/9c/3c/51e6f4f292bc79ae85a2ebd2716cb85b88211af7c911b7510e2e608c2b68/openbb_core-1.6.13-py3-none-any.whl", hash = "sha256:58917422a816ab5e5ab8c53d346005e763c48816f03997484e06ddab1109cf06", size = 380814, upload-time = "2026-06-17T20:41:48.954Z" },
+]
+
+[[package]]
+name = "opentelemetry-api"
+version = "1.45.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c1/6f/232335085d0f5b1fd61fcbae1099a2d433ac4d0e5ab5f8423a1a9861a8d8/opentelemetry_api-1.45.3.tar.gz", hash = "sha256:3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5", size = 73279, upload-time = "2026-12-01T09:38:28.314Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/47/20/9cae605f31522831fdda12161c543b011295177d5179dcf48b3f3d89913c/opentelemetry_api-1.45.3-py3-none-any.whl", hash = "sha256:7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf", size = 60336, upload-time = "2026-12-01T09:38:07.013Z" },
 ]
 
 [[package]]

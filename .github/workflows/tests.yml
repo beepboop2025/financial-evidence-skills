@@ -21,7 +21,7 @@ jobs:
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_ANALYTICS: "1"
-      TAP_SOURCE: "39c27764914cdc6c89aa1d6ea723f50be669cab8"
+      TAP_SOURCE: "3a609833b926434fe6b22b53fc3010556afff6a1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: beepboop2025/homebrew-tap
-          ref: 39c27764914cdc6c89aa1d6ea723f50be669cab8
+          ref: 3a609833b926434fe6b22b53fc3010556afff6a1
           path: tap-candidate
           persist-credentials: false
       - name: Register only the exact public candidate tap
@@ -37,6 +37,8 @@ jobs:
           test "$(git -C tap-candidate rev-parse HEAD)" = "$TAP_SOURCE"
           brew tap beepboop2025/tap "$GITHUB_WORKSPACE/tap-candidate"
           test "$(git -C "$(brew --repo beepboop2025/tap)" rev-parse HEAD)" = "$TAP_SOURCE"
+      - name: Trust only the verified candidate formula
+        run: brew trust --formula beepboop2025/tap/financial-evidence
       - run: brew audit --strict --online beepboop2025/tap/financial-evidence
       - run: brew style beepboop2025/tap/financial-evidence
       - run: brew install beepboop2025/tap/financial-evidence
@@ -288,8 +290,13 @@ jobs:
                                 "MCP-Protocol-Version": "2025-11-25"})
           with urllib.request.urlopen(request, timeout=5) as response:
               tools = json.load(response)["result"]["tools"]
-              assert len(tools) == 9
-              assert "financial_evidence_workflow" in {tool["name"] for tool in tools}
+              assert len(tools) == 12
+              assert {
+                  "financial_evidence_workflow",
+                  "financial_evidence_funding_workflow",
+                  "financial_evidence_institutions_workflow",
+                  "financial_evidence_exit_workflow",
+              } <= {tool["name"] for tool in tools}
           PY
 
   distribution-contract:

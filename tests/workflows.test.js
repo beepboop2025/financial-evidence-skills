@@ -87,3 +87,18 @@ test('saving and clearing an exact watchlist preserves other watchlists and lega
   assert.equal(loadBaseline(storage, single), null);
   assert.deepEqual(loadBaseline(storage, peers), baseline(peers));
 });
+
+test('both connection links follow the task and never copy a watchlist into a pilot inquiry', async () => {
+  const {updateTeamLinks} = await import('../docs/connect/connect.mjs');
+  const links = [{href: ''}, {href: ''}];
+  for (const [task, destination] of [
+    ['institutions', '../partners/#institution-review'],
+    ['funding', '../partners/dollar-funding.html'],
+    ['exit', '../partners/'],
+    ['institutions&selection=bank-a,bank-b', '../partners/'],
+    ['institutions', '../partners/#institution-review'],
+  ]) {
+    updateTeamLinks(task, links);
+    assert.deepEqual(links.map(link => link.href), [destination, destination]);
+  }
+});

@@ -1,13 +1,12 @@
-import {TASKS, settings, apiURL, shareURL, run, rows, baseline, compare, reminder} from './workflows.mjs';
+import {TASKS, settings, apiURL, shareURL, run, rows, loadBaseline, saveBaseline, clearBaseline, compare, reminder} from './workflows.mjs';
 import {createMeasurement} from './measurement.mjs';
 import {safeSource} from './desk.mjs';
 const $ = id => document.getElementById(id), params = new URLSearchParams(location.search);
 const operator = params.get('operator') === '1', measurement = createMeasurement({operator});
-const STORAGE = 'financial-evidence-local-review-v1:';
 let workflow = 'funding', current = null, controller = null;
 function text(id,value) { $(id).textContent = value; }
 function element(name,value) { const node = document.createElement(name); node.textContent = value; return node; }
-function load() { try { const raw = localStorage.getItem(STORAGE + workflow); return raw && raw.length < 100000 ? JSON.parse(raw) : null; } catch { return null; } }
+function load() { try { return loadBaseline(localStorage, current); } catch { return null; } }
 function choose(value, selection) {
   const selected = settings(value, selection), task = TASKS[value]; workflow = value; current = null;
   $('selection').value = selected.selection; text('selection-label',task.label); text('selection-hint',task.hint); text('run',`Run ${task.name.toLowerCase()}`);
@@ -60,8 +59,8 @@ function render() {
 }
 function download(data,name,type) { const url = URL.createObjectURL(new Blob([data],{type})), link = document.createElement('a'); link.href = url; link.download = name; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url),1000); }
 async function copy(value,message) { try { await navigator.clipboard.writeText(value); text('export-status',message); } catch { $('copy-fallback').value = value; $('copy-fallback').hidden = false; $('copy-fallback').focus(); $('copy-fallback').select(); text('export-status','Copy the selected text below.'); } }
-$('keep').addEventListener('click',() => { if (!current) return; try { localStorage.setItem(STORAGE+workflow,JSON.stringify(baseline(current))); render(); text('export-status','Baseline saved on this browser. Run this exact selection again to compare it.'); } catch { text('export-status','Browser storage is unavailable. Download the full evidence JSON instead.'); } });
-$('clear').addEventListener('click',() => { try { localStorage.removeItem(STORAGE+workflow); if (current) render(); text('export-status','Saved baseline deleted from this browser.'); } catch { text('export-status','Browser storage could not be accessed.'); } });
+$('keep').addEventListener('click',() => { if (!current) return; try { saveBaseline(localStorage, current); render(); text('export-status','Baseline saved on this browser. Run this exact selection again to compare it.'); } catch { text('export-status','Browser storage is unavailable. Download the full evidence JSON instead.'); } });
+$('clear').addEventListener('click',() => { try { clearBaseline(localStorage, current); if (current) render(); text('export-status','Saved baseline deleted from this browser.'); } catch { text('export-status','Browser storage could not be accessed.'); } });
 $('download').addEventListener('click',() => { if (current) { download(JSON.stringify(current,null,2)+'\n',`${workflow}-${current.retrieved_at.slice(0,10)}.json`,'application/json'); text('export-status','Full evidence download prepared, including the original product response.'); } });
 $('share').addEventListener('click',() => current && copy(shareURL(current),'Workflow link copied. The recipient can run a fresh check.'));
 $('copy-api').addEventListener('click',() => current && copy(`curl --fail '${apiURL(current)}'`,'API request copied. No account or measurement key is required.'));

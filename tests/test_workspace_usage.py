@@ -27,6 +27,48 @@ class ResearchMeasurementTests(unittest.TestCase):
     def query(self, headers=None):
         return self.client.get('/api/v1/query?dataset=money_markets',headers=headers or {})
 
+    def test_workflow_counts_distinct_evidence_and_keeps_capture_clocks(self):
+        import copy
+        import hashlib
+        from financial_evidence import workflows
+        from financial_evidence.research import encoded
+
+        token = self.enroll()["token"]
+        headers = {"Authorization": "Bearer " + token}
+
+        def read(workflow, evidence):
+            original = copy.deepcopy(evidence)
+            result = {"workflow": workflow, "selection": workflows.DEFAULTS[workflow],
+                      "prepared_response": True, "evidence": evidence,
+                      "content_sha256": hashlib.sha256(encoded(evidence)).hexdigest()}
+            with patch.object(workflows, "run", return_value=result):
+                response = self.client.get("/api/v1/workflow", params={"workflow": workflow}, headers=headers)
+            self.assertEqual(response.status_code, 200, response.text)
+            self.assertEqual(response.json()["evidence"], original)
+            self.assertEqual(response.json()["content_sha256"], hashlib.sha256(encoded(original)).hexdigest())
+            return response.headers["X-Financial-Evidence-Measurement"]
+
+        funding = workflows.run(self.service, "funding")["evidence"]
+        self.assertEqual(read("funding", funding), "recorded")
+        funding["sources"][0]["cache"] = {"age_seconds": 23.5}
+        self.assertEqual(read("funding", funding), "aggregate_or_duplicate")
+        funding["revision"] = hashlib.sha256(b"revised source publication").hexdigest()
+        self.assertEqual(read("funding", funding), "recorded")
+
+        exit_check = {"evaluated_at": "2026-12-04T20:00:00Z",
+                      "source": {"publication": {"age_seconds": 10, "status": "available"}},
+                      "venue_freshness": {"sample": {"age_seconds": 10, "status": "available"}},
+                      "rungs": [{"venues": [{"sell_cost_bps": 1.5}]}]}
+        self.assertEqual(read("exit", exit_check), "recorded")
+        exit_check["evaluated_at"] = "2026-12-04T20:00:01Z"
+        exit_check["source"]["publication"]["age_seconds"] = 11
+        exit_check["venue_freshness"]["sample"]["age_seconds"] = 11
+        self.assertEqual(read("exit", exit_check), "aggregate_or_duplicate")
+        exit_check["venue_freshness"]["sample"]["status"] = "stale"
+        self.assertEqual(read("exit", exit_check), "recorded")
+        exit_check["rungs"][0]["venues"][0]["sell_cost_bps"] = 1.6
+        self.assertEqual(read("exit", exit_check), "recorded")
+
     def test_anonymous_reads_work_and_never_create_verified_people(self):
         self.assertEqual(self.query().status_code,200)
         report=usage.report(self.tmp.name)

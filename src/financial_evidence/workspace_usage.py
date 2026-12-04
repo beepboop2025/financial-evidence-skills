@@ -6,6 +6,7 @@ The existing credential store supplies bounded retention and reviewed attributio
 
 import asyncio
 import argparse
+from copy import deepcopy
 from datetime import timedelta
 import hashlib
 import json
@@ -15,6 +16,30 @@ from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from . import application_usage as usage
+from .research import encoded
+
+
+def _workflow_signature(workflow, result):
+    """Identify distinct research evidence while preserving the original response bytes."""
+    evidence = result["evidence"]
+    content_hash = result["content_sha256"]
+    if workflow == "funding":
+        # The agent revision includes the query and ignores retrieval/cache clocks.
+        content_hash = evidence.get("revision") or content_hash
+    elif workflow == "exit":
+        # Observation times, freshness states, thresholds and book values remain material.
+        stable = deepcopy(evidence)
+        stable.pop("evaluated_at", None)
+        source = stable.get("source")
+        if isinstance(source, dict) and isinstance(source.get("publication"), dict):
+            source["publication"].pop("age_seconds", None)
+        venues = stable.get("venue_freshness")
+        if isinstance(venues, dict):
+            for observation in venues.values():
+                if isinstance(observation, dict):
+                    observation.pop("age_seconds", None)
+        content_hash = hashlib.sha256(encoded(stable)).hexdigest()
+    return {"workflow": workflow, "content_sha256": content_hash}
 
 
 def install(app, root, origins):
@@ -75,7 +100,7 @@ def install(app, root, origins):
         try:
             identity = await asyncio.to_thread(usage.identify, root, request.headers.get("authorization"), request.headers)
             # No entity query text, IP, referrer, user agent or source content is stored.
-            signature = {"workflow": workflow, "content_sha256": result["content_sha256"]} if workflow else {
+            signature = _workflow_signature(workflow, result) if workflow else {
                 "dataset": result.dataset,
                 "sources": sorted((item.get("source_url", ""), item.get("content_sha256", "")) for item in result.sources),
                 "rows": [(row.entity_id, row.metric, row.as_of, row.value) for row in result.results],

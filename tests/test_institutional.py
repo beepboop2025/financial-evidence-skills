@@ -2,6 +2,7 @@
 
 import csv
 import io
+import os
 import sys
 import tempfile
 import unittest
@@ -278,6 +279,133 @@ class ArchiveTests(unittest.TestCase):
             store.history(self.root)
         with self.assertRaises(ValueError):
             store.read_attempts(self.root)
+
+    def test_warm_history_notices_receipt_changes_removals_and_empty_files(self):
+        self.archive()
+        receipt = next((self.root / "attempts").glob("*.json"))
+        value = store.read_json(receipt)
+        value["error"] = "one"
+        receipt.write_bytes(store.encoded(value))
+        first = store.history(self.root)
+        self.assertEqual(first["latest_attempt"]["error"], "one")
+
+        # Same size and mtime, different contents.
+        previous = receipt.stat()
+        value["error"] = "two"
+        receipt.write_bytes(store.encoded(value))
+        os.utime(receipt, ns=(previous.st_atime_ns, previous.st_mtime_ns))
+        self.assertEqual(store.history(self.root)["latest_attempt"]["error"], "two")
+
+        receipt.write_bytes(b"not JSON")
+        with self.assertRaises(ValueError):
+            store.history(self.root)
+        receipt.write_bytes(b"")
+        self.assertEqual(store.history(self.root)["empty_attempt_receipts"], 1)
+        receipt.unlink()
+        restored = store.history(self.root)
+        self.assertEqual(restored["empty_attempt_receipts"], 0)
+        self.assertIsNone(restored["latest_attempt"])
+
+    def test_history_discovers_new_receipts_and_breaks_clock_ties_by_filename(self):
+        self.archive()
+        attempts = self.root / "attempts"
+        original = next(attempts.glob("*.json"))
+        original.rename(attempts / ("f" * 32 + ".json"))
+        oldest = store.history(self.root)["latest_attempt"]
+        earlier_name = attempts / ("0" * 32 + ".json")
+        store.write_new(earlier_name, dict(oldest, error="tied timestamp"))
+        self.assertEqual(store.history(self.root)["latest_attempt"]["error"], "tied timestamp")
+        earlier_name.unlink()
+        self.assertEqual(store.history(self.root)["latest_attempt"], oldest)
+
+    def test_history_checks_cutoff_and_manifest_replacements_on_warm_reads(self):
+        self.archive()
+        manifest = self.root / "packets" / PID / "manifest.json"
+        value = store.read_json(manifest)
+        first = store.history(self.root)
+        first["packets"][0]["ready_at_capture"] = "caller mutation"
+        self.assertEqual(store.history(self.root)["packets"][0]["ready_at_capture"],
+                         value["ready_at_capture"])
+        value["ready_at_capture"] = False
+        store.replace(manifest, value)
+        self.assertFalse(store.history(self.root)["packets"][0]["ready_at_capture"])
+
+        # A manifest outside the cutoff needs its clock but cannot supply a packet.
+        value.pop("source_manifest_sha256")
+        store.replace(manifest, value)
+        self.assertEqual(store.history(self.root, as_of="2000-01-01T00:00:00Z")["packets"], [])
+        with self.assertRaises(KeyError):
+            store.history(self.root)
+        manifest.unlink()
+        manifest.symlink_to(self.root / "latest.json")
+        with self.assertRaisesRegex(ValueError, "invalid stored artifact"):
+            store.history(self.root)
+
+    def test_history_retries_if_a_file_is_replaced_between_stat_and_open(self):
+        self.archive()
+        path = self.root / "packets" / PID / "manifest.json"
+        value = store.read_json(path)
+        value["ready_at_capture"] = False
+        store.replace(path, value)
+        original_open = Path.open
+        replaced = False
+
+        def open_after_replacement(target, mode="r", *args, **kwargs):
+            nonlocal replaced
+            if target == path and mode == "rb" and not replaced:
+                replaced = True
+                store.replace(path, dict(value, ready_at_capture=True))
+            return original_open(target, mode, *args, **kwargs)
+
+        with patch.object(Path, "open", open_after_replacement):
+            self.assertTrue(store.history(self.root)["packets"][0]["ready_at_capture"])
+        self.assertTrue(replaced)
+
+    def test_full_scans_keep_cache_hits_after_the_archive_exceeds_capacity(self):
+        (self.root / "packets").mkdir(parents=True)
+        attempts = self.root / "attempts"
+        attempts.mkdir()
+        for number in range(5):
+            store.write_new(attempts / f"{number:032x}.json", {
+                "recorded_at": AT, "packet_id": None, "error": str(number),
+            })
+        cache = store._HistoryCache(4)
+        with (
+            patch.object(store, "_HISTORY_CACHE", cache),
+            patch.object(store.random, "randrange", return_value=0),
+            patch.object(store, "_read_history_projection", wraps=store._read_history_projection) as read,
+        ):
+            first = store.history(self.root)
+            self.assertEqual(read.call_count, 5)
+            for _ in range(2):
+                read.reset_mock()
+                self.assertEqual(store.history(self.root), first)
+                self.assertEqual(read.call_count, 2)
+            self.assertEqual(len(cache.entries), 4)
+
+    def test_large_and_nested_legacy_fields_are_returned_without_retention(self):
+        self.archive()
+        manifest = self.root / "packets" / PID / "manifest.json"
+        data = store.read_json(manifest)
+        data["ready_at_capture"] = {"rows": [1]}
+        store.replace(manifest, data)
+        receipt = next((self.root / "attempts").glob("*.json"))
+        for error in ("界" * 6000, {"errors": ["legacy"]}):
+            with self.subTest(error_type=type(error).__name__):
+                data = store.read_json(receipt)
+                data["error"] = error
+                store.replace(receipt, data)
+                cache = store._HistoryCache(4)
+                with patch.object(store, "_HISTORY_CACHE", cache):
+                    before = store.history(self.root, as_of="2000-01-01T00:00:00Z")
+                    self.assertIsNone(before["latest_attempt"])
+                    result = store.history(self.root)
+                    self.assertEqual(result["latest_attempt"]["error"], error)
+                    result["packets"][0]["ready_at_capture"]["rows"].append(2)
+                    again = store.history(self.root)
+                    self.assertEqual(again["packets"][0]["ready_at_capture"], {"rows": [1]})
+                    self.assertEqual(again["latest_attempt"]["error"], error)
+                self.assertEqual(len(cache.entries), 0)
 
     def test_attempt_receipts_are_written_completely_or_not_at_all(self):
         import errno

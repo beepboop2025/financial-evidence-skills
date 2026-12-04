@@ -7,12 +7,16 @@ import hashlib
 import hmac
 import json
 import os
+import random
 import re
 import sqlite3
+import stat
+import sys
 import uuid
 from contextlib import closing
 from datetime import timedelta
 from pathlib import Path
+from threading import Lock
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
@@ -408,43 +412,133 @@ def public_latest(root):
     return value
 
 
+_MANIFEST_FIELDS = (
+    "packet_id", "archived_at", "source_captured_at", "review_asof",
+    "ready_at_capture", "source_manifest_sha256",
+)
+_ATTEMPT_FIELDS = ("recorded_at", "packet_id", "error")
+
+
+def _revision(info):
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+class _ChangedDuringRead(OSError):
+    pass
+
+
+class _HistoryCache:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.entries = {}
+        self.keys = []
+        self.lock = Lock()
+
+    def get(self, key, revision):
+        with self.lock:
+            entry = self.entries.get(key)
+            if entry is not None and entry[0] == revision:
+                return entry[1]
+        return None
+
+    def put(self, key, revision, entry):
+        with self.lock:
+            if key not in self.entries:
+                if len(self.keys) < self.capacity:
+                    self.keys.append(key)
+                else:
+                    # Sequential full scans would evict every entry in an LRU
+                    # as soon as the archive exceeded its capacity by one.
+                    slot = random.randrange(self.capacity)
+                    del self.entries[self.keys[slot]]
+                    self.keys[slot] = key
+            self.entries[key] = (revision, entry)
+
+
+_HISTORY_CACHE = _HistoryCache(32768)
+
+
+def _read_history_projection(path, revision, fields):
+    # The archive may replace a receipt between enumeration and opening it.
+    # Only cache bytes read from the same file revision that keyed this lookup.
+    with path.open("rb") as stream:
+        raw = stream.read(revision[2] + 1)
+        if _revision(os.fstat(stream.fileno())) != revision:
+            raise _ChangedDuringRead("archive file changed while reading history")
+    value = strict_json(raw)
+    clock = "archived_at" if fields == _MANIFEST_FIELDS else "recorded_at"
+    # Older files outside the cutoff only need a clock. Require display fields
+    # when the original history reader would have included their record.
+    return timestamp(value[clock]), {key: value[key] for key in fields if key in value}
+
+
+def _history_projection(path, revision, fields):
+    name = str(path)
+    if sys.getsizeof(name) > 1024:
+        return _read_history_projection(path, revision, fields)
+    key = (name, fields)
+    cached = _HISTORY_CACHE.get(key, revision)
+    if cached is not None:
+        return cached
+    entry = _read_history_projection(path, revision, fields)
+    public = entry[1]
+    # Legacy JSON accepts nested values and large strings. Return them intact
+    # while limiting retained public fields, including Unicode, to 1 KiB.
+    if (
+        all(not isinstance(value, (dict, list)) for value in public.values())
+        and sys.getsizeof(public) + sum(map(sys.getsizeof, public.values())) <= 1024
+    ):
+        _HISTORY_CACHE.put(key, revision, entry)
+    return entry
+
+
+def _history_entry(path, fields):
+    for _ in range(2):
+        info = path.lstat()
+        if stat.S_ISLNK(info.st_mode) or info.st_size > 262144:
+            raise ValueError("invalid stored artifact")
+        if fields == _ATTEMPT_FIELDS and stat.S_ISREG(info.st_mode) and info.st_size == 0:
+            return None
+        try:
+            return _history_projection(path, _revision(info), fields)
+        except _ChangedDuringRead:
+            continue
+    raise _ChangedDuringRead("archive file changed while reading history")
+
+
 def history(root, *, as_of=None, limit=96):
     cutoff = timestamp(as_of or now())
     if cutoff > timestamp(now()):
         raise ValueError("future as-of is unsupported")
     rows = []
-    for folder in (Path(root) / "packets").iterdir():
+    root = Path(root).absolute()
+    for folder in (root / "packets").iterdir():
         if CAPTURE.fullmatch(folder.name):
-            manifest = read_json(folder / "manifest.json")
-            if timestamp(manifest["archived_at"]) <= cutoff:
-                rows.append(
-                    {
-                        key: manifest[key]
-                        for key in (
-                            "packet_id",
-                            "archived_at",
-                            "source_captured_at",
-                            "review_asof",
-                            "ready_at_capture",
-                            "source_manifest_sha256",
-                        )
-                    }
-                )
-    rows.sort(key=lambda x: (timestamp(x["archived_at"]), x["packet_id"]))
-    attempts, empty_attempts = read_attempts(root)
-    known = [a for a in attempts if timestamp(a["recorded_at"]) <= cutoff]
-    last = max(known, key=lambda a: timestamp(a["recorded_at"]), default=None)
+            archived, manifest = _history_entry(folder / "manifest.json", _MANIFEST_FIELDS)
+            if archived <= cutoff:
+                rows.append((archived, {key: manifest[key] for key in _MANIFEST_FIELDS}))
+    rows.sort(key=lambda item: (item[0], item[1]["packet_id"]))
+    last = last_clock = None
+    empty_attempts = 0
+    for path in sorted((root / "attempts").glob("*.json")):
+        entry = _history_entry(path, _ATTEMPT_FIELDS)
+        if entry is None:
+            empty_attempts += 1
+            continue
+        recorded, attempt = entry
+        if recorded <= cutoff and (last_clock is None or recorded > last_clock):
+            last_clock, last = recorded, attempt
     return {
         "schema": "financial-evidence.forward-coverage.v1",
         "as_of": cutoff.isoformat(),
         "knowledge_time_basis": "first_verified_in_this_forward_archive",
         "scope": "observed_packets_only_not_complete_publisher_vintages",
-        "first_archived_at": rows[0]["archived_at"] if rows else None,
-        "last_archived_at": rows[-1]["archived_at"] if rows else None,
+        "first_archived_at": rows[0][1]["archived_at"] if rows else None,
+        "last_archived_at": rows[-1][1]["archived_at"] if rows else None,
         "packet_count": len(rows),
-        "packets": rows[-limit:],
+        "packets": [copy.deepcopy(row) for _, row in rows[-limit:]],
         "truncated": len(rows) > limit,
-        "latest_attempt": {k: last[k] for k in ("recorded_at", "packet_id", "error")}
+        "latest_attempt": {k: copy.deepcopy(last[k]) for k in _ATTEMPT_FIELDS}
         if last
         else None,
         # Receipts created but never written hold no acquisition record.

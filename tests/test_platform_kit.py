@@ -16,6 +16,20 @@ SPEC.loader.exec_module(builder)
 
 
 class PlatformKitTests(unittest.TestCase):
+    def test_downloaded_learning_guides_reach_the_hosted_enrollment_contact(self):
+        address = "mrinal@liquilens.in"
+        fragment = "hosted-learning-enrollment"
+        support_url = f"https://beepboop2025.github.io/financial-evidence-skills/support/#{fragment}"
+        with zipfile.ZipFile(ROOT / "docs/platforms/finance-platform-kit.zip") as kit:
+            for name in ("docs/start/agent-workflows.md", "docs/start/learning.md"):
+                with self.subTest(guide=name):
+                    guide = kit.read(name).decode()
+                    self.assertIn(address, guide)
+                    self.assertIn(f"]({support_url})", guide)
+        page = (ROOT / "docs/support/index.html").read_text()
+        self.assertIn(f'id="{fragment}"', page)
+        self.assertIn(f'mailto:{address}?subject=Financial%20Evidence%20hosted%20learning%20enrollment', page)
+
     def test_dify_app_contains_the_signed_dependency_and_the_downloadable_workflow(self):
         assets = builder.assets()
         receipt_path = "docs/distribution/dify-marketplace-archive-20261029.json"

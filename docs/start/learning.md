@@ -13,6 +13,19 @@ learning database, network credentials and private product records remain
 separate. A gateway access token is not a learning credential or permission to
 train models. The named products remain the sources of their data.
 
+## Request hosted enrollment
+
+If you want to share records with the hosted learning service, email
+mrinal@liquilens.in about [hosted learning enrollment](https://beepboop2025.github.io/financial-evidence-skills/support/#hosted-learning-enrollment).
+Include the workflow name, what you want to share and your preferred retention
+period. Keep credentials, prompts and private financial records out of the email.
+An operator reviews the requested purposes and retention. If approved, the
+operator creates a hosted workspace and supplies its separate credential privately.
+
+You can run reviews and record feedback locally without enrollment. Leave the
+sharing flags off and skip `workflow deliver`. The local store example below
+creates a workspace on your own machine.
+
 ## Four separately selected purposes
 
 | Purpose | Admits | Does not admit |

@@ -51,6 +51,38 @@ export function rows(capture) {
 export function baseline(value) {
   return {schema:'financial-evidence.local-review.v2', request:settings(value.workflow,value.selection), captured_at:value.retrieved_at, rows:rows(value).map(row => ({id:row.id,cells:row.cells,record_sha256:row.record_sha256 ?? null})), scope:'Displayed values, dates and states, plus institution record fingerprints. Fingerprints include review aging and policy; a change does not by itself establish a new financial event.'};
 }
+const STORAGE_PREFIX = 'financial-evidence-local-review-v1:';
+function baselineKey({workflow, selection}) {
+  return STORAGE_PREFIX + workflow + ':' + selection;
+}
+
+function matchingBaseline(storage, key, request) {
+  const raw = storage.getItem(key);
+  if (!raw || raw.length >= 100000) return null;
+  let saved;
+  try { saved = JSON.parse(raw); } catch { return null; }
+  return saved?.request?.workflow === request.workflow && saved.request.selection === request.selection ? saved : null;
+}
+
+export function loadBaseline(storage, request) {
+  const selected = settings(request.workflow, request.selection);
+  return matchingBaseline(storage, baselineKey(selected), selected)
+    ?? matchingBaseline(storage, STORAGE_PREFIX + selected.workflow, selected);
+}
+
+export function saveBaseline(storage, capture) {
+  const saved = baseline(capture);
+  storage.setItem(baselineKey(saved.request), JSON.stringify(saved));
+}
+
+export function clearBaseline(storage, request) {
+  const selected = settings(request.workflow, request.selection);
+  const legacy = STORAGE_PREFIX + selected.workflow;
+  // Clearing a migrated selection must also remove its old single-workflow copy.
+  if (matchingBaseline(storage, legacy, selected)) storage.removeItem(legacy);
+  storage.removeItem(baselineKey(selected));
+}
+
 export function compare(previous, current) {
   const next = baseline(current);
   if (!previous || !['financial-evidence.local-review.v1',next.schema].includes(previous.schema) || JSON.stringify(previous.request) !== JSON.stringify(next.request) || !Array.isArray(previous.rows) || previous.rows.length > 100 || previous.rows.some(row => !row || typeof row.id !== 'string' || !Array.isArray(row.cells) || row.cells.length !== 4 || row.cells.some(cell => typeof cell !== 'string'))) return null;

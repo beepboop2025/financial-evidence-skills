@@ -51,3 +51,39 @@ test('old baselines disclose reduced comparison and corrupt baselines are ignore
  saved.rows=[null]; assert.equal(compare(saved,funding),null);
  saved.rows=[{id:'x',cells:[]}]; assert.equal(compare(saved,funding),null);
 });
+
+test('saving and clearing an exact watchlist preserves other watchlists and legacy reviews', async () => {
+  const {baseline, loadBaseline, saveBaseline, clearBaseline, compare} = await mod;
+  const data = new Map();
+  const storage = {
+    getItem: key => data.get(key) ?? null,
+    setItem: (key, value) => data.set(key, value),
+    removeItem: key => data.delete(key),
+  };
+  const single = {
+    workflow: 'institutions', selection: 'au-sfb', retrieved_at: '2026-12-01T08:00:00Z',
+    evidence: {schema: 'liquilens.institution-monitoring.v1', rows: [
+      {slug: 'au-sfb', name: 'AU', current_metrics: 11, gaps: [], status: 'insufficient_visibility'},
+    ]},
+  };
+  const peers = {...single, selection: 'au-sfb,bajaj-finance'};
+  const legacy = {...baseline(single), schema: 'financial-evidence.local-review.v1'};
+  storage.setItem('financial-evidence-local-review-v1:institutions', JSON.stringify(legacy));
+  assert.deepEqual(loadBaseline(storage, single), legacy);
+  assert.equal(loadBaseline(storage, peers), null);
+
+  saveBaseline(storage, peers);
+  assert.deepEqual(loadBaseline(storage, single), legacy);
+  assert.deepEqual(loadBaseline(storage, peers), baseline(peers));
+  const refreshed = {...single, retrieved_at: '2026-12-02T08:00:00Z'};
+  saveBaseline(storage, refreshed);
+  assert.deepEqual(loadBaseline(storage, single), baseline(refreshed));
+
+  clearBaseline(storage, peers);
+  assert.equal(loadBaseline(storage, peers), null);
+  assert.equal(compare(loadBaseline(storage, refreshed), refreshed).changed.length, 0);
+  saveBaseline(storage, peers);
+  clearBaseline(storage, single);
+  assert.equal(loadBaseline(storage, single), null);
+  assert.deepEqual(loadBaseline(storage, peers), baseline(peers));
+});

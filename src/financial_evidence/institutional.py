@@ -7,14 +7,16 @@ import hashlib
 import hmac
 import json
 import os
+import random
 import re
 import sqlite3
 import stat
+import sys
 import uuid
 from contextlib import closing
 from datetime import timedelta
-from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
@@ -425,8 +427,38 @@ class _ChangedDuringRead(OSError):
     pass
 
 
-@lru_cache(maxsize=32768)
-def _history_projection(path, revision, fields):
+class _HistoryCache:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.entries = {}
+        self.keys = []
+        self.lock = Lock()
+
+    def get(self, key, revision):
+        with self.lock:
+            entry = self.entries.get(key)
+            if entry is not None and entry[0] == revision:
+                return entry[1]
+        return None
+
+    def put(self, key, revision, entry):
+        with self.lock:
+            if key not in self.entries:
+                if len(self.keys) < self.capacity:
+                    self.keys.append(key)
+                else:
+                    # Sequential full scans would evict every entry in an LRU
+                    # as soon as the archive exceeded its capacity by one.
+                    slot = random.randrange(self.capacity)
+                    del self.entries[self.keys[slot]]
+                    self.keys[slot] = key
+            self.entries[key] = (revision, entry)
+
+
+_HISTORY_CACHE = _HistoryCache(32768)
+
+
+def _read_history_projection(path, revision, fields):
     # The archive may replace a receipt between enumeration and opening it.
     # Only cache bytes read from the same file revision that keyed this lookup.
     with path.open("rb") as stream:
@@ -438,6 +470,26 @@ def _history_projection(path, revision, fields):
     # Older files outside the cutoff only need a clock. Require display fields
     # when the original history reader would have included their record.
     return timestamp(value[clock]), {key: value[key] for key in fields if key in value}
+
+
+def _history_projection(path, revision, fields):
+    name = str(path)
+    if sys.getsizeof(name) > 1024:
+        return _read_history_projection(path, revision, fields)
+    key = (name, fields)
+    cached = _HISTORY_CACHE.get(key, revision)
+    if cached is not None:
+        return cached
+    entry = _read_history_projection(path, revision, fields)
+    public = entry[1]
+    # Legacy JSON accepts nested values and large strings. Return them intact
+    # while limiting retained public fields, including Unicode, to 1 KiB.
+    if (
+        all(not isinstance(value, (dict, list)) for value in public.values())
+        and sys.getsizeof(public) + sum(map(sys.getsizeof, public.values())) <= 1024
+    ):
+        _HISTORY_CACHE.put(key, revision, entry)
+    return entry
 
 
 def _history_entry(path, fields):

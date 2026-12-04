@@ -361,6 +361,52 @@ class ArchiveTests(unittest.TestCase):
             self.assertTrue(store.history(self.root)["packets"][0]["ready_at_capture"])
         self.assertTrue(replaced)
 
+    def test_full_scans_keep_cache_hits_after_the_archive_exceeds_capacity(self):
+        (self.root / "packets").mkdir(parents=True)
+        attempts = self.root / "attempts"
+        attempts.mkdir()
+        for number in range(5):
+            store.write_new(attempts / f"{number:032x}.json", {
+                "recorded_at": AT, "packet_id": None, "error": str(number),
+            })
+        cache = store._HistoryCache(4)
+        with (
+            patch.object(store, "_HISTORY_CACHE", cache),
+            patch.object(store.random, "randrange", return_value=0),
+            patch.object(store, "_read_history_projection", wraps=store._read_history_projection) as read,
+        ):
+            first = store.history(self.root)
+            self.assertEqual(read.call_count, 5)
+            for _ in range(2):
+                read.reset_mock()
+                self.assertEqual(store.history(self.root), first)
+                self.assertEqual(read.call_count, 2)
+            self.assertEqual(len(cache.entries), 4)
+
+    def test_large_and_nested_legacy_fields_are_returned_without_retention(self):
+        self.archive()
+        manifest = self.root / "packets" / PID / "manifest.json"
+        data = store.read_json(manifest)
+        data["ready_at_capture"] = {"rows": [1]}
+        store.replace(manifest, data)
+        receipt = next((self.root / "attempts").glob("*.json"))
+        for error in ("界" * 6000, {"errors": ["legacy"]}):
+            with self.subTest(error_type=type(error).__name__):
+                data = store.read_json(receipt)
+                data["error"] = error
+                store.replace(receipt, data)
+                cache = store._HistoryCache(4)
+                with patch.object(store, "_HISTORY_CACHE", cache):
+                    before = store.history(self.root, as_of="2000-01-01T00:00:00Z")
+                    self.assertIsNone(before["latest_attempt"])
+                    result = store.history(self.root)
+                    self.assertEqual(result["latest_attempt"]["error"], error)
+                    result["packets"][0]["ready_at_capture"]["rows"].append(2)
+                    again = store.history(self.root)
+                    self.assertEqual(again["packets"][0]["ready_at_capture"], {"rows": [1]})
+                    self.assertEqual(again["latest_attempt"]["error"], error)
+                self.assertEqual(len(cache.entries), 0)
+
     def test_attempt_receipts_are_written_completely_or_not_at_all(self):
         import errno
 

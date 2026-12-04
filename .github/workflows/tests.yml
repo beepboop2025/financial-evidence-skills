@@ -21,7 +21,7 @@ jobs:
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_ANALYTICS: "1"
-      TAP_SOURCE: "39c27764914cdc6c89aa1d6ea723f50be669cab8"
+      TAP_SOURCE: "3a609833b926434fe6b22b53fc3010556afff6a1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: beepboop2025/homebrew-tap
-          ref: 39c27764914cdc6c89aa1d6ea723f50be669cab8
+          ref: 3a609833b926434fe6b22b53fc3010556afff6a1
           path: tap-candidate
           persist-credentials: false
       - name: Register only the exact public candidate tap

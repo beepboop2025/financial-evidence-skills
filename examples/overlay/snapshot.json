@@ -1,0 +1,7 @@
+{
+  "schema": "liquilens.ontology-snapshot.v1",
+  "objects": [
+    {"id": "inst:in/rbi/hdfc-bank-limited", "kind": "inst", "label": "HDFC Bank Limited",
+     "keys": {"review_slug": "hdfc-bank", "rbi_label": "HDFC Bank Limited"}}
+  ]
+}

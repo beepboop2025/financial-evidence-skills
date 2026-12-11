@@ -1,0 +1,10 @@
+{
+  "schema": "liquilens.attachment-mapping.v1",
+  "book": "treasury-placements",
+  "row_id": "Deal",
+  "identifiers": {"canonical_id": "LiquiLens ID", "lei": "LEI", "name": "Counterparty"},
+  "measures": {"exposure_inr_crore": "Exposure (INR cr)"},
+  "dimensions": {"desk": "Desk"},
+  "units": {"exposure_inr_crore": "INR_crore"},
+  "book_as_of": "2026-12-10"
+}

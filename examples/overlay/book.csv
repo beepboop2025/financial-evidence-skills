@@ -1,0 +1,4 @@
+Deal,LiquiLens ID,LEI,Counterparty,Exposure (INR cr),Desk
+SYN-001,inst:in/rbi/hdfc-bank-limited,,,40,treasury
+SYN-002,,,HDFC Bank Ltd,25.5,treasury
+SYN-003,,,Unknown Counterparty,10,co-lending

@@ -1,0 +1,61 @@
+{
+  "schema": "liquilens.watchlist.v1",
+  "name": "treasury-counterparties",
+  "institutions": [
+    "hdfc-bank"
+  ],
+  "rules": [
+    {
+      "id": "gnpa-high",
+      "type": "threshold",
+      "metric": "gnpa_pct",
+      "op": ">=",
+      "value": 3.0
+    },
+    {
+      "id": "gnpa-jump",
+      "type": "change",
+      "metric": "gnpa_pct",
+      "op": ">=",
+      "value": 0.5
+    },
+    {
+      "id": "capital-low",
+      "type": "threshold",
+      "metric": "crar_pct",
+      "op": "<",
+      "value": 12.0
+    },
+    {
+      "id": "served-warning",
+      "type": "warning",
+      "kind": "deterioration"
+    },
+    {
+      "id": "stale",
+      "type": "staleness"
+    },
+    {
+      "id": "exposure-at-risk",
+      "type": "exposure",
+      "measure": "exposure_inr_crore",
+      "op": ">=",
+      "value": 100,
+      "requires": [
+        "gnpa-high",
+        "gnpa-jump",
+        "capital-low",
+        "served-warning"
+      ]
+    }
+  ],
+  "limits": {
+    "max_book_age_days": 7
+  },
+  "delivery": {
+    "url": "http://127.0.0.1:8787/liquilens",
+    "secret_env": "LIQUILENS_WEBHOOK_SECRET",
+    "key_id": "local-1",
+    "receipt_scope": "public"
+  }
+}

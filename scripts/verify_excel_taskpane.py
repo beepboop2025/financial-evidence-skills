@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OFFICE_CDN = "https://appsforoffice.microsoft.com/lib/1/hosted/office.js"
+OFFICE_CDN = "https://officeapis.public.onecdn.static.microsoft/1/office.js"
 API_BASE = "https://agents.seiche.info/v1/research/api/v1/"
 MOCK_HOST = r"""
 (() => {
@@ -37,7 +37,7 @@ MOCK_HOST = r"""
   window.Excel = {run: async fn => fn({workbook: {worksheets: collection},
     sync: async () => { window.__excelMock.syncs++; }})};
   window.Office = {HostType: {Excel: 'Excel'},
-    context: {requirements: {isSetSupported: (set, version) => !window.__unsupportedHost && set === 'ExcelApi' && version === '1.1'}},
+    context: {requirements: {isSetSupported: (set, version) => !window.__unsupportedHost && set === 'ExcelApi' && version === '1.2'}},
     onReady: fn => Promise.resolve().then(() => fn({host: window.__unsupportedHost ? 'Word' : 'Excel',
       platform: window.__macHost ? 'Mac' : 'OfficeOnline'}))};
 })();

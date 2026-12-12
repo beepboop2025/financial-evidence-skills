@@ -240,6 +240,15 @@ financial-evidence-overlay verify-webhook --body body.json --headers headers.jso
 
 Examples live in `examples/overlay/`.
 
+The shipped `nbfc_quarterly` preset, seeding prior-period comparatives and the weekly
+workflow are described in [nbfc-change-alerts.md](nbfc-change-alerts.md):
+
+```
+financial-evidence-overlay preset nbfc_quarterly [--param crar_floor=12]
+financial-evidence-overlay seed --preset nbfc_quarterly --state overlay.sqlite --comparatives comparatives.json
+financial-evidence-overlay run-preset --preset nbfc_quarterly --state overlay.sqlite --out out/
+```
+
 ## 9. What this does not do
 
 - No streaming. The public monitor is end-of-day; `watch --every` waits at least an hour.

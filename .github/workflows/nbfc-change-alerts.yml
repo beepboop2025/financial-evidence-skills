@@ -1,0 +1,99 @@
+name: NBFC change alerts
+
+# Weekly pass of the nbfc_quarterly overlay preset over the public LiquiLens monitor.
+# Local history (alerts already raised, kept values, seeded comparatives) is carried
+# from the last successful run as an artifact. Webhooks are posted only when both the
+# URL and signing secret are configured; otherwise alerts are kept as an artifact.
+# Nothing here writes to the repository, removes artifacts or publishes anything.
+
+on:
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      institutions:
+        description: 'Comma-separated review slugs; blank uses the preset defaults'
+        required: false
+        default: ''
+      crar_floor:
+        description: 'CRAR floor in percent; blank uses the preset default. The reviewer confirms the floor per NBFC layer'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: nbfc-change-alerts
+  cancel-in-progress: false
+
+jobs:
+  alerts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      STATE_DIR: nbfc-alert-state
+      OUT_DIR: nbfc-alert-output
+      COMPARATIVES: ops/nbfc-alerts/comparatives.json
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the preset and comparability rules offline
+        run: |
+          python3 -m unittest tests.test_nbfc_change_alerts -v
+      - name: Restore local alert state from the last successful run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$STATE_DIR" "$OUT_DIR"
+          last="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow nbfc-change-alerts.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+          if [ -n "$last" ]; then
+            gh run download "$last" --repo "$GITHUB_REPOSITORY" --name nbfc-alert-state --dir "$STATE_DIR" \
+              || echo "::notice::Run $last kept no state; history starts empty"
+          else
+            echo "::notice::No earlier successful run; history starts empty"
+          fi
+      - name: Seed reviewed prior-period comparatives when the file exists
+        run: |
+          if [ -f "$COMPARATIVES" ]; then
+            python3 -m financial_evidence.overlay.cli seed --preset nbfc_quarterly \
+              --state "$STATE_DIR/state.sqlite" --comparatives "$COMPARATIVES" > "$OUT_DIR/seed-summary.json" \
+              || echo "::warning::Some comparatives were refused; see seed-summary.json in the output artifact"
+          else
+            echo "::notice::$COMPARATIVES is not in the repository; change rules use only kept history"
+          fi
+      - name: Run the nbfc_quarterly preset
+        env:
+          LIQUILENS_RECEIPT_KEY: ${{ secrets.LIQUILENS_RECEIPT_KEY }}
+          LIQUILENS_WEBHOOK_SECRET: ${{ secrets.LIQUILENS_WEBHOOK_SECRET }}
+          LIQUILENS_NBFC_WEBHOOK_URL: ${{ secrets.LIQUILENS_NBFC_WEBHOOK_URL }}
+          INSTITUTIONS: ${{ inputs.institutions }}
+          CRAR_FLOOR: ${{ inputs.crar_floor }}
+        run: |
+          args=(run-preset --preset nbfc_quarterly --state "$STATE_DIR/state.sqlite" --out "$OUT_DIR" --ephemeral-key-if-missing)
+          if [ -n "$INSTITUTIONS" ]; then args+=(--institutions "$INSTITUTIONS"); fi
+          if [ -n "$CRAR_FLOOR" ]; then args+=(--param "crar_floor=$CRAR_FLOOR"); fi
+          if [ -z "$LIQUILENS_WEBHOOK_SECRET" ] || [ -z "$LIQUILENS_NBFC_WEBHOOK_URL" ]; then
+            echo "::notice::Webhook URL or secret not configured; alerts are kept in the output artifact only"
+          fi
+          python3 -m financial_evidence.overlay.cli "${args[@]}" > /dev/null
+      - name: Write the job summary
+        if: always()
+        run: |
+          if [ -f "$OUT_DIR/report.md" ]; then cat "$OUT_DIR/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: success()
+        with:
+          name: nbfc-alert-state
+          path: nbfc-alert-state/
+          retention-days: 90
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: nbfc-alerts-${{ github.run_id }}
+          path: nbfc-alert-output/
+          if-no-files-found: warn
+          retention-days: 30

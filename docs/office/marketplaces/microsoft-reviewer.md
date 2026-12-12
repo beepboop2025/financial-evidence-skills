@@ -1,8 +1,8 @@
 # Financial Evidence for Excel: certification notes
 
 Package: [manifest.xml](../excel/manifest.xml). ID:
-`acdb8bb2-280d-4c73-aadc-bbd4e1427bf0`, version `1.0.3.0`.
-Host: Workbook. Requirement: ExcelApi 1.1. Permission: ReadWriteDocument.
+`acdb8bb2-280d-4c73-aadc-bbd4e1427bf0`, version `1.0.4.0`.
+Host: Workbook. Requirement: ExcelApi 1.2. Permission: ReadWriteDocument.
 Publisher and manifest ProviderName: LIQUILENS PRIVATE LIMITED.
 
 The task pane is hosted at `https://liquilens.in/office/excel/taskpane`, with
@@ -51,6 +51,14 @@ is an access gate, not a passed or failed runtime test.
    successful insertable capture; a partial result must retain failed statuses.
 9. Complete the keyboard, focus, narrow-pane and privacy checks in
    [the common reviewer script](reviewer-tests.md).
+
+## Version 1.0.4.0
+
+Version `1.0.4.0` raises the declared requirement from ExcelApi 1.1 to ExcelApi 1.2,
+because inserting the review sets column widths and row heights, which are
+ExcelApi 1.2 members. The pane's runtime check now asks for the same set, so
+insertion stays disabled on any host without it. Nothing else changed in the
+manifest. Its native runs are still to be recorded.
 
 ## Data and permissions
 

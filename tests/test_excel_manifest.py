@@ -76,5 +76,37 @@ class ProductionHostingTests(unittest.TestCase):
         self.assertNotIn('href="./privacy.html"', page)
 
 
+class RequirementSetTests(unittest.TestCase):
+    """The manifest must declare every Excel API set the add-in code calls.
+
+    Store review tests every host that supports the declared set, so a
+    declared minimum below the APIs used fails on those hosts.
+    """
+
+    # Excel API members used by the add-in that are newer than ExcelApi 1.1.
+    NEWER_THAN_1_1 = {"columnWidth": (1, 2), "rowHeight": (1, 2)}
+
+    def setUp(self):
+        self.root = ET.fromstring((ROOT / "docs/office/excel/manifest.xml").read_bytes())
+        self.code = "".join((ROOT / "docs/office/excel" / name).read_text(encoding="utf-8")
+                            for name in ("insert.js", "taskpane.js"))
+
+    def declared(self):
+        found = self.root.find("app:Requirements/app:Sets/app:Set[@Name='ExcelApi']", NS)
+        return tuple(int(part) for part in found.attrib["MinVersion"].split("."))
+
+    def test_declared_set_covers_every_newer_api_in_use(self):
+        needed = max([v for name, v in self.NEWER_THAN_1_1.items() if name in self.code] or [(1, 1)])
+        self.assertGreaterEqual(self.declared(), needed)
+
+    def test_runtime_check_matches_the_declared_set(self):
+        version = ".".join(str(part) for part in self.declared())
+        self.assertIn(f"isSetSupported('ExcelApi','{version}')", self.code)
+
+    def test_resubmission_advanced_the_manifest_version(self):
+        version = tuple(int(part) for part in self.root.findtext("app:Version", namespaces=NS).split("."))
+        self.assertGreater(version, (1, 0, 3, 0))
+
+
 if __name__ == "__main__":
     unittest.main()

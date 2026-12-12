@@ -15,7 +15,7 @@
     wrap.append(table);details.append(wrap);var note=document.createElement('p');note.className='hint';note.textContent='First five rows. All returned rows, source URLs and request status are included in the new sheets.';details.append(note);$('preview').append(details);
   }
   if(typeof Office!=='undefined') Office.onReady(function(info){
-    hostReady=info.host===Office.HostType.Excel&&Office.context.requirements.isSetSupported('ExcelApi','1.1');
+    hostReady=info.host===Office.HostType.Excel&&Office.context.requirements.isSetSupported('ExcelApi','1.2');
     // Excel for Mac and iPad host the pane in WKWebView, which cannot save a file from the pane (office-js #2700).
     var unsaved=/^(Mac|iOS)$/.test(String(info.platform));$('evidence').hidden=unsaved;$('evidence-hint').hidden=unsaved;$('evidence-unsaved').hidden=!unsaved;
     $('host-status').textContent=hostReady?'Connected to Excel. Insertions create new sheets.':'Open this add-in inside Excel to insert sheets. Browser downloads are available at the office desk.';controls();

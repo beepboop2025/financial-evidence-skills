@@ -1,0 +1,113 @@
+{
+  "schema": "liquilens.watchlist-preset.v1",
+  "preset": "nbfc_quarterly",
+  "title": "NBFC quarterly change alerts",
+  "description": "Capital, asset quality and liquidity alerts for Indian NBFCs on the standalone figures the LiquiLens monitor serves. Threshold rules read the current served value. Change rules compare it with the value for the previous quarter end, which comes from local history: an earlier pass, or a prior-period comparative seeded from the issuer's own filing. Every alert is a prompt for human review, not a rating or a regulatory finding.",
+  "comparison": {
+    "basis": "previous_quarter_end",
+    "current_status": "current",
+    "note": "A change rule compares two values only when the prior value is for the quarter end immediately before the current period and both share the same metric id, statement scope and unit. Otherwise the rule is unknown, never calm."
+  },
+  "series": {
+    "crar_pct_standalone": {
+      "concept": "crar",
+      "label": "Capital to risk-weighted assets ratio (CRAR), standalone",
+      "statement_scope": "standalone",
+      "unit": "percent",
+      "seed_metric_names": ["crar", "crar_pct", "crar_pct_standalone"]
+    },
+    "gnpa_pct_standalone": {
+      "concept": "gnpa",
+      "label": "Gross NPA ratio, standalone",
+      "statement_scope": "standalone",
+      "unit": "percent",
+      "seed_metric_names": ["gnpa", "gnpa_pct", "gnpa_pct_standalone"]
+    },
+    "gross_stage3_pct_standalone": {
+      "concept": "gross_stage3",
+      "label": "Gross Stage 3 assets ratio, standalone",
+      "statement_scope": "standalone",
+      "unit": "percent",
+      "seed_metric_names": ["gross_stage3", "gross_stage3_pct", "gross_stage3_pct_standalone"]
+    },
+    "lcr_pct_standalone": {
+      "concept": "lcr",
+      "label": "Liquidity coverage ratio (LCR), standalone",
+      "statement_scope": "standalone",
+      "unit": "percent",
+      "seed_metric_names": ["lcr", "lcr_pct", "lcr_pct_standalone"]
+    }
+  },
+  "parameters": {
+    "crar_floor": {
+      "default": 15.0,
+      "unit": "percent",
+      "min": 0,
+      "max": 100,
+      "binds": [{"rule": "crar-below-floor", "scale": 1}],
+      "note": "Default only. The reviewer confirms the CRAR floor that applies to each NBFC's regulatory layer and category before acting on this alert; this preset does not assert it.",
+      "source": null,
+      "source_status": "needs_source"
+    },
+    "lcr_floor": {
+      "default": 100.0,
+      "unit": "percent",
+      "min": 0,
+      "max": 1000,
+      "binds": [{"rule": "lcr-below-floor", "scale": 1}],
+      "note": "Default only. Whether an LCR requirement applies, and at what level, depends on the NBFC's layer and size; the reviewer confirms it per NBFC.",
+      "source": null,
+      "source_status": "needs_source"
+    },
+    "crar_drop_pp": {
+      "default": 2.0,
+      "unit": "percentage_points",
+      "min": 0,
+      "max": 100,
+      "binds": [{"rule": "crar-qoq-drop", "scale": -1}],
+      "note": "Fires when CRAR falls by this many percentage points or more from the previous quarter end."
+    },
+    "gnpa_rise_pp": {
+      "default": 0.5,
+      "unit": "percentage_points",
+      "min": 0,
+      "max": 100,
+      "binds": [{"rule": "gnpa-qoq-rise", "scale": 1}],
+      "note": "Fires when the gross NPA ratio rises by this many percentage points or more from the previous quarter end."
+    },
+    "stage3_rise_pp": {
+      "default": 0.5,
+      "unit": "percentage_points",
+      "min": 0,
+      "max": 100,
+      "binds": [{"rule": "stage3-qoq-rise", "scale": 1}],
+      "note": "Fires when the gross Stage 3 ratio rises by this many percentage points or more from the previous quarter end."
+    },
+    "lcr_drop_pp": {
+      "default": 25.0,
+      "unit": "percentage_points",
+      "min": 0,
+      "max": 1000,
+      "binds": [{"rule": "lcr-qoq-drop", "scale": -1}],
+      "note": "Fires when LCR falls by this many percentage points or more from the previous quarter end."
+    }
+  },
+  "default_institutions": {
+    "slugs": ["manappuram-finance", "bajaj-finance", "mahindra-finance", "five-star", "ugro-capital"],
+    "observed_on": "2026-12-12",
+    "note": "NBFC review slugs the public LiquiLens monitor answered for on the observed date. Not every one serves every series id above; a series it does not serve leaves that rule unknown."
+  },
+  "watchlist": {
+    "schema": "liquilens.watchlist.v1",
+    "name": "nbfc-quarterly",
+    "institutions": ["manappuram-finance", "bajaj-finance", "mahindra-finance", "five-star", "ugro-capital"],
+    "rules": [
+      {"id": "crar-below-floor", "type": "threshold", "metric": "crar_pct_standalone", "op": "<", "value": 15.0},
+      {"id": "lcr-below-floor", "type": "threshold", "metric": "lcr_pct_standalone", "op": "<", "value": 100.0},
+      {"id": "crar-qoq-drop", "type": "change", "metric": "crar_pct_standalone", "op": "<=", "value": -2.0},
+      {"id": "gnpa-qoq-rise", "type": "change", "metric": "gnpa_pct_standalone", "op": ">=", "value": 0.5},
+      {"id": "stage3-qoq-rise", "type": "change", "metric": "gross_stage3_pct_standalone", "op": ">=", "value": 0.5},
+      {"id": "lcr-qoq-drop", "type": "change", "metric": "lcr_pct_standalone", "op": "<=", "value": -25.0}
+    ]
+  }
+}

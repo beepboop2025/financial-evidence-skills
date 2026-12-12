@@ -5,13 +5,17 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
+import secrets
 import sys
 import time
 
 from .adapters import join, load_mapping, normalize, read_source
+from .comparatives import ComparableState, report_markdown, run_preset, seed_comparatives
 from .loop import run_once
 from .ontology import Snapshot
+from .presets import available, load_preset, render
 from .receipt import export_public, key_from_env, verify
 from .watch import State, deliver, load_watchlist, secret_from_env, verify_webhook
 
@@ -108,6 +112,77 @@ def cmd_verify_webhook(args):
     return 0 if ok else 1
 
 
+def _params(pairs):
+    params = {}
+    for pair in pairs or []:
+        name, sep, raw = pair.partition("=")
+        if not sep or not name.strip():
+            raise ValueError(f"--param takes name=value, not {pair!r}")
+        try:
+            params[name.strip()] = float(raw)
+        except ValueError:
+            raise ValueError(f"--param {name.strip()} needs a number, not {raw!r}") from None
+    return params
+
+
+def _institutions(text):
+    if not text:
+        return None
+    return [item.strip() for item in text.split(",") if item.strip()] or None
+
+
+def cmd_preset(args):
+    if args.name is None:
+        _print({"presets": available()})
+        return 0
+    preset = load_preset(args.name)
+    watchlist, effective = render(preset, institutions=_institutions(args.institutions), params=_params(args.param))
+    _print({"preset": preset["preset"], "parameters": effective,
+            "parameter_specs": preset["parameters"], "series": preset["series"],
+            "comparison": preset["comparison"], "watchlist": watchlist})
+    return 0
+
+
+def cmd_seed(args):
+    series = load_preset(args.preset)["series"] if args.preset else None
+    snapshot = Snapshot.load(args.snapshot) if args.snapshot else None
+    state = ComparableState(args.state, series=series)
+    summary = seed_comparatives(state, args.comparatives, series=series, snapshot=snapshot, dry_run=args.dry_run)
+    summary["preset"] = args.preset
+    _print(summary)
+    return 1 if summary["refused"] else 0
+
+
+def cmd_run_preset(args):
+    try:
+        key, key_id, key_note = key_from_env(), args.key_id, "LIQUILENS_RECEIPT_KEY"
+    except ValueError:
+        if not args.ephemeral_key_if_missing:
+            raise
+        key, key_id = secrets.token_bytes(32), "ephemeral"
+        key_note = "ephemeral: LIQUILENS_RECEIPT_KEY was not set, so these receipts cannot be verified after this run"
+    url = os.environ.get(args.webhook_url_env, "").strip() if args.webhook_url_env else ""
+    secret = os.environ.get(args.secret_env, "") if args.secret_env else ""
+    snapshot = Snapshot.load(args.snapshot) if args.snapshot else None
+    state = ComparableState(args.state)
+    result = run_preset(args.preset, state=state, key=key, key_id=key_id,
+                        institutions=_institutions(args.institutions), params=_params(args.param),
+                        snapshot=snapshot, webhook_url=url or None, secret=secret or None)
+    result["receipt_key"] = key_note
+    if args.out:
+        out = Path(args.out)
+        (out / "receipts").mkdir(parents=True, exist_ok=True)
+        for subject in result["run"]["subjects"]:
+            if subject.get("receipt_id"):
+                (out / "receipts" / f"{subject['receipt_id']}.json").write_text(
+                    json.dumps(state.receipt(subject["receipt_id"]), indent=2, sort_keys=True), encoding="utf-8")
+        (out / "alerts.json").write_text(json.dumps(result["alerts"], indent=2, sort_keys=True), encoding="utf-8")
+        (out / "summary.json").write_text(json.dumps(result, indent=2, sort_keys=True), encoding="utf-8")
+        (out / "report.md").write_text(report_markdown(result), encoding="utf-8")
+    _print(result)
+    return 1 if args.fail_on_alert and result["alerts"] else 0
+
+
 def parser():
     root = argparse.ArgumentParser(prog="financial-evidence-overlay",
                                    description="Join your own rows to LiquiLens public evidence inside your environment.")
@@ -156,6 +231,38 @@ def parser():
     p.add_argument("--secret-env", default="LIQUILENS_WEBHOOK_SECRET")
     p.add_argument("--now", type=float)
     p.set_defaults(func=cmd_verify_webhook)
+
+    p = sub.add_parser("preset", help="list shipped presets, or show one rendered as a watchlist")
+    p.add_argument("name", nargs="?")
+    p.add_argument("--institutions", help="comma-separated review slugs or canonical ids")
+    p.add_argument("--param", action="append", help="override a threshold, for example crar_floor=12")
+    p.set_defaults(func=cmd_preset)
+
+    p = sub.add_parser("seed", help="load prior-period comparatives from an issuer filings JSON file")
+    p.add_argument("--state", required=True, help="local SQLite file for history, alerts and the outbox")
+    p.add_argument("--comparatives", required=True, help="JSON list of records, or an object with a records list")
+    p.add_argument("--preset", help="only seed this preset's series, with its scope and unit checks")
+    p.add_argument("--snapshot", help="ontology snapshot to resolve entities to canonical ids")
+    p.add_argument("--dry-run", action="store_true", help="check and report without writing")
+    p.set_defaults(func=cmd_seed)
+
+    p = sub.add_parser("run-preset", help="run one pass of a shipped preset with comparable history")
+    p.add_argument("--preset", default="nbfc_quarterly")
+    p.add_argument("--state", required=True)
+    p.add_argument("--institutions", help="comma-separated review slugs or canonical ids (default: the preset's)")
+    p.add_argument("--param", action="append", help="override a threshold, for example crar_floor=12")
+    p.add_argument("--snapshot")
+    p.add_argument("--key-id", default="local-1")
+    p.add_argument("--ephemeral-key-if-missing", action="store_true",
+                   help="use a one-run receipt key when LIQUILENS_RECEIPT_KEY is not set")
+    p.add_argument("--webhook-url-env", default="LIQUILENS_NBFC_WEBHOOK_URL",
+                   help="environment variable holding the webhook URL; unset means alerts are only written")
+    p.add_argument("--secret-env", default="LIQUILENS_WEBHOOK_SECRET",
+                   help="environment variable holding the webhook signing secret; unset means no posting")
+    p.add_argument("--out", help="folder for summary.json, alerts.json, report.md and receipts/")
+    p.add_argument("--fail-on-alert", action="store_true", help="exit 1 when a new alert was raised")
+    p.set_defaults(func=cmd_run_preset)
+
     return root
 
 

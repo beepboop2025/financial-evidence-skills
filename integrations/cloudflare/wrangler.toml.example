@@ -1,0 +1,19 @@
+# Copy to wrangler.toml to try the demo proxy locally with `npx wrangler dev`.
+# Not deployed. No account id, key or token belongs in this file; wrangler
+# reads the owner's Cloudflare login from its own session.
+name = "liquilens-demo-proxy"
+main = "demo-worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[vars]
+# Path prefix the page's <meta name="liquilens-proxy"> points at.
+PREFIX = "/liquilens"
+# Seconds a 200 response stays in the edge cache (0 turns caching off, 86400 at most).
+CACHE_SECONDS = "300"
+# Leave empty when the page and the worker share one origin. Otherwise the page's exact https origin.
+ALLOW_ORIGIN = ""
+
+# Route the worker on the demo site's own origin so the page's CSP (connect-src 'self') allows it.
+# Owner to fill in and uncomment before any deploy:
+# routes = [{ pattern = "<demo-site-host>/liquilens/*", zone_name = "<zone>" }]

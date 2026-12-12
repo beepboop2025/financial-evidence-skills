@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gh2UbHc6EeS5NXeeR/atXIZuZDiYHYs+eWEDqe7kUtM='; style-src 'sha256-qOzz6O0famPS2O4dLCphzdagbvpVvUC+0MhG9CHz530='; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<!-- Live mode is off while this is empty. To turn it on, route integrations/cloudflare/demo-worker.js
+     on this site's own origin and put its path prefix here, for example /liquilens. -->
+<meta name="liquilens-proxy" content="">
+<!-- Proposed demo names; the owner confirms these slugs before any live run. -->
+<meta name="liquilens-slugs" content="muthoot-finance,manappuram-finance,kalupur-commercial-co-operative-bank">
+<title>LiquiLens evidence demo</title>
+<style>
+:root { --ink: #1b1f23; --muted: #4a5560; --line: #c9d1d9; --panel: #f6f8fa; --accent: #0b5cad; --warn-bg: #fff4ce; --warn-ink: #3d2c00; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; }
+header, main, footer { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 1.5rem; }
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+a { color: var(--accent); }
+a:focus, main:focus, summary:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 0; background: #fff; padding: .5rem; }
+.skip:focus { left: 1rem; }
+.banner { max-width: 60rem; margin: 1rem auto; padding: .75rem 1rem; border: 2px solid var(--line); border-radius: 6px; font-weight: 600; }
+.banner.sample { background: var(--warn-bg); color: var(--warn-ink); border-color: #b08800; }
+.banner.error { background: #ffebe9; color: #5c0011; border-color: #cf222e; }
+.meta { color: var(--muted); }
+section.institution { border: 1px solid var(--line); border-radius: 6px; padding: 1rem; margin: 1rem 0; background: var(--panel); }
+dl.coverage { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: 0 0 .75rem; }
+dl.coverage dt { font-weight: 600; }
+dl.coverage dd { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: .5rem 0; background: #fff; }
+caption { text-align: left; font-weight: 600; padding: .25rem 0; }
+th, td { border: 1px solid var(--line); padding: .35rem .5rem; text-align: left; vertical-align: top; }
+td.num { font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); margin: .25rem 0 .5rem; }
+code { font-size: .85rem; word-break: break-all; }
+footer { padding-bottom: 2rem; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the institutions</a>
+<header>
+  <h1>LiquiLens evidence demo</h1>
+  <p>Three Indian lenders as read from public LiquiLens records. Every figure shows its as-of date and source, and every gap is listed rather than filled.</p>
+</header>
+<div id="banner" class="banner" role="status" aria-live="polite">Loading the demo data.</div>
+<main id="main" tabindex="-1">
+  <p id="meta" class="meta"></p>
+  <div id="institutions"></div>
+  <noscript><p>This page needs JavaScript to read its data file. The data itself is in <a href="sample.json">sample.json</a>.</p></noscript>
+</main>
+<footer>
+  <p id="disclaimer"></p>
+  <p>Data source: the public LiquiLens API at api.liquilens.in. This page loads no third-party scripts and sends no keys.</p>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var SCHEMA = "financial-evidence.demo-page.v1";
+  var API = "https://api.liquilens.in";
+  var RECORD_PATH = "/api/experimental/v1/banking/institutions/";
+  var DISCLAIMER = "Human-review handoff of cited public evidence. It is not a score, a rating, a credit opinion, a supervisory finding, a deposit-safety attestation or investment advice. Every figure keeps its source and as-of date; missing evidence is listed as a gap and is never filled.";
+  var METRICS = [["gnpa_pct", "Gross NPA ratio"], ["nnpa_pct", "Net NPA ratio"], ["crar_pct", "Capital adequacy ratio (CRAR)"], ["casa_pct", "CASA ratio"]];
+  var BLOCKING = ["restricted", "derived_only", "denied"];
+  var SLUG = /^[a-z0-9][a-z0-9-]{1,99}$/;
+  var FILE = /^[a-z0-9][a-z0-9-]{0,60}\.json$/;
+  var PREFIX = /^\/[A-Za-z0-9_\/-]{0,80}$/;
+
+  function el(tag, text, cls) {
+    var node = document.createElement(tag);
+    if (text !== undefined && text !== null) { node.textContent = String(text); }
+    if (cls) { node.className = cls; }
+    return node;
+  }
+  function shown(value) { return value === null || value === undefined || value === "" ? "not reported" : String(value); }
+  function words(value) { return shown(value).replace(/_/g, " "); }
+  function meta(name) { var node = document.querySelector('meta[name="' + name + '"]'); return node ? node.getAttribute("content") || "" : ""; }
+  function banner(text, kind) { var node = document.getElementById("banner"); node.textContent = text; node.className = "banner" + (kind ? " " + kind : ""); }
+  function pageDoc(data) {
+    if (data && data.schema === SCHEMA) { return data; }
+    if (data && data.result && data.result.schema === SCHEMA) { return data.result; }
+    return null;
+  }
+  function firstHttps(values) {
+    var list = Array.isArray(values) ? values : [values];
+    for (var i = 0; i < list.length; i += 1) {
+      var value = list[i] && typeof list[i] === "object" ? list[i].url : list[i];
+      if (typeof value === "string" && value.indexOf("https://") === 0) { return value; }
+    }
+    return null;
+  }
+  function sourceCell(url) {
+    var cell = el("td");
+    if (typeof url !== "string" || url.indexOf("https://") !== 0) { cell.textContent = "not reported"; return cell; }
+    var host;
+    try { host = new URL(url).hostname; } catch (err) { cell.textContent = "not reported"; return cell; }
+    if (/\.invalid$/.test(host)) { cell.textContent = host + " (placeholder)"; return cell; }
+    var link = el("a", host);
+    link.href = url;
+    link.rel = "noopener noreferrer nofollow";
+    cell.appendChild(link);
+    return cell;
+  }
+  function metricValue(metric) {
+    if (typeof metric.value !== "number") { return "Not shown (" + words(metric.status) + ")"; }
+    return metric.value + (metric.unit === "percent" ? "%" : metric.unit ? " " + metric.unit : "");
+  }
+
+  function renderInstitution(item, index) {
+    var section = el("section", null, "institution");
+    var headingId = "inst-" + index;
+    section.setAttribute("aria-labelledby", headingId);
+    var heading = el("h2", shown(item.name || item.slug) + " (" + shown(item.slug) + ")");
+    heading.id = headingId;
+    section.appendChild(heading);
+
+    var coverage = el("dl", null, "coverage");
+    [["LiquiLens review packet", words(item.review_packet)], ["Institution monitor", words(item.monitor)], ["Period end", shown(item.period_end)]]
+      .forEach(function (pair) { coverage.appendChild(el("dt", pair[0])); coverage.appendChild(el("dd", pair[1])); });
+    section.appendChild(coverage);
+    if (item.review_packet_note) { section.appendChild(el("p", item.review_packet_note, "note")); }
+
+    var table = el("table");
+    table.appendChild(el("caption", "Headline ratios with as-of dates and sources"));
+    var head = el("thead");
+    var headRow = el("tr");
+    ["Metric", "Value", "Status", "As of", "Source"].forEach(function (name) { var th = el("th", name); th.scope = "col"; headRow.appendChild(th); });
+    head.appendChild(headRow);
+    table.appendChild(head);
+    var body = el("tbody");
+    (item.metrics || []).forEach(function (metric) {
+      var row = el("tr");
+      var label = el("th", shown(metric.label || metric.metric));
+      label.scope = "row";
+      row.appendChild(label);
+      row.appendChild(el("td", metricValue(metric), "num"));
+      row.appendChild(el("td", words(metric.status)));
+      row.appendChild(el("td", shown(metric.as_of)));
+      row.appendChild(sourceCell(metric.source));
+      body.appendChild(row);
+    });
+    table.appendChild(body);
+    section.appendChild(table);
+
+    var count = typeof item.gap_count === "number" ? item.gap_count : (item.gaps || []).length;
+    section.appendChild(el("h3", count + (count === 1 ? " gap" : " gaps") + " listed"));
+    var gaps = el("ul");
+    (item.gaps || []).forEach(function (gap) { gaps.appendChild(el("li", gap)); });
+    var listed = (item.gaps || []).length;
+    if (count > listed) { gaps.appendChild(el("li", "and " + (count - listed) + " more in the full review packet")); }
+    section.appendChild(gaps);
+
+    var details = el("details");
+    details.appendChild(el("summary", "Receipts (" + (item.receipts || []).length + ")"));
+    var receipts = el("ul");
+    (item.receipts || []).forEach(function (receipt) {
+      var line = el("li", shown(receipt.url) + " read at " + shown(receipt.retrieved_utc) + ", SHA-256 ");
+      line.appendChild(el("code", shown(receipt.sha256)));
+      receipts.appendChild(line);
+    });
+    details.appendChild(receipts);
+    section.appendChild(details);
+    return section;
+  }
+
+  function render(doc, mode) {
+    var root = document.getElementById("institutions");
+    root.textContent = "";
+    if (!doc || !Array.isArray(doc.institutions)) { banner("The data file is not a LiquiLens demo feed.", "error"); return; }
+    if (doc.sample) { banner(doc.banner || "Sample, not live.", "sample"); }
+    else if (mode === "live") { banner("Live read through the site's proxy. Figures are as published by LiquiLens on their as-of dates."); }
+    else { banner("Saved run output generated " + shown(doc.generated_utc) + "."); }
+    document.getElementById("meta").textContent = "Generated (UTC): " + shown(doc.generated_utc) + ". " + doc.institutions.length + " institutions.";
+    document.getElementById("disclaimer").textContent = doc.disclaimer || DISCLAIMER;
+    doc.institutions.forEach(function (item, index) { root.appendChild(renderInstitution(item, index)); });
+  }
+
+  function load(path) {
+    return fetch(path, { credentials: "same-origin", headers: { Accept: "application/json" } }).then(function (response) {
+      if (!response.ok) { throw new Error("HTTP " + response.status); }
+      return response.json();
+    });
+  }
+  function hex(buffer) {
+    if (!(window.crypto && window.crypto.subtle)) { return Promise.resolve(null); }
+    return window.crypto.subtle.digest("SHA-256", buffer).then(function (hash) {
+      return Array.prototype.map.call(new Uint8Array(hash), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    });
+  }
+  function liveItem(read) {
+    var record = read.record || {};
+    var blocked = BLOCKING.indexOf(String(record.rights_status || "").toLowerCase()) >= 0 || record.publication_allowed === false;
+    var gaps = [];
+    if (read.error) { gaps.push("institution_record: unavailable. " + read.error + "."); }
+    var metrics = read.error ? [] : METRICS.map(function (pair) {
+      var item = record.metrics && record.metrics[pair[0]];
+      if (!item || typeof item !== "object") { gaps.push("metric / " + pair[0] + ": absent_from_record."); return { metric: pair[0], label: pair[1], value: null, unit: null, status: "absent_from_record", as_of: null, source: null }; }
+      var observed = item.status === "observed" && typeof item.value === "number" && isFinite(item.value) && !blocked;
+      if (!observed) { gaps.push("metric / " + pair[0] + ": " + (item.status || "not_reported") + "."); }
+      return { metric: pair[0], label: pair[1], value: observed ? item.value : null, unit: item.unit || null, status: item.status || "not_reported",
+        as_of: item.as_of || record.period_end || null, source: firstHttps(item.source_url) || firstHttps(record.sources) };
+    });
+    gaps.push("review_packet: not read in live mode. Run the demo job for the packet status.");
+    return { slug: read.slug, name: record.name || null, period_end: record.period_end || null, review_packet: "not_read", review_packet_note: null,
+      monitor: "not_read", metrics: metrics, gap_count: gaps.length, gaps: gaps.slice(0, 3),
+      receipts: read.sha256 ? [{ url: API + RECORD_PATH + read.slug, sha256: read.sha256, retrieved_utc: read.retrieved }] : [] };
+  }
+  function live(prefix, slugs) {
+    return Promise.all(slugs.map(function (slug) {
+      return fetch(prefix + RECORD_PATH + slug, { headers: { Accept: "application/json" } }).then(function (response) {
+        if (!response.ok) { return { slug: slug, error: "HTTP " + response.status }; }
+        return response.arrayBuffer().then(function (buffer) {
+          return hex(buffer).then(function (sha) {
+            return { slug: slug, record: JSON.parse(new TextDecoder().decode(buffer)), sha256: sha, retrieved: new Date().toISOString() };
+          });
+        });
+      }).catch(function (err) { return { slug: slug, error: err.name || "Error" }; });
+    })).then(function (reads) {
+      if (reads.every(function (read) { return read.error; })) { throw new Error("no live reads"); }
+      return { schema: SCHEMA, generated_utc: new Date().toISOString(), sample: false, banner: null, disclaimer: DISCLAIMER, api_base: API, institutions: reads.map(liveItem) };
+    });
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var file = params.get("data");
+  if (!file || !FILE.test(file)) { file = "sample.json"; }
+  var prefix = meta("liquilens-proxy");
+  var slugs = meta("liquilens-slugs").split(",").map(function (s) { return s.trim(); }).filter(function (s) { return SLUG.test(s); }).slice(0, 10);
+  if (prefix && PREFIX.test(prefix) && slugs.length && params.get("live") !== "0") {
+    live(prefix.replace(/\/$/, ""), slugs).then(function (doc) { render(doc, "live"); }).catch(function () {
+      load("sample.json").then(function (data) { render(pageDoc(data), "file"); banner("The live read failed, so this shows the sample. Sample, not live.", "sample"); })
+        .catch(function () { banner("Neither the live read nor the sample file could be loaded.", "error"); });
+    });
+  } else {
+    load(file).then(function (data) { render(pageDoc(data), "file"); }).catch(function (err) { banner("Could not load " + file + " (" + err.message + ").", "error"); });
+  }
+}());
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "liquilens-demo-proxy",
+  "private": true,
+  "type": "module",
+  "description": "Read-only cached proxy for the LiquiLens demo page. Not published."
+}

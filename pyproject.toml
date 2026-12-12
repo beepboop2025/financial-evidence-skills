@@ -45,6 +45,11 @@ dependencies = []
 openbb = ["openbb-core>=1.6.13,<3", "pandas>=1.5.3,<4"]
 # Sandboxed research jobs (python -m financial_evidence.e2b). Needs E2B_API_KEY at run time.
 e2b = ["e2b-code-interpreter>=2.0,<3"]
+# Optional integrations (python -m financial_evidence.integrations), each off until its env vars are set.
+# The archive also works without boto3 (stdlib SigV4 client). Search (Algolia) and usage events
+# (PostHog) use plain HTTPS and need no extra.
+archive = ["boto3>=1.34,<2"]
+parquet = ["pyarrow>=15,<30"]
 workspace = [
   "fastapi>=0.115,<1",
   # FastAPI's native request logger uses the pre-1.46 calling convention.

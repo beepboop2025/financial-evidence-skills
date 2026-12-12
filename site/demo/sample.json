@@ -1,0 +1,195 @@
+{
+  "api_base": "https://api.liquilens.in",
+  "banner": "Sample, not live. Placeholder institutions and values for page layout only; they are not any institution's figures.",
+  "disclaimer": "Human-review handoff of cited public evidence. It is not a score, a rating, a credit opinion, a supervisory finding, a deposit-safety attestation or investment advice. Every figure keeps its source and as-of date; missing evidence is listed as a gap and is never filled.",
+  "generated_utc": "2026-12-12T00:00:00+00:00",
+  "institutions": [
+    {
+      "gap_count": 1,
+      "gaps": [
+        "supervisory: not_in_reads. No enforcement or supervisory notes appear in these reads. Absence here is not evidence that none exist; check the RBI supervisory record separately."
+      ],
+      "metrics": [
+        {
+          "as_of": "2026-09-30",
+          "label": "Gross NPA ratio",
+          "metric": "gnpa_pct",
+          "source": "https://example.invalid/placeholder/filing-a.pdf",
+          "status": "observed",
+          "unit": "percent",
+          "value": 1.11
+        },
+        {
+          "as_of": "2026-09-30",
+          "label": "Net NPA ratio",
+          "metric": "nnpa_pct",
+          "source": "https://example.invalid/placeholder/filing-a.pdf",
+          "status": "observed",
+          "unit": "percent",
+          "value": 0.22
+        },
+        {
+          "as_of": "2026-09-30",
+          "label": "Capital adequacy ratio (CRAR)",
+          "metric": "crar_pct",
+          "source": "https://example.invalid/placeholder/filing-a.pdf",
+          "status": "observed",
+          "unit": "percent",
+          "value": 22.22
+        },
+        {
+          "as_of": "2026-09-30",
+          "label": "CASA ratio",
+          "metric": "casa_pct",
+          "source": "https://example.invalid/placeholder/filing-a.pdf",
+          "status": "observed",
+          "unit": "percent",
+          "value": 33.33
+        }
+      ],
+      "monitor": "tracked",
+      "name": "Sample Institution A (placeholder)",
+      "period_end": "2026-09-30",
+      "receipts": [
+        {
+          "retrieved_utc": "2026-12-12T00:00:00+00:00",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "url": "https://example.invalid/placeholder/record-a.json"
+        },
+        {
+          "retrieved_utc": "2026-12-12T00:00:00+00:00",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "url": "https://example.invalid/placeholder/packet-a.json"
+        }
+      ],
+      "review_packet": "covered",
+      "review_packet_note": null,
+      "slug": "sample-institution-a"
+    },
+    {
+      "gap_count": 4,
+      "gaps": [
+        "metric / crar_pct: not_disclosed. Metric status is not_disclosed; no value is shown.",
+        "review_packet: not_covered. LiquiLens serves review packets only for names with a fresh vetted Failure Radar dossier. This packet is built from the institution record, the monitor and the board instead.",
+        "capital / cet1_pct: unavailable. Placeholder gap for layout."
+      ],
+      "metrics": [
+        {
+          "as_of": "2026-09-30",
+          "label": "Gross NPA ratio",
+          "metric": "gnpa_pct",
+          "source": "https://example.invalid/placeholder/filing-b.pdf",
+          "status": "observed",
+          "unit": "percent",
+          "value": 4.44
+        },
+        {
+          "as_of": "2026-09-30",
+          "label": "Net NPA ratio",
+          "metric": "nnpa_pct",
+          "source": "https://example.invalid/placeholder/filing-b.pdf",
+          "status": "observed",
+          "unit": "percent",
+          "value": 1.11
+        },
+        {
+          "as_of": "2026-09-30",
+          "label": "Capital adequacy ratio (CRAR)",
+          "metric": "crar_pct",
+          "source": "https://example.invalid/placeholder/filing-b.pdf",
+          "status": "not_disclosed",
+          "unit": "percent",
+          "value": null
+        },
+        {
+          "as_of": null,
+          "label": "CASA ratio",
+          "metric": "casa_pct",
+          "source": null,
+          "status": "absent_from_record",
+          "unit": null,
+          "value": null
+        }
+      ],
+      "monitor": "tracked",
+      "name": "Sample Institution B (placeholder)",
+      "period_end": "2026-09-30",
+      "receipts": [
+        {
+          "retrieved_utc": "2026-12-12T00:00:00+00:00",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "url": "https://example.invalid/placeholder/record-b.json"
+        },
+        {
+          "retrieved_utc": "2026-12-12T00:00:00+00:00",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "url": "https://example.invalid/placeholder/packet-b.json"
+        }
+      ],
+      "review_packet": "not_covered",
+      "review_packet_note": "LiquiLens serves review packets only for names with a fresh vetted Failure Radar dossier. This packet is built from the institution record, the monitor and the board instead.",
+      "slug": "sample-institution-b"
+    },
+    {
+      "gap_count": 4,
+      "gaps": [
+        "institution_record: unavailable. The institution record could not be read (HTTPError 404).",
+        "review_packet: not_covered. LiquiLens serves review packets only for names with a fresh vetted Failure Radar dossier. This packet is built from the institution record, the monitor and the board instead.",
+        "monitor: not_covered. The monitor lists this slug as not covered."
+      ],
+      "metrics": [
+        {
+          "as_of": null,
+          "label": "Gross NPA ratio",
+          "metric": "gnpa_pct",
+          "source": null,
+          "status": "absent_from_record",
+          "unit": null,
+          "value": null
+        },
+        {
+          "as_of": null,
+          "label": "Net NPA ratio",
+          "metric": "nnpa_pct",
+          "source": null,
+          "status": "absent_from_record",
+          "unit": null,
+          "value": null
+        },
+        {
+          "as_of": null,
+          "label": "Capital adequacy ratio (CRAR)",
+          "metric": "crar_pct",
+          "source": null,
+          "status": "absent_from_record",
+          "unit": null,
+          "value": null
+        },
+        {
+          "as_of": null,
+          "label": "CASA ratio",
+          "metric": "casa_pct",
+          "source": null,
+          "status": "absent_from_record",
+          "unit": null,
+          "value": null
+        }
+      ],
+      "monitor": "not_covered",
+      "name": null,
+      "period_end": null,
+      "receipts": [
+        {
+          "retrieved_utc": "2026-12-12T00:00:00+00:00",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "url": "https://example.invalid/placeholder/packet-c.json"
+        }
+      ],
+      "review_packet": "not_covered",
+      "review_packet_note": "LiquiLens serves review packets only for names with a fresh vetted Failure Radar dossier. This packet is built from the institution record, the monitor and the board instead.",
+      "slug": "sample-institution-c"
+    }
+  ],
+  "sample": true,
+  "schema": "financial-evidence.demo-page.v1"
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "financial-evidence.issuer-filings-manifest.v1",
+  "purpose": "Debt-listed NBFCs whose key ratios LiquiLens should read from the issuer's own results filings (key ratios disclosed with results under SEBI LODR Regulation 52(4)).",
+  "source_rule": "source_url stays null with status needs_source until the owner or a reviewer supplies the exact filing URL. Identifiers are filled only where the owner supplied them; nothing here is filled from memory.",
+  "metrics": ["crar_pct", "gnpa_pct", "nnpa_pct", "gross_stage3_pct", "net_stage3_pct", "lcr_pct", "pcr_pct"],
+  "issuers": [
+    {
+      "slug": "hdb-financial-services",
+      "name": "HDB Financial Services Limited",
+      "ontology_id": "inst:in/rbi/hdb-financial-services-limited",
+      "cin": "U65993GJ2007PLC051028",
+      "lei": "335800WLGF5TDN2DEO63",
+      "statement_scope": "standalone",
+      "scope_basis": "default choice; a reviewer confirms the scope against the filing",
+      "liquilens_coverage": "rbi_nbfc_register_only",
+      "need": "first ratio figures from the issuer's own filing",
+      "source_url": null,
+      "period_end": null,
+      "status": "needs_source"
+    },
+    {
+      "slug": "sbfc-finance",
+      "name": "SBFC Finance Limited",
+      "ontology_id": null,
+      "cin": null,
+      "lei": null,
+      "statement_scope": "consolidated",
+      "scope_basis": "owner request: refresh consolidated figures",
+      "liquilens_coverage": "needs_refresh",
+      "need": "refresh consolidated ratio figures",
+      "source_url": null,
+      "period_end": null,
+      "status": "needs_source"
+    },
+    {
+      "slug": "northern-arc-capital",
+      "name": "Northern Arc Capital Limited",
+      "ontology_id": null,
+      "cin": null,
+      "lei": null,
+      "statement_scope": "consolidated",
+      "scope_basis": "owner request: refresh consolidated figures",
+      "liquilens_coverage": "needs_refresh",
+      "need": "refresh consolidated ratio figures",
+      "source_url": null,
+      "period_end": null,
+      "status": "needs_source"
+    }
+  ]
+}

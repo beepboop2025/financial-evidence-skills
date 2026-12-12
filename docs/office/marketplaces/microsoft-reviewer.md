@@ -12,7 +12,7 @@ privacy at `https://liquilens.in/office/excel/privacy/` and terms at
 `docs/office/excel` and `docs/office/office-core.js` before beginning host
 acceptance. No account, sign in, API key, licence key or test credential is
 needed; the reviewer needs network access to liquilens.in, agents.seiche.info
-and appsforoffice.microsoft.com. Use
+and officeapis.public.onecdn.static.microsoft (Microsoft's hosted Office.js). Use
 [Microsoft's supported sideload procedure](https://learn.microsoft.com/en-us/office/dev/add-ins/testing/sideload-office-add-ins-for-testing)
 for the host under review. A tenant policy can prevent sideloading; that outcome
 is an access gate, not a passed or failed runtime test.
@@ -59,6 +59,12 @@ because inserting the review sets column widths and row heights, which are
 ExcelApi 1.2 members. The pane's runtime check now asks for the same set, so
 insertion stays disabled on any host without it. Nothing else changed in the
 manifest. Its native runs are still to be recorded.
+
+The task pane now loads Office.js from
+`https://officeapis.public.onecdn.static.microsoft/1/office.js`, the hosted
+location Microsoft's certification report of 11 December 2026 asked for under
+policy 1120.1.1. The add-in has no function-file commands, no Microsoft Ajax
+dependency and no script-src policy, so nothing else needed to change for it.
 
 ## Data and permissions
 

@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OFFICE_CDN = "https://appsforoffice.microsoft.com/lib/1/hosted/office.js"
+OFFICE_CDN = "https://officeapis.public.onecdn.static.microsoft/1/office.js"
 API_BASE = "https://agents.seiche.info/v1/research/api/v1/"
 MOCK_HOST = r"""
 (() => {

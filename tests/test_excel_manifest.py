@@ -110,3 +110,19 @@ class RequirementSetTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HostedOfficeJsTests(unittest.TestCase):
+    CURRENT = "https://officeapis.public.onecdn.static.microsoft/1/office.js"
+    LEGACY = "appsforoffice.microsoft.com"
+
+    def test_task_pane_loads_the_current_microsoft_hosted_office_js(self):
+        page = (ROOT / "docs/office/excel/taskpane.html").read_text()
+        self.assertIn(f'<script src="{self.CURRENT}"></script>', page)
+        self.assertNotIn(self.LEGACY, page)
+
+    def test_no_shipped_or_test_file_points_at_the_legacy_endpoint(self):
+        for path in ["docs/office/excel/taskpane.html", "docs/office/excel/taskpane.js",
+                     "docs/office/excel/insert.js", "scripts/verify_excel_taskpane.py",
+                     "docs/office/marketplaces/microsoft-reviewer.md"]:
+            self.assertNotIn(self.LEGACY, (ROOT / path).read_text(), path)

@@ -42,3 +42,10 @@ python3 -I integrations/e2b/tests/test_liquilens_e2b.py
 ```
 
 The tests use a fake sandbox and need neither an E2B key nor network access.
+
+## More sandbox jobs
+
+This script stays a single-file integration. The `financial_evidence.e2b`
+package runs the same bank review and further jobs (double-read checks,
+issuer filing reads, review packets, census audits) with one runner, a job
+registry and a declared-host allowlist. See [docs/e2b](../../docs/e2b/README.md).

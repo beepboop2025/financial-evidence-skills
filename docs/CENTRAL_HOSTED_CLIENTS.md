@@ -85,8 +85,11 @@ The [current hosted NoiseFloor kit](api/noisefloor-hosted/) uses
 `https://agents.seiche.info/v1/noisefloor` for capabilities, schema and the four
 reviewed research POST operations. Input is explicitly selected by the caller.
 Operation demand excludes request bodies, arbitrary selector text and credentials.
-The [verified 0.4.0 archive](api/noisefloor/) retains its original bytes and
-local implementation; it is not silently relabeled as a current hosted release.
+The [verified 0.4.0 archive](api/noisefloor/) retains its local implementation;
+it is not silently relabeled as a current hosted release. On 13 December 2026
+both kits replaced their six synthetic product panels with one published panel
+of US dollar overnight reference rates (Source: Federal Reserve Bank of New
+York, read through Seiche); the archive's manifest lists the current hashes.
 
 See [the migration guide](HOSTED_MIGRATION.md) to review an older JSON config
 before replacing connections. Published old packages do not update themselves.

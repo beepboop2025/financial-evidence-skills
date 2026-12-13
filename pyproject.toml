@@ -43,6 +43,8 @@ dependencies = []
 
 [project.optional-dependencies]
 openbb = ["openbb-core>=1.6.13,<3", "pandas>=1.5.3,<4"]
+# Sandboxed research jobs (python -m financial_evidence.e2b). Needs E2B_API_KEY at run time.
+e2b = ["e2b-code-interpreter>=2.0,<3"]
 workspace = [
   "fastapi>=0.115,<1",
   # FastAPI's native request logger uses the pre-1.46 calling convention.

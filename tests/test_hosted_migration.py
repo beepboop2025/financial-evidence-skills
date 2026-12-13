@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import unittest
 from urllib.error import HTTPError
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,8 +46,10 @@ class HostedMigrationTests(unittest.TestCase):
         self.assertEqual(report["unmapped_urls"], 2)
 
     def test_generated_kit_matches_and_archive_hashes_remain_true(self):
-        for name, body in builder.assets().items():
+        assets = builder.assets()
+        for name, body in assets.items():
             self.assertEqual((builder.OUT / name).read_bytes(), body, name)
+        self.assertEqual(sorted(path.name for path in builder.OUT.iterdir()), sorted(assets))
         manifest = json.loads((builder.OUT / "manifest.json").read_text())
         for name, digest in manifest["files"].items():
             self.assertEqual(hashlib.sha256((builder.OUT / name).read_bytes()).hexdigest(), digest)
@@ -59,6 +62,31 @@ class HostedMigrationTests(unittest.TestCase):
             self.assertIn({"key": "X-Financial-Evidence-Traffic-Class", "value": "synthetic"}, item["request"]["header"])
         for name in ("noisefloor.http", "spectral.bru", "dyson.bru"):
             self.assertIn("X-Financial-Evidence-Traffic-Class: synthetic", (builder.OUT / name).read_text())
+
+    def test_archive_kit_ships_one_published_panel_with_a_matching_zip(self):
+        kit = builder.ARCHIVE
+        panel = (kit / "us-dollar-overnight-rates.json").read_text()
+        request = json.loads(panel)
+        self.assertEqual(set(request), {"as_of", "series", "policy"})
+        for item in request["series"]:
+            self.assertEqual(item["source"]["id"], "seiche:" + item["id"])
+        manifest = json.loads((kit / "manifest.json").read_text())
+        self.assertEqual(manifest["example_data"], {"dyson.json": "synthetic_reference",
+                                                    "us-dollar-overnight-rates.json": "published_observations"})
+        self.assertEqual(sorted(path.name for path in kit.iterdir()),
+                         sorted([*manifest["files"], "manifest.json", "noisefloor-api-kit.zip"]))
+        with ZipFile(kit / "noisefloor-api-kit.zip") as archive:
+            self.assertEqual(sorted(archive.namelist()), sorted([*manifest["files"], "manifest.json"]))
+            for name in archive.namelist():
+                self.assertEqual(archive.read(name), (kit / name).read_bytes(), name)
+        collection = json.loads((kit / "noisefloor.postman_collection.json").read_text())
+        self.assertEqual(collection["item"][0]["request"]["body"]["raw"] + "\n", panel)
+        for name in ("noisefloor.http", "spectral.bru"):
+            self.assertIn(panel, (kit / name).read_text())
+        self.assertEqual((builder.OUT / "us-dollar-overnight-rates.json").read_text(), panel)
+        for path in [*kit.iterdir(), *builder.OUT.iterdir()]:
+            if path.suffix in {".json", ".http", ".bru"}:
+                self.assertNotIn('"synthetic:', path.read_text(), path.name)
 
     def test_distribution_config_contains_fourteen_products_and_public_community(self):
         config = json.loads((ROOT / "docs/distribution/agent-mcp-config.json").read_text())["mcpServers"]

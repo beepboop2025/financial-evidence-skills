@@ -144,7 +144,7 @@ Packet `status` equals `transport_status` and describes retrieval only. Every pa
 ## Optional correlation research
 
 - Hosted NoiseFloor 0.4.3: https://agents.seiche.info/products/noisefloor/mcp (10 tools with typed output contracts, including spectral_assessment and dyson_reference).
-- Workbench: https://liquilens.in/agents/correlation/ (caller-supplied observations or a dated public panel of US dollar overnight reference rates; Source: Federal Reserve Bank of New York).
+- Workbench: https://liquilens.in/agents/correlation/ (caller-supplied observations, or a public panel of US dollar overnight reference rates read live through Seiche, with a dated copy if the live read fails; Source: Federal Reserve Bank of New York).
 - Example panel in both client kits: us-dollar-overnight-rates.json, the SOFR, TGCR, BGCR, EFFR and OBFR medians (Source: Federal Reserve Bank of New York), read through Seiche on 2026-12-13, observations 2026-05-26 to 2026-12-10. The Dyson request stays synthetic.
 - Local Financial Evidence adapter: https://beepboop2025.github.io/financial-evidence-skills/agents/spectral_review.py
 - Current hosted API client kit: https://beepboop2025.github.io/financial-evidence-skills/api/noisefloor-hosted/

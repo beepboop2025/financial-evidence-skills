@@ -164,6 +164,24 @@ class JobRegistryTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {}, clear=True):
             self.assertEqual(cli.main(["run", "bank_review", "--param", "slugs=au-sfb"]), 2)
 
+    def test_installed_packages_add_jobs_through_the_entry_point_group(self):
+        loaded = []
+
+        class FakeEntry:
+            def load(self):
+                loaded.append(True)
+
+        def fake_entry_points(group):
+            self.assertEqual(group, jobs.JOB_ENTRY_POINT_GROUP)
+            return [FakeEntry()]
+
+        with mock.patch.object(jobs, "_EXTENSIONS_LOADED", False), \
+                mock.patch("importlib.metadata.entry_points", fake_entry_points):
+            names = [item["name"] for item in jobs.list_jobs()]
+            jobs.list_jobs()  # a second read does not import the modules again
+        self.assertEqual(loaded, [True])
+        self.assertIn("bank_review", names)
+
 
 if __name__ == "__main__":
     unittest.main()

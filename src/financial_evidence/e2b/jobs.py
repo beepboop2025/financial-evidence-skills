@@ -4,6 +4,10 @@ Each job builder validates its parameters before any code exists, so a bad
 slug or URL is refused on the caller's machine and never reaches a sandbox.
 Other modules add jobs with ``@register``; ``build(name, **params)`` returns a
 ``SandboxJob`` ready for ``run_job`` or ``run_local``.
+
+An installed package can add its own jobs by declaring a module in the
+``financial_evidence.e2b_jobs`` entry-point group; that module is imported the
+first time the registry is read and registers its jobs with ``@register``.
 """
 
 from __future__ import annotations
@@ -40,7 +44,7 @@ def register(name: str, description: str, params: dict[str, str]):
 
 
 def get(name: str) -> JobSpec:
-    _load_builtin_jobs()
+    _load_job_extensions()
     try:
         return REGISTRY[name]
     except KeyError:
@@ -48,7 +52,7 @@ def get(name: str) -> JobSpec:
 
 
 def list_jobs() -> list[dict[str, Any]]:
-    _load_builtin_jobs()
+    _load_job_extensions()
     return [{"name": spec.name, "description": spec.description, "params": spec.params}
             for spec in sorted(REGISTRY.values(), key=lambda item: item.name)]
 
@@ -76,23 +80,20 @@ def clean_slugs(values, *, limit: int = 25) -> list[str]:
     return cleaned
 
 
-_BUILTINS_LOADED = False
+JOB_ENTRY_POINT_GROUP = "financial_evidence.e2b_jobs"
+_EXTENSIONS_LOADED = False
 
 
-def _load_builtin_jobs():
-    """Import modules that register jobs. Optional modules may be absent."""
-    global _BUILTINS_LOADED
-    if _BUILTINS_LOADED:
+def _load_job_extensions():
+    """Import job modules that installed packages declare in JOB_ENTRY_POINT_GROUP."""
+    global _EXTENSIONS_LOADED
+    if _EXTENSIONS_LOADED:
         return
-    _BUILTINS_LOADED = True
-    import importlib
+    _EXTENSIONS_LOADED = True
+    from importlib.metadata import entry_points
 
-    for module in ("doubleread", "issuer_filings", "review_packet", "census", "demo"):
-        try:
-            importlib.import_module(f"{__package__}.{module}")
-        except ModuleNotFoundError as exc:
-            if exc.name != f"{__package__}.{module}":
-                raise
+    for entry in entry_points(group=JOB_ENTRY_POINT_GROUP):
+        entry.load()
 
 
 BANK_REVIEW = r'''

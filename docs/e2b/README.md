@@ -2,9 +2,9 @@
 
 [![Sandboxes by E2B](https://img.shields.io/badge/sandboxes%20by-E2B-ff8800)](https://e2b.dev)
 
-Every LiquiLens job that reads filings, re-reads figures or refreshes a record
-can run in a fresh [E2B](https://e2b.dev) sandbox. One sandbox per run, killed
-on every path, outbound traffic limited to the hosts the job declares.
+A LiquiLens research job can run in a fresh [E2B](https://e2b.dev) sandbox.
+One sandbox per run, killed on every path, outbound traffic limited to the
+hosts the job declares. The package ships one job, `bank_review`.
 
 ```sh
 pip install "financial-evidence[e2b]"
@@ -45,6 +45,20 @@ did not declare and returns a SHA-256 receipt of the bytes it read.
 - Packages installed in the sandbox must be exact pins (`name==1.2.3`).
 - A job that ends without its result line is an error, never an empty answer.
 - The E2B key is read from `E2B_API_KEY` only and never reaches the job's code.
+
+## Adding jobs
+
+An installed package adds jobs by declaring a module in the
+`financial_evidence.e2b_jobs` entry-point group, for example in its
+`pyproject.toml`:
+
+```toml
+[project.entry-points."financial_evidence.e2b_jobs"]
+my_jobs = "my_package.e2b_jobs"
+```
+
+That module registers each job with `financial_evidence.e2b.register` and is
+imported the first time the job list is read.
 
 ## Status
 

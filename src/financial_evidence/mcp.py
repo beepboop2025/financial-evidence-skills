@@ -13,6 +13,16 @@ from .onboarding import starter_catalog, task_prompt
 
 LEGACY_PROTOCOL = "2025-11-25"
 MODERN_PROTOCOL = "2026-07-28"
+# Every dated revision this dependency-free server speaks. initialize echoes the client's
+# version when it is listed here, so clients and inspectors pinned to an older SDK (which
+# abort when the server answers with a revision they do not know) still connect.
+SUPPORTED_PROTOCOLS = (
+    MODERN_PROTOCOL,
+    LEGACY_PROTOCOL,
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05",
+)
 SERVER_INFO = {"name": "financial-evidence", "version": __version__}
 READ_ONLY_TOOL_ANNOTATIONS = {
     "readOnlyHint": True,
@@ -185,7 +195,7 @@ def dispatch(message: dict[str, Any]) -> dict[str, Any] | None:
             result = {
                 "protocolVersion": (
                     requested
-                    if requested in {LEGACY_PROTOCOL, MODERN_PROTOCOL}
+                    if requested in SUPPORTED_PROTOCOLS
                     else LEGACY_PROTOCOL
                 ),
                 "capabilities": {"tools": {"listChanged": False}, "resources": {}, "prompts": {}},

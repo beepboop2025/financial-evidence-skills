@@ -307,6 +307,28 @@ class McpTests(unittest.TestCase):
         )
         self.assertIn("2026-07-28", discovered["result"]["supportedVersions"])
 
+    def test_initialize_echoes_older_supported_protocols(self):
+        for version in ("2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"):
+            initialized = mcp.dispatch(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {"protocolVersion": version},
+                }
+            )
+            self.assertEqual(initialized["result"]["protocolVersion"], version)
+            self.assertEqual(initialized["result"]["serverInfo"]["name"], "financial-evidence")
+        unknown = mcp.dispatch(
+            {
+                "jsonrpc": "2.0",
+                "id": 2,
+                "method": "initialize",
+                "params": {"protocolVersion": "1999-01-01"},
+            }
+        )
+        self.assertEqual(unknown["result"]["protocolVersion"], "2025-11-25")
+
     def test_tools_are_deterministic_and_read_only(self):
         response = mcp.dispatch(
             {"jsonrpc": "2.0", "id": 3, "method": "tools/list", "params": {}}

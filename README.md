@@ -1,5 +1,7 @@
 # Financial Evidence Agent Skills
 
+[![Sponsored by E2B for Startups](https://img.shields.io/badge/SPONSORED%20BY-E2B%20FOR%20STARTUPS-ff8800?style=for-the-badge)](https://e2b.dev/startups)
+
 **Individual product plugins:** [install from the Liquidity Lab catalog](https://beepboop2025.github.io/financial-evidence-skills/plugins/)
 in Claude Code, Codex or GitHub Copilot CLI. The catalog contains Financial
 Evidence, Market Brief and thirteen product plugins, with Gemini downloads and

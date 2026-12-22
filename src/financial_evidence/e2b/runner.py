@@ -28,6 +28,7 @@ import shlex
 import subprocess
 import sys
 import tempfile
+import time
 from typing import Any, Callable, Mapping
 
 SCHEMA = "financial-evidence.e2b-run.v1"
@@ -45,6 +46,19 @@ LIMITATIONS = (
     "Missing evidence stays missing; nothing is filled from memory."
 )
 
+# Listed rates and default size, https://docs.e2b.dev/faq/calculate-sandbox-price, read 22 Dec 2026.
+VCPU_USD_PER_SECOND = 0.000014
+GIB_USD_PER_SECOND = 0.0000045
+DEFAULT_CPUS = 2
+DEFAULT_MEMORY_MB = 2048
+STARTUP_ALLOWANCE = 60  # default_factory gives a sandbox this much longer than its job
+
+
+def estimate_usd(seconds: float, *, cpus: int = DEFAULT_CPUS, memory_mb: int = DEFAULT_MEMORY_MB) -> float:
+    """Sandbox cost at the listed rates. The E2B console has the billed amount."""
+    return seconds * (cpus * VCPU_USD_PER_SECOND + memory_mb / 1024 * GIB_USD_PER_SECOND)
+
+
 # Prepended to every job. Jobs call fetch()/fetch_json() so each read is
 # checked against the declared hosts and carries a SHA-256 receipt.
 PRELUDE = r'''
@@ -52,7 +66,10 @@ import hashlib as _hashlib
 import json as _json
 from datetime import datetime as _dt, timezone as _tz
 from urllib.parse import urlsplit as _urlsplit
-from urllib.request import Request as _Request, urlopen as _urlopen
+from urllib.request import (
+    HTTPRedirectHandler as _Redirects, Request as _Request, build_opener as _build_opener,
+    install_opener as _install_opener, urlopen as _urlopen,
+)
 
 PARAMS = _json.loads(__PARAMS__)
 _HOSTS = frozenset(PARAMS.get("_hosts", ()))
@@ -63,11 +80,26 @@ def now_utc():
     return _dt.now(_tz.utc).isoformat()
 
 
-def fetch(url, accept="*/*", timeout=30, max_bytes=50_000_000):
-    """Read one public URL from a declared host. Returns (bytes, receipt)."""
+def _declared(url):
     parts = _urlsplit(url)
     if parts.scheme != "https" or (parts.hostname or "") not in _HOSTS:
         raise PermissionError(f"host not declared by this job: {parts.hostname}")
+
+
+class _DeclaredRedirects(_Redirects):
+    """A redirect is a new read: it must be https and on a declared host too."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        _declared(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_install_opener(_build_opener(_DeclaredRedirects))
+
+
+def fetch(url, accept="*/*", timeout=30, max_bytes=50_000_000):
+    """Read one public URL from a declared host. Returns (bytes, receipt)."""
+    _declared(url)
     request = _Request(url, headers={"Accept": accept, "User-Agent": "FinancialEvidence-E2B/1.0"})
     with _urlopen(request, timeout=timeout) as response:
         body = response.read(max_bytes + 1)
@@ -131,6 +163,11 @@ class SandboxJob:
         return hashlib.sha256(self.code.encode("utf-8")).hexdigest()
 
     @property
+    def worst_case_usd(self) -> float:
+        """What the sandbox costs if it runs to its time limit."""
+        return estimate_usd(self.timeout + STARTUP_ALLOWANCE)
+
+    @property
     def egress(self) -> list[str]:
         """Hosts the sandbox may reach: the job's own, plus PyPI when it installs packages."""
         return sorted(set(self.hosts) | (set(PACKAGE_HOSTS) if self.packages else set()))
@@ -164,15 +201,15 @@ def default_factory(job: SandboxJob):  # pragma: no cover - needs a live E2B acc
         from e2b_code_interpreter import Sandbox
     except ImportError as exc:
         raise SandboxError('install the E2B extra: pip install "financial-evidence[e2b]"') from exc
-    options = {"timeout": job.timeout + 60, "metadata": {"job": job.name, "code_sha256": job.code_sha256[:16]}}
+    options = {"timeout": job.timeout + STARTUP_ALLOWANCE, "metadata": {"job": job.name, "code_sha256": job.code_sha256[:16]}}
     if hasattr(Sandbox, "create"):  # e2b-code-interpreter 2.x
         network = {"allow_out": job.egress, "deny_out": ["0.0.0.0/0"]} if job.egress else {"deny_out": ["0.0.0.0/0"]}
         return Sandbox.create(network=network, **options)
     return Sandbox(timeout=options["timeout"], metadata=options["metadata"])
 
 
-def _envelope(job: SandboxJob, result: dict, executed_in: str, started: str, sandbox_id=None) -> dict:
-    return {
+def _envelope(job: SandboxJob, result: dict, executed_in: str, started: str, sandbox_id=None, seconds=None) -> dict:
+    envelope = {
         "schema": SCHEMA,
         "job": job.name,
         "code_sha256": job.code_sha256,
@@ -186,13 +223,17 @@ def _envelope(job: SandboxJob, result: dict, executed_in: str, started: str, san
         "result": result,
         "limitations": LIMITATIONS,
     }
+    if seconds is not None:
+        envelope["usage"] = {"seconds": round(seconds, 1), "estimated_usd": round(estimate_usd(seconds), 6),
+                             "assumes": f"{DEFAULT_CPUS} vCPU and {DEFAULT_MEMORY_MB} MiB at the listed rates"}
+    return envelope
 
 
 def run_job(job: SandboxJob, *, sandbox_factory: Callable[[SandboxJob], Any] | None = None) -> dict:
     """Run a job in a fresh E2B sandbox. The sandbox is killed on every path."""
     if sandbox_factory is None:
         require_key()
-    started = datetime.now(timezone.utc).isoformat()
+    started, clock = datetime.now(timezone.utc).isoformat(), time.monotonic()
     sandbox = (sandbox_factory or default_factory)(job)
     try:
         if job.packages:
@@ -200,17 +241,24 @@ def run_job(job: SandboxJob, *, sandbox_factory: Callable[[SandboxJob], Any] | N
             if commands is None:
                 raise SandboxError("this sandbox cannot install packages")
             command = "pip install --quiet --disable-pip-version-check " + " ".join(shlex.quote(p) for p in job.packages)
-            outcome = commands.run(command, timeout=min(job.timeout, 600))
+            try:
+                outcome = commands.run(command, timeout=min(job.timeout, 600))
+            except Exception as exc:  # the client raises on a non-zero exit instead of returning it
+                if not hasattr(exc, "exit_code"):
+                    raise
+                outcome = exc
             if getattr(outcome, "exit_code", 0) not in (0, None):
                 raise SandboxError(f"package install failed with exit code {outcome.exit_code}")
-        execution = sandbox.run_code(job.code)
+        # Without its own timeout the client stops any run after 300 seconds.
+        execution = sandbox.run_code(job.code, timeout=job.timeout)
         error = getattr(execution, "error", None)
         if error:
             raise SandboxError(f"sandbox run failed: {getattr(error, 'name', error)}")
         result = parse_result(stdout_text(execution))
     finally:
         sandbox.kill()
-    return _envelope(job, result, "e2b-sandbox", started, getattr(sandbox, "sandbox_id", None))
+    return _envelope(job, result, "e2b-sandbox", started, getattr(sandbox, "sandbox_id", None),
+                     time.monotonic() - clock)
 
 
 def run_local(job: SandboxJob, *, python: str | None = None) -> dict:

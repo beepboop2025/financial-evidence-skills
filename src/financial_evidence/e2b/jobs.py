@@ -90,6 +90,7 @@ def _load_job_extensions():
     if _EXTENSIONS_LOADED:
         return
     _EXTENSIONS_LOADED = True
+    from . import clean_install  # noqa: F401  registers its job; imported here because it imports this module
     from importlib.metadata import entry_points
 
     for entry in entry_points(group=JOB_ENTRY_POINT_GROUP):

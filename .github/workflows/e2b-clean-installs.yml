@@ -1,0 +1,71 @@
+name: Clean installs in E2B
+
+# Every Monday, install each published package in a fresh E2B sandbox and run its
+# first commands. A failed run is the alert: GitHub mails the owner. Until the
+# E2B_API_KEY secret exists, the scheduled run says so and stops.
+on:
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/financial_evidence/e2b/**'
+      - 'scripts/check_clean_installs.py'
+      - 'tests/test_e2b_*.py'
+      - '.github/workflows/e2b-clean-installs.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2b-clean-installs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rehearsal:
+    # Pull requests get no key: the same checks run on this disposable runner instead.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest tests.test_e2b_core tests.test_e2b_clean_install -v
+      - run: python3 scripts/check_clean_installs.py --local --summary "$GITHUB_STEP_SUMMARY"
+
+  sandbox:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      E2B_API_KEY: ${{ secrets.E2B_API_KEY }}
+    steps:
+      - name: Look for the key
+        id: key
+        run: |
+          if [ -n "$E2B_API_KEY" ]; then
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::E2B_API_KEY is not set, so nothing was checked."
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.key.outputs.ready == 'yes'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        if: steps.key.outputs.ready == 'yes'
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet e2b-code-interpreter==2.11.15
+        if: steps.key.outputs.ready == 'yes'
+      - name: Check every published package, for at most $0.25
+        if: steps.key.outputs.ready == 'yes'
+        run: python3 scripts/check_clean_installs.py --max-usd 0.25 --out clean-installs.json --summary "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always() && steps.key.outputs.ready == 'yes'
+        with:
+          name: clean-installs
+          path: clean-installs.json
+          retention-days: 90
+          if-no-files-found: ignore

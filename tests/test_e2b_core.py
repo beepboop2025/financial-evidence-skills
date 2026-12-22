@@ -28,12 +28,17 @@ class FakeExecution:
 
 
 class FakeCommands:
-    def __init__(self, exit_code=0):
+    def __init__(self, exit_code=0, raises=False):
         self.exit_code = exit_code
+        self.raises = raises
         self.ran = []
 
     def run(self, command, timeout=None):
         self.ran.append(command)
+        if self.raises:  # what the real client does on a non-zero exit
+            error = RuntimeError("Command exited")
+            error.exit_code = self.exit_code
+            raise error
         return type("Outcome", (), {"exit_code": self.exit_code})()
 
 
@@ -44,10 +49,11 @@ class FakeSandbox:
         self.execution = execution
         self.commands = commands
         self.code = None
+        self.timeout = None
         self.killed = False
 
-    def run_code(self, code):
-        self.code = code
+    def run_code(self, code, timeout=None):
+        self.code, self.timeout = code, timeout
         return self.execution
 
     def kill(self):
@@ -93,6 +99,22 @@ class RunnerTests(unittest.TestCase):
         self.assertIn("pdfplumber==0.11.4", commands.ran[0])
         self.assertIsNone(box.code)
 
+    def test_a_raised_install_failure_is_the_same_error(self):
+        box = FakeSandbox(FakeExecution([]), FakeCommands(exit_code=1, raises=True))
+        with self.assertRaises(e2b.SandboxError):
+            e2b.run_job(job(packages=("pdfplumber==0.11.4",)), sandbox_factory=lambda j: box)
+        self.assertTrue(box.killed)
+
+    def test_the_jobs_time_limit_reaches_the_execution(self):
+        box = FakeSandbox(FakeExecution([e2b.RESULT_MARKER + "{}"]))
+        envelope = e2b.run_job(job(timeout=1800), sandbox_factory=lambda j: box)
+        self.assertEqual(box.timeout, 1800)
+        self.assertGreaterEqual(envelope["usage"]["estimated_usd"], 0)
+
+    def test_the_listed_rate(self):
+        self.assertAlmostEqual(e2b.estimate_usd(3600), 0.1332)
+        self.assertAlmostEqual(job(timeout=300).worst_case_usd, e2b.estimate_usd(360))
+
     def test_sandbox_run_needs_a_key(self):
         with mock.patch.dict(os.environ, {}, clear=True):
             with self.assertRaises(e2b.SandboxError) as caught:
@@ -126,6 +148,20 @@ class LocalRunTests(unittest.TestCase):
         with self.assertRaises(e2b.SandboxError) as caught:
             e2b.run_local(bad)
         self.assertIn("PermissionError", str(caught.exception))
+
+    def test_a_redirect_must_stay_on_declared_hosts(self):
+        probe = job(body="""
+handler = _DeclaredRedirects()
+request = _Request("https://api.liquilens.in/a")
+refused = []
+for target in ("https://example.org/x", "http://api.liquilens.in/x"):
+    try:
+        handler.redirect_request(request, None, 302, "", {}, target)
+    except PermissionError:
+        refused.append(target)
+kept = handler.redirect_request(request, None, 302, "", {}, "https://api.liquilens.in/b").full_url
+emit({"refused": len(refused), "kept": kept})""")
+        self.assertEqual(e2b.run_local(probe)["result"], {"refused": 2, "kept": "https://api.liquilens.in/b"})
 
     def test_local_run_never_passes_the_key(self):
         probe = job(body="import os\nemit({'key': os.environ.get('E2B_API_KEY')})")

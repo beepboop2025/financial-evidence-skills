@@ -77,7 +77,7 @@ Python 0.1.17 bounds complete-event waits even when partial bytes or comment fra
 - Cursor: workspace `mcpServers` configuration and a base64-encoded install deeplink.
 - OpenBB: optional registered routes for Python, notebook, REST, and MCP surfaces.
 - DuckDB: six HTTP-backed SQL views.
-- Excel: Power Query function.
+- Excel: Power Query function, and a free add-in in the Microsoft Marketplace: https://marketplace.microsoft.com/en-us/product/WA200014101
 - FDC3: public Evidence Inspector and raw app-directory record at `https://beepboop2025.github.io/financial-evidence-skills/integrations/fdc3/appd-record.json` for self-hosted or enterprise environments.
 
 ## Editor installation

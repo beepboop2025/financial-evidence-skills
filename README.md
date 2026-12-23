@@ -417,6 +417,9 @@ client's marketplace is a separate review by its operator; none is claimed here.
 - **DuckDB:** run
   [`integrations/duckdb/financial_evidence.sql`](integrations/duckdb/financial_evidence.sql)
   to create separate HTTP-backed views for all four products.
+- **Excel add-in:** free in the
+  [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/WA200014101);
+  it previews funding and institution evidence and inserts new review sheets.
 - **Excel / Power Query:** paste
   [`integrations/excel/FinancialEvidence.pq`](integrations/excel/FinancialEvidence.pq)
   into Advanced Editor and invoke, for example,

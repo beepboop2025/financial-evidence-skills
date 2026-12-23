@@ -4,11 +4,17 @@ Refresh source-linked funding and covered-institution evidence, inspect the
 capture, and insert six new review sheets without overwriting existing analysis.
 The public service needs no Financial Evidence account, API key or payment.
 
+## Get it from Microsoft
+
+The add-in is free in the Microsoft Marketplace: [Financial Evidence by LiquiLens](https://marketplace.microsoft.com/en-us/product/WA200014101).
+Microsoft approved and published version 1.0.4.0 on 22 December 2026. In an
+organisation, a Microsoft 365 administrator may need to allow it first.
+
 This is an Office.js task-pane add-in, separate from the downloadable XLSX
 snapshots and Power Query queries. The source package is available for native
-testing and supported sideloading. Microsoft Marketplace approval and runtime
-acceptance on every compatible Excel host are separate checks; do not infer
-them from this package.
+testing and supported sideloading. Microsoft's approval covers the store listing;
+runtime acceptance on every compatible Excel host is a separate check. The hosts
+tested so far are in the [native acceptance record](../native-acceptance.md).
 
 ## Install a development copy
 

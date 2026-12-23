@@ -13,6 +13,16 @@ from .onboarding import starter_catalog, task_prompt
 
 LEGACY_PROTOCOL = "2025-11-25"
 MODERN_PROTOCOL = "2026-07-28"
+# Every dated revision this dependency-free server speaks. initialize echoes the client's
+# version when it is listed here, so clients and inspectors pinned to an older SDK (which
+# abort when the server answers with a revision they do not know) still connect.
+SUPPORTED_PROTOCOLS = (
+    MODERN_PROTOCOL,
+    LEGACY_PROTOCOL,
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05",
+)
 SERVER_INFO = {"name": "financial-evidence", "version": __version__}
 READ_ONLY_TOOL_ANNOTATIONS = {
     "readOnlyHint": True,
@@ -185,7 +195,7 @@ def dispatch(message: dict[str, Any]) -> dict[str, Any] | None:
             result = {
                 "protocolVersion": (
                     requested
-                    if requested in {LEGACY_PROTOCOL, MODERN_PROTOCOL}
+                    if requested in SUPPORTED_PROTOCOLS
                     else LEGACY_PROTOCOL
                 ),
                 "capabilities": {"tools": {"listChanged": False}, "resources": {}, "prompts": {}},
@@ -249,6 +259,34 @@ def dispatch(message: dict[str, Any]) -> dict[str, Any] | None:
         }
 
 
+def dispatch_batch(messages: list[Any]) -> list[dict[str, Any]] | dict[str, Any] | None:
+    """Answer a JSON-RPC batch, which revision 2025-03-26 requires a server to accept.
+
+    Later revisions dropped batches, so their clients do not send one.
+    """
+
+    def invalid(request_id: Any, detail: str) -> dict[str, Any]:
+        return {
+            "jsonrpc": "2.0",
+            "id": request_id,
+            "error": {"code": -32600, "message": f"Invalid Request: {detail}"},
+        }
+
+    if not messages:
+        return invalid(None, "empty batch")
+    responses = []
+    for message in messages:
+        if not isinstance(message, dict):
+            response = invalid(None, "message must be an object")
+        elif message.get("method") == "initialize":
+            response = invalid(message.get("id"), "initialize must not be part of a batch")
+        else:
+            response = dispatch(message)
+        if response is not None:
+            responses.append(response)
+    return responses or None
+
+
 def serve(stdin=None, stdout=None) -> int:
     """Serve newline-delimited JSON-RPC over stdio."""
 
@@ -259,9 +297,12 @@ def serve(stdin=None, stdout=None) -> int:
             continue
         try:
             message = json.loads(raw_line)
-            if not isinstance(message, dict):
+            if isinstance(message, list):
+                response = dispatch_batch(message)
+            elif isinstance(message, dict):
+                response = dispatch(message)
+            else:
                 raise ValueError("message must be an object")
-            response = dispatch(message)
         except (json.JSONDecodeError, ValueError) as exc:
             response = {
                 "jsonrpc": "2.0",

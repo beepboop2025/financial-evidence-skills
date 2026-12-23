@@ -307,6 +307,64 @@ class McpTests(unittest.TestCase):
         )
         self.assertIn("2026-07-28", discovered["result"]["supportedVersions"])
 
+    def test_initialize_echoes_older_supported_protocols(self):
+        for version in ("2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"):
+            initialized = mcp.dispatch(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {"protocolVersion": version},
+                }
+            )
+            self.assertEqual(initialized["result"]["protocolVersion"], version)
+            self.assertEqual(initialized["result"]["serverInfo"]["name"], "financial-evidence")
+        unknown = mcp.dispatch(
+            {
+                "jsonrpc": "2.0",
+                "id": 2,
+                "method": "initialize",
+                "params": {"protocolVersion": "1999-01-01"},
+            }
+        )
+        self.assertEqual(unknown["result"]["protocolVersion"], "2025-11-25")
+
+    def test_batches_are_answered_as_the_2025_03_26_revision_requires(self):
+        def ask(*lines):
+            out = StringIO()
+            self.assertEqual(mcp.serve(StringIO("".join(json.dumps(line) + "\n" for line in lines)), out), 0)
+            return [json.loads(line) for line in out.getvalue().splitlines()]
+
+        def request(number, method, **params):
+            return {"jsonrpc": "2.0", "id": number, "method": method, "params": params}
+
+        note = {"jsonrpc": "2.0", "method": "notifications/initialized"}
+        started, batch, after = ask(
+            request(1, "initialize", protocolVersion="2025-03-26"),
+            [
+                note,
+                request(2, "tools/list"),
+                request(3, "tools/call", name="financial_evidence_topics", arguments={}),
+                request(4, "no/such/method"),
+                7,
+            ],
+            request(5, "ping"),
+        )
+        self.assertEqual(started["result"]["protocolVersion"], "2025-03-26")
+        self.assertEqual([item["id"] for item in batch], [2, 3, 4, None])
+        self.assertEqual(batch[0]["result"], {"tools": mcp.TOOLS})
+        self.assertFalse(batch[1]["result"]["isError"])
+        self.assertEqual([item["error"]["code"] for item in batch[2:]], [-32601, -32600])
+        self.assertEqual(after["result"], {})
+        # Nothing to answer means no line at all; an empty batch is one error, not an empty list.
+        self.assertEqual(ask([note, note]), [])
+        self.assertEqual([item["error"]["code"] for item in ask([])], [-32600])
+        refused = ask([request(6, "initialize", protocolVersion="2025-03-26"), request(7, "ping")])[0]
+        self.assertEqual([item["id"] for item in refused], [6, 7])
+        self.assertEqual([refused[0]["error"]["code"], refused[1]["result"]], [-32600, {}])
+        # Anything else that is not an object is still a parse error.
+        self.assertEqual([item["error"]["code"] for item in ask("text", 7, None)], [-32700] * 3)
+
     def test_tools_are_deterministic_and_read_only(self):
         response = mcp.dispatch(
             {"jsonrpc": "2.0", "id": 3, "method": "tools/list", "params": {}}

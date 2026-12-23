@@ -68,20 +68,41 @@
     },
     {
       "id": "microsoft-office-addon",
-      "state": "manifest_1.0.3.0_liquilens_hosting_prepared; native_1.0.3.0_tests_and_submission_pending",
+      "state": "published_on_microsoft_marketplace",
       "listing": "microsoft-listing.json",
       "manifest": "../excel/manifest.xml",
       "reviewer_instructions": "microsoft-reviewer.md",
       "native_host_validation": "1.0.3.0_web_and_mac_pending; windows_1.0.1.0_operator_ribbon_capture_repeat_634_inserted_cells_and_sentinels_passed; earlier_web_1.0.0.0_receipt_retained",
       "account_verification": "publisher_identity_verified_and_microsoft_365_and_copilot_program_enrolled_2026-11-29",
-      "public_listing": "not_submitted",
+      "public_listing": {
+        "status": "live",
+        "asset_id": "WA200014101",
+        "url": "https://marketplace.microsoft.com/en-us/product/WA200014101",
+        "title": "Financial Evidence by LiquiLens",
+        "host": "Excel",
+        "price": "Free",
+        "manifest_version": "1.0.4.0",
+        "certified_at": "2026-12-22T08:47:35Z",
+        "published_at": "2026-12-22T08:52:30Z",
+        "public_page_opened": "2026-12-22",
+        "install_from_the_store_page": "not_recorded"
+      },
+      "published_manifest_validation": {
+        "tool": "office-addin-manifest",
+        "version": "3.0.1",
+        "observed_at": "2026-12-22T21:17:36Z",
+        "command": "office-addin-manifest validate --production docs/office/excel/manifest.xml",
+        "result": "The manifest is valid.",
+        "manifest_version": "1.0.4.0",
+        "manifest_sha256": "962864cf1fcbb6e7a868e20d187bfa64e74b6815b497f5022b737bb5082e97f8",
+        "served_copy": "https://liquilens.in/office/excel/manifest.xml has the same SHA-256",
+        "validation_scope": "Schema, hosted files and icons. It does not run the add-in."
+      },
       "remaining": [
-        "Deploy the liquilens.in /office/excel/ files and exclude /office/excel/taskpane from the zone X-Frame-Options rule",
-        "Rerun production manifest validation against the deployed liquilens.in assets",
-        "Native 1.0.3.0 acceptance in Excel on the web (Edge, Chrome, Safari and Firefox) and Excel on Mac, including keyboard, reverse Tab and the all-requests-failed case",
-        "Create the Partner Center offer with listing assets and certification notes, then Microsoft Marketplace review and an independent public listing readback"
+        "Install from the store page into Excel and record the result",
+        "Native acceptance of the published version in Excel for Mac, Edge, Safari and Firefox, including keyboard, reverse Tab and the all-requests-failed case"
       ],
-      "manifest_validation": {
+      "earlier_manifest_validation": {
         "tool": "office-addin-manifest",
         "version": "3.0.1",
         "observed_at": "2026-11-29T04:48:32Z",
@@ -126,7 +147,7 @@
       ]
     }
   ],
-  "updated_at": "2026-11-29T05:00:00+00:00",
-  "update_scope": "Microsoft Excel add-in hosting move to liquilens.in, publisher verification state and 1.0.3.0 manifest validation only; other channel observations retain their recorded dates. No new marketplace submission or public approval is claimed.",
+  "updated_at": "2026-12-22T21:17:36+00:00",
+  "update_scope": "Microsoft Excel add-in publication on 22 December 2026 and the production check of its manifest only; other channel observations retain their recorded dates.",
   "counter_scope": "Marketplace submissions and publisher accounts; not company users or Microsoft 365 seats."
 }

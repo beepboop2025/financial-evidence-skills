@@ -104,8 +104,9 @@ After evidence export, the temporary tenant deployment was removed: the admin
 interface confirmed removal and showed zero deployed apps. Temporary file
 transfer was disabled and the setting persisted after reload. Cached client app
 removal propagation was not independently verified. This is separate from a
-Microsoft Marketplace submission, which still requires publisher enrollment,
-remaining host acceptance and platform review.
+Microsoft Marketplace submission. Microsoft published the add-in, version
+1.0.4.0, on [22 December 2026](https://marketplace.microsoft.com/en-us/product/WA200014101);
+that approval adds no host test to this record.
 
 ## LibreOffice Calc on Linux — ODS and XLSX passed
 

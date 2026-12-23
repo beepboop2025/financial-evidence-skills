@@ -1,6 +1,6 @@
 {
   "schema": "financial-evidence.marketplace-listing-draft.v1",
-  "state": "submitted_for_certification",
+  "state": "published",
   "platform": "microsoft_marketplace_office_addin",
   "display_name": "Financial Evidence",
   "publisher": "LIQUILENS PRIVATE LIMITED",
@@ -22,7 +22,7 @@
   "permissions": "ReadWriteDocument",
   "source_url": "https://liquilens.in/office/excel/taskpane",
   "reviewer_instructions": "microsoft-reviewer.md",
-  "release_claim_gate": "Submitted to Microsoft for certification on 30 November 2026; it is not listed until Microsoft approves it. Partner Center's package checks passed manifest 1.0.3.0. A web run of 1.0.3.0 in Chrome passed on 30 November 2026; Mac acceptance is pending, and on Mac and iPad the pane shows a note in place of the evidence download, which those hosts cannot save. Historical Windows 1.0.1.0 operator and web 1.0.0.0 evidence remain separate.",
+  "release_claim_gate": "Approved and published by Microsoft on 22 December 2026 as WA200014101, version 1.0.4.0, free: https://marketplace.microsoft.com/en-us/product/WA200014101. The approval covers the listing. A web run of 1.0.3.0 in Chrome passed on 30 November 2026; Mac acceptance is pending, and on Mac and iPad the pane shows a note in place of the evidence download, which those hosts cannot save. Historical Windows 1.0.1.0 operator and web 1.0.0.0 evidence remain separate.",
   "publisher_gates": [
     "Approved Partner Center account enrolled in the Microsoft 365 and Copilot program",
     "ProviderName matches the verified Partner Center publisher identity",

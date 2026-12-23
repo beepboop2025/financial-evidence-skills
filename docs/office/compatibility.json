@@ -67,7 +67,7 @@
       ],
       "route": "Research task pane with six new review sheets",
       "artifact": "excel/README.md",
-      "state": "bounded_native_windows_1.0.1.0_and_earlier_web_acceptance_passed; remaining_hosts_keyboard_and_marketplace_pending",
+      "state": "published_on_microsoft_marketplace_2026-12-22; bounded_native_windows_1.0.1.0_and_earlier_web_acceptance_passed; remaining_hosts_and_keyboard_pending",
       "linux": "browser",
       "evidence": "excel/native-acceptance-windows-20261028.json",
       "verified_scope": "Windows Excel 2609 Build 20430.20180: ribbon launch, manual capture, two insertions, 13 unique sheets, 634 inserted cells compared with original JSON and two original sentinel cells preserved. Earlier web 1.0.0.0 test retained separately.",
@@ -273,6 +273,13 @@
       "linux": "native"
     }
   ],
-  "native_addon_marketplace_approvals": [],
+  "native_addon_marketplace_approvals": [
+    {
+      "platform": "microsoft_marketplace",
+      "asset_id": "WA200014101",
+      "url": "https://marketplace.microsoft.com/en-us/product/WA200014101",
+      "published_at": "2026-12-22T08:52:30Z"
+    }
+  ],
   "independent_user_adoption": null
 }

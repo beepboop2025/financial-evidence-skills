@@ -199,8 +199,9 @@ The implementation and tests distinguish generated-file checks, actual office
 application acceptance and third-party marketplace review. Local request probes
 are labelled synthetic. Availability is not evidence of independent use.
 
-Google Workspace Marketplace and Microsoft AppSource publication require their
-own packaging, account configuration and review; no listing is claimed by this
-kit. The existing OpenBB application is already tracked separately.
+The Excel add-in is published in the
+[Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/WA200014101).
+Google Workspace Marketplace publication requires its own packaging, account
+configuration and review; no Google listing is claimed by this kit. The existing OpenBB application is already tracked separately.
 
 Measure useful repeat work with the [local adoption scorecard](../office-adoption/README.md). It requires reviewed independence and consent; operator checks are excluded.

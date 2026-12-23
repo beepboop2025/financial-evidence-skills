@@ -12,6 +12,10 @@ from each platform's official directory review.
 
 **0.1.17 released:** bounded district, state and cooperative-bank geography reads are available through the Python product client and native MCP bridge. Fresh public installations passed the geography client and bridge checks with synthetic inputs. [Release notes](docs/releases/0.1.17-candidate.md) · [Verification receipt](docs/releases/0.1.17.json).
 
+[![Nine lines on one clock, year by year: stress in world markets, what India pays to borrow, gold, one district's rain and night lights, and one co-operative bank's loans, late repayments and bad loans](https://liquilens.in/sample/instrument.svg)](https://liquilens.in/sample/)
+
+One co-operative bank in Satara, Maharashtra, under everything that reaches it. [Move through the years](https://liquilens.in/sample/).
+
 ## Connect and ask one question
 
 Hosted Streamable HTTP MCP; no local server or API key for public read-only tools.

@@ -14,7 +14,12 @@
     sheet.rows.slice(0,6).forEach(function(row,index){var tr=document.createElement('tr');indices.forEach(function(i){var td=document.createElement(index?'td':'th');if(!index)td.scope='col';td.textContent=row[i]===''?'(blank)':String(row[i]);tr.append(td);});table.append(tr);});
     wrap.append(table);details.append(wrap);var note=document.createElement('p');note.className='hint';note.textContent='First five rows. All returned rows, source URLs and request status are included in the new sheets.';details.append(note);$('preview').append(details);
   }
+  OfficeSample.show($('sample-drawing'),fetch.bind(window));
   if(typeof Office!=='undefined') Office.onReady(function(info){
+    // Adding sheets from a file needs a newer Excel than the review does; elsewhere the sample stays a download.
+    var ready=info.host===Office.HostType.Excel&&Office.context.requirements.isSetSupported('ExcelApi','1.13');
+    $('sample-insert').disabled=!ready;$('sample-insert').hidden=!ready;
+    if(!ready)$('sample-hint').firstChild.textContent='This Excel can\'t add sheets from a file, so download the workbook from the web page. ';
     hostReady=info.host===Office.HostType.Excel&&Office.context.requirements.isSetSupported('ExcelApi','1.2');
     // Excel for Mac and iPad host the pane in WKWebView, which cannot save a file from the pane (office-js #2700).
     var unsaved=/^(Mac|iOS)$/.test(String(info.platform));$('evidence').hidden=unsaved;$('evidence-hint').hidden=unsaved;$('evidence-unsaved').hidden=!unsaved;
@@ -22,6 +27,12 @@
   });
   else $('host-status').textContent='Excel is unavailable here. Use the office desk to download a workbook.';
   $('review-form').addEventListener('input',clear);
+  $('sample-insert').addEventListener('click',async function(){
+    var button=$('sample-insert');if(button.disabled)return;button.disabled=true;button.textContent='Adding…';
+    try{var done=await OfficeSample.insert(Excel,fetch.bind(window));message('Added '+done.count+' new sheets. The first is '+done.name+'.');}
+    catch(error){message(error.message,true);}
+    finally{button.disabled=false;button.textContent='Add it to this workbook';}
+  });
   $('review-form').addEventListener('submit',async function(event){
     event.preventDefault();if(busy)return;clear();busy=true;controls();
     $('currencies').disabled=true;$('institutions').disabled=true;

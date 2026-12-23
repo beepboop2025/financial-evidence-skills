@@ -5,12 +5,17 @@
   <title>Financial Evidence for Excel</title>
   <link rel="stylesheet" href="taskpane.css">
   <script src="https://officeapis.public.onecdn.static.microsoft/1/office.js"></script>
-  <script defer src="../office-core.js"></script><script defer src="insert.js"></script><script defer src="taskpane.js"></script>
+  <script defer src="../office-core.js"></script><script defer src="insert.js"></script><script defer src="sample.js"></script><script defer src="taskpane.js"></script>
 </head>
 <body><main>
   <header><img src="icon-80.png" width="40" height="40" alt=""><div><p class="eyebrow">Financial Evidence</p><h1>Your next review</h1></div></header>
   <p>Compare funding evidence and review covered institutions, with source dates and gaps alongside the values.</p>
   <p id="host-status" role="status">Connecting to Excel…</p>
+  <section id="sample" aria-labelledby="sample-title"><h2 id="sample-title">Start with a finished sheet</h2>
+    <p>One Indian co-operative bank under 26 years of markets, interest rates and rain, already laid out.</p>
+    <div id="sample-drawing" class="sample-drawing" hidden></div>
+    <button id="sample-insert" type="button" disabled>Add it to this workbook</button>
+    <p class="hint" id="sample-hint">Adds three new sheets from liquilens.in. Nothing in your workbook is read, changed or sent. <a href="https://liquilens.in/sample/" target="_blank" rel="noopener">See it on the web</a></p></section>
   <form id="review-form">
     <label for="currencies">Funding currencies</label><input id="currencies" value="USD,EUR,INR" maxlength="40" aria-describedby="currency-help"><p id="currency-help" class="hint">Up to five currency codes, separated by commas.</p>
     <label for="institutions">Institution watchlist</label><input id="institutions" value="au-sfb,bajaj-finance" maxlength="160" aria-describedby="institution-help"><p id="institution-help" class="hint">Up to five exact institution slugs. Unknown selections stay marked as not covered. Leave either field blank to skip it.</p>

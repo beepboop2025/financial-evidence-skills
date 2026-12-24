@@ -3,7 +3,7 @@
   "description": "Read-only source-cited financial research for Zapier", "main": "index.js", "license": "MIT",
   "engines": {"node": ">=22"},
   "scripts": {"test": "node --test tests/*.test.cjs", "validate": "zapier-platform validate"},
-  "dependencies": {"zapier-platform-core": "19.2.0"},
-  "devDependencies": {"zapier-platform-cli": "19.2.0", "nock": "14.0.10"},
+  "dependencies": {"zapier-platform-core": "19.4.0"},
+  "devDependencies": {"zapier-platform-cli": "19.4.0", "nock": "14.0.10"},
   "overrides": {"form-data": "4.0.6"}
 }

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import datetime
 import hashlib
 import html
 import io
@@ -17,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://beepboop2025.github.io/financial-evidence-skills"
 REPO = "https://github.com/beepboop2025/financial-evidence-skills"
 VERSION = "1.0.2"
-PRODUCT_VERSIONS = {"liquilens": "1.0.5", "palimpsest": "1.0.3", "seiche": "1.0.5", "undertow": "1.0.5",
+PRODUCT_VERSIONS = {"liquilens": "1.0.6", "palimpsest": "1.0.3", "seiche": "1.0.5", "undertow": "1.0.5",
                     "narcoscope": "1.0.3", "noisefloor": "1.0.3", "riptide": "1.0.3"}
 AUTHOR = {"name": "LIQUILENS PRIVATE LIMITED", "url": "https://liquilens.in/"}
 
@@ -99,6 +100,22 @@ def review_metadata(slug, metadata, inventory):
     ):
         raise ValueError(f"Expected three task prompts: {slug}")
     return item
+
+
+def listing_text(slug, review):
+    """The long description, with counts filled from the dated reading scripts/snapshot_listing_counts.py takes."""
+    text = review["longDescription"]
+    coverage = review.get("coverage")
+    if coverage:
+        day = datetime.date.fromisoformat(coverage["read_on"])
+        for name, value in (("read_on", f"{day.day} {day:%B %Y}"), ("banks", f"{coverage['banks']:,}"),
+                            ("non_bank_lenders", f"{coverage['non_bank_lenders']:,}")):
+            if text.count("{" + name + "}") != 1:
+                raise ValueError(f"Listing text must state {name} once: {slug}")
+            text = text.replace("{" + name + "}", value)
+    if re.search(r"\{\w+\}", text):
+        raise ValueError(f"Listing text has a count without a reading: {slug}")
+    return text
 
 
 def validate_submission_metadata(manifest):
@@ -428,7 +445,7 @@ def build():
         version = PRODUCT_VERSIONS.get(slug, VERSION)
         if inventory[slug]["endpoint"] != endpoint:
             raise ValueError(f"Changed review endpoint: {slug}")
-        summary = review["longDescription"]
+        summary = listing_text(slug, review)
         if client:
             requests_line = (f"Requests go to the MCP Registry URL `{client['canonical_mcp_url']}` or to its\n"
                              f"documented alias `{endpoint}`, depending on\n"

@@ -46,7 +46,7 @@
       "mcp_url": "https://agents.seiche.info/products/liquilens/mcp",
       "guide_url": "https://liquilens.in/developers/",
       "kind": "core_product",
-      "plugin_version": "1.0.5",
+      "plugin_version": "1.0.6",
       "source_path": "plugins/liquilens",
       "distribution": "publisher_maintained_marketplace",
       "official_directory_approved": false,
@@ -55,14 +55,14 @@
       "review_tool_inventory": "review-tool-inventory-20261028.json",
       "downloads": {
         "openai": {
-          "url": "downloads/liquilens-openai-1.0.5.zip",
-          "sha256": "031402f2ff71fa02bd37ba7cf34c574be50e231557247b99910e5e82b3d0b19d",
-          "bytes": 31878
+          "url": "downloads/liquilens-openai-1.0.6.zip",
+          "sha256": "764148a76195530f1b80f82734ca879cde74af7f6163b6858dabd568dc3cec50",
+          "bytes": 31936
         },
         "gemini": {
-          "url": "downloads/liquilens-gemini-1.0.5.zip",
-          "sha256": "cb1403f95cd37a0d18cec0c89b455384a50052449efc895f29456c716f37178d",
-          "bytes": 30353
+          "url": "downloads/liquilens-gemini-1.0.6.zip",
+          "sha256": "a8bdeb53d6753b387440ba01d6a74d54af55da3b584fbe3f1f5838bfefec279b",
+          "bytes": 30463
         }
       },
       "canonical_mcp_url": "https://api.liquilens.in/mcp",

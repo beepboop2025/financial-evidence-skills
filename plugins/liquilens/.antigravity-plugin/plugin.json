@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "liquilens",
   "displayName": "LiquiLens",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Research India's banks and lenders from their own public filings, with each figure's filing period and publication date.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

@@ -1,15 +1,24 @@
+import copy
+import datetime
 import importlib.util
 import io
-import copy
 import json
 from pathlib import Path
 import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("product_plugins", ROOT / "scripts/build_product_plugins.py")
-builder = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(builder)
+
+
+def script(name, path):
+    spec = importlib.util.spec_from_file_location(name, ROOT / path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+builder = script("product_plugins", "scripts/build_product_plugins.py")
+snapshot_counts = script("snapshot_listing_counts", "scripts/snapshot_listing_counts.py")
 
 
 class ProductPluginTests(unittest.TestCase):
@@ -69,7 +78,7 @@ class ProductPluginTests(unittest.TestCase):
         for slug in metadata:
             item = builder.review_metadata(slug, metadata, inventory)
             manifest = json.loads((ROOT / f"plugins/{slug}/.codex-plugin/plugin.json").read_text())
-            expected = ("1.0.5" if slug in {"liquilens", "seiche", "undertow"}
+            expected = ("1.0.6" if slug == "liquilens" else "1.0.5" if slug in {"seiche", "undertow"}
                         else "1.0.3" if slug in {"palimpsest", "narcoscope", "noisefloor", "riptide"} else "1.0.2")
             self.assertEqual(manifest["version"], expected)
             self.assertEqual(manifest["interface"]["defaultPrompt"], item["defaultPrompt"])
@@ -155,6 +164,43 @@ class ProductPluginTests(unittest.TestCase):
             for text in listing(slug) + [json.dumps(plugin, ensure_ascii=False)]:
                 self.assertNotRegex(text, dashes)
                 self.assertNotRegex(text, r"(?i)\bpredicts?\b|RBI approved|\bpartner|backed by")
+
+    def test_listing_counts_come_from_a_dated_reading(self):
+        """The listing said 58 banks for three weeks after the service held more: no count is typed any more."""
+        review = json.loads((ROOT / "integrations/openai/product-review.json").read_text())["products"]
+        coverage = review["liquilens"]["coverage"]
+        day = datetime.date.fromisoformat(coverage["read_on"])
+        plugin = json.loads((ROOT / "plugins/liquilens/.codex-plugin/plugin.json").read_text())
+        for text in (plugin["description"], plugin["interface"]["longDescription"],
+                     (ROOT / "plugins/liquilens/skills/liquilens/SKILL.md").read_text(),
+                     (ROOT / "plugins/liquilens/README.md").read_text()):
+            self.assertIn(f"On {day.day} {day:%B %Y} LiquiLens held reviewed filings for {coverage['banks']} banks,", text)
+            self.assertIn(f"and for {coverage['non_bank_lenders']} non-bank lenders", text)
+            self.assertNotRegex(text, r"\{\w+\}")
+        for slug, item in review.items():
+            with self.subTest(slug):
+                self.assertNotRegex(item["longDescription"], r"\b\d[\d,]*\+? (?:[a-z-]+ )?(?:banks|lenders|institutions|tools)\b")
+        broken = dict(review["liquilens"], longDescription="LiquiLens reviews {banks} banks.")
+        with self.assertRaisesRegex(ValueError, "read_on once"):
+            builder.listing_text("liquilens", broken)
+        with self.assertRaisesRegex(ValueError, "without a reading"):
+            builder.listing_text("seiche", {"longDescription": "Holds {banks} banks."})
+
+    def test_each_institution_counts_once_and_a_historical_record_not_at_all(self):
+        def row(number, kind, status="observed", same_as=None):
+            return {"id": f"record-{number}", "institution_type": kind, "evidence_status": status,
+                    "ontology_id": same_as and "inst:in/rbi/" + same_as}
+        rows = [row(1, "sfb", same_as="one"), row(2, "ucb"), row(3, "bank", "historical"),
+                row(4, "nbfc", same_as="two"), row(5, "hfc", "observed_subset", "two"), row(6, "mfi", "stale")]
+        self.assertEqual(snapshot_counts.count(rows), {"banks": 2, "non_bank_lenders": 2})
+        with self.assertRaisesRegex(SystemExit, "Unknown kinds"):
+            snapshot_counts.count([row(7, "exchange")])
+
+        def page(offset):
+            return {"rows": rows[offset:offset + 4], "next_offset": 4 if offset == 0 else None, "total_matching": len(rows)}
+        self.assertEqual([item["id"] for item in snapshot_counts.read_rows(page)], [item["id"] for item in rows])
+        with self.assertRaisesRegex(SystemExit, "Read 4 records of 6"):
+            snapshot_counts.read_rows(lambda offset: dict(page(0), next_offset=None))
 
     def test_invalid_review_counts_and_undiscovered_tools_fail_the_build(self):
         metadata = json.loads((ROOT / "integrations/openai/product-review.json").read_text())["products"]

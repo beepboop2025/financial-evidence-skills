@@ -56,13 +56,13 @@
       "downloads": {
         "openai": {
           "url": "downloads/liquilens-openai-1.0.6.zip",
-          "sha256": "764148a76195530f1b80f82734ca879cde74af7f6163b6858dabd568dc3cec50",
-          "bytes": 31936
+          "sha256": "b8a1e9538f302a6ad08c35a879e22952e875602c31474526fe0019f7aca9aa8a",
+          "bytes": 31937
         },
         "gemini": {
           "url": "downloads/liquilens-gemini-1.0.6.zip",
-          "sha256": "a8bdeb53d6753b387440ba01d6a74d54af55da3b584fbe3f1f5838bfefec279b",
-          "bytes": 30463
+          "sha256": "172f3bccba94a76f8bf8ea1528cc876ba7a6a23ea25343b647326a1916984dcc",
+          "bytes": 30465
         }
       },
       "canonical_mcp_url": "https://api.liquilens.in/mcp",

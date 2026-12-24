@@ -117,7 +117,7 @@
       ],
       "releaseNotes": "States how many banks and non-bank lenders LiquiLens holds reviewed filings for, with the day the count was read from the live service. The MCP endpoint, tools, review cases and country settings are unchanged.",
       "coverage": {
-        "read_on": "2026-12-25",
+        "read_on": "2026-12-24",
         "source": "https://api.liquilens.in/mcp institution_research_coverage",
         "banks": 79,
         "non_bank_lenders": 59

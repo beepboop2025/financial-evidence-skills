@@ -10,7 +10,8 @@ the icons beside it, support at `https://liquilens.in/office/excel/support/`,
 privacy at `https://liquilens.in/office/excel/privacy/` and terms at
 `https://liquilens.in/financial-evidence/terms/`. Confirm the served bytes match
 `docs/office/excel` and `docs/office/office-core.js` before beginning host
-acceptance. No account, sign in, API key, licence key or test credential is
+acceptance; `sample-record.js` differs on purpose, because the site builds it from
+its own sample. No account, sign in, API key, licence key or test credential is
 needed; the reviewer needs network access to liquilens.in, agents.seiche.info
 and officeapis.public.onecdn.static.microsoft (Microsoft's hosted Office.js). Use
 [Microsoft's supported sideload procedure](https://learn.microsoft.com/en-us/office/dev/add-ins/testing/sideload-office-add-ins-for-testing)
@@ -24,9 +25,9 @@ is an access gate, not a passed or failed runtime test.
    **Open research review**. Confirm the button has a readable label and tooltip
    and can be reached using the host's keyboard navigation. On a host that does
    not apply the command override, open the installed add-in through its add-in
-   menu. Opening the pane must not refresh research or insert sheets. The host
-   status should say it is connected to Excel. Insertion must remain disabled
-   if the host or the declared API requirement is unavailable.
+   menu. Opening the pane must not refresh research, download the sample or insert
+   sheets. The host status should say it is connected to Excel. Insertion must
+   remain disabled if the host or the declared API requirement is unavailable.
 3. Enter `USD,EUR` in **Funding currencies** and `au-sfb,unknown-bank` in
    **Institution watchlist**. Select **Refresh research**.
 4. Inspect the visible capture timestamp, row counts and scope. No Financial
@@ -49,7 +50,12 @@ is an access gate, not a passed or failed runtime test.
    unavailable for insertion. Try empty inputs, six currencies and malformed
    slugs; errors should be visible. All failed requests must not become a
    successful insertable capture; a partial result must retain failed statuses.
-9. Complete the keyboard, focus, narrow-pane and privacy checks in
+9. Under **Start with a finished sheet**, move the pointer or the arrow keys across
+   the drawing; the year and its sentence should follow. Select **Add it to this
+   workbook** and confirm that three new sheets appear after the existing ones and
+   that `Keep my analysis` and `42` are unchanged. An Excel without ExcelApi 1.13
+   shows a link to the download in place of the button.
+10. Complete the keyboard, focus, narrow-pane and privacy checks in
    [the common reviewer script](reviewer-tests.md).
 
 ## Version 1.0.4.0
@@ -69,9 +75,11 @@ dependency and no script-src policy, so nothing else needed to change for it.
 ## Data and permissions
 
 The task pane sends only entered currencies/slugs to the public research gateway.
-It does not send cells, sheet names, Microsoft identity or credentials. The
-ReadWriteDocument permission is used to check worksheet names for collisions
-and create new review sheets. It does not read or update existing cells.
+It does not send cells, sheet names, Microsoft identity or credentials. The sample
+workbook is downloaded from liquilens.in only when its button is selected, with no
+selection, cookie or referrer in the request. The ReadWriteDocument permission is
+used to check worksheet names for collisions and to create new sheets. It does not
+read or update existing cells.
 See [the exact Excel privacy policy](https://liquilens.in/office/excel/privacy/).
 
 The publisher's own acceptance copy can add `?operator=1` to both its base

@@ -16,6 +16,14 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OFFICE_CDN = "https://officeapis.public.onecdn.static.microsoft/1/office.js"
 API_BASE = "https://agents.seiche.info/v1/research/api/v1/"
+SAMPLE_BOOK = "https://liquilens.in/sample/liquilens-sample.xlsx"
+SAMPLE_RECORD = {
+    "schema": "liquilens.instrument.v1", "years": ["2001-02", "2002-03", "2003-04"], "drought": [1], "opens_at": 2,
+    "says": [["The first year", "Little on file."], ["A dry year", "Ochre."], ["The open year", "Rain above normal."]],
+    "layers": [{"id": "place", "colour": "#6b9bf5"}],
+    "lines": [{"id": "rain", "layer": "place", "name": "Rain against normal", "steps": [3, 1, 8],
+               "says": ["In the middle of 3 years", "Lowest of 3 years", "Highest of 3 years"]}],
+}
 MOCK_HOST = r"""
 (() => {
   const original = {name: 'My analysis', cells: [['Keep my analysis', 42]]};
@@ -32,12 +40,20 @@ MOCK_HOST = r"""
         return sheet.ranges[address];
       };
       records.push(sheet); return sheet;
-    }
+    },
+    getItem: name => records.find(sheet => sheet.name === name)
   };
-  window.Excel = {run: async fn => fn({workbook: {worksheets: collection},
+  // Sheets from a file: the host adds them itself, so the pane never reads what the workbook already holds.
+  const insertWorksheetsFromBase64 = (data, options) => {
+    const names = ['Record', 'Lines', 'About'];
+    names.forEach(name => records.push({name, bytes: atob(data).length, position: options.positionType,
+      load: () => {}, activate: () => { window.__excelMock.active = name; }}));
+    return {value: names};
+  };
+  window.Excel = {run: async fn => fn({workbook: {worksheets: collection, insertWorksheetsFromBase64},
     sync: async () => { window.__excelMock.syncs++; }})};
   window.Office = {HostType: {Excel: 'Excel'},
-    context: {requirements: {isSetSupported: (set, version) => !window.__unsupportedHost && set === 'ExcelApi' && version === '1.2'}},
+    context: {requirements: {isSetSupported: (set, version) => !window.__unsupportedHost && set === 'ExcelApi' && (version === '1.2' || (version === '1.13' && Boolean(window.__newerExcel)))}},
     onReady: fn => Promise.resolve().then(() => fn({host: window.__unsupportedHost ? 'Word' : 'Excel',
       platform: window.__macHost ? 'Mac' : 'OfficeOnline'}))};
 })();
@@ -69,7 +85,8 @@ def run(args):
         "checks": [],
         "source_sha256": {},
     }
-    for name in ["office-core.js", "excel/insert.js", "excel/taskpane.html", "excel/taskpane.js", "excel/taskpane.css"]:
+    for name in ["office-core.js", "excel/insert.js", "excel/sample-record.js", "excel/sample.js", "excel/taskpane.html",
+                 "excel/taskpane.js", "excel/taskpane.css"]:
         receipt["source_sha256"][name] = hashlib.sha256((ROOT / "docs/office" / name).read_bytes()).hexdigest()
     fixtures = fixture_data()
     receipt["fixture_sha256"] = hashlib.sha256(json.dumps(fixtures, sort_keys=True).encode()).hexdigest()
@@ -85,7 +102,7 @@ def run(args):
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     local = f"http://127.0.0.1:{server.server_port}"
-    network = {"mode": "success", "requests": [], "unexpected": []}
+    network = {"mode": "success", "requests": [], "unexpected": [], "sample": [], "sample_answer": None}
     errors = []
 
     def route_request(route):
@@ -114,6 +131,11 @@ def run(args):
             payload["selection"] = selection
             route.fulfill(status=200, content_type="application/json", body=json.dumps(payload),
                           headers={"Access-Control-Allow-Origin": local})
+        elif url == SAMPLE_BOOK and network["sample_answer"]:
+            # Allowed only while a check has just chosen the button; at any other time the request counts as unexpected.
+            network["sample"].append({"method": route.request.method, "headers": route.request.headers})
+            status, body = network["sample_answer"]
+            route.fulfill(status=status, body=body, headers={"Access-Control-Allow-Origin": local})
         else:
             network["unexpected"].append(url)
             route.abort()
@@ -133,6 +155,7 @@ def run(args):
             page.goto(local + "/office/excel/taskpane.html?operator=1", wait_until="networkidle")
             page.get_by_text("Connected to Excel. Insertions create new sheets.").wait_for()
             assert not network["requests"], "Opening the task pane unexpectedly fetched research"
+            assert page.locator("#sample").is_hidden(), "A pane without a record must not offer the sample"
             assert page.locator("#insert").is_disabled()
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
             checked("no_research_on_load_and_320px_layout")
@@ -256,9 +279,73 @@ def run(args):
             assert mac.locator("#evidence").get_attribute("hidden") is not None
             assert mac.locator("#evidence-hint").get_attribute("hidden") is not None
             assert mac.locator("#evidence-unsaved").get_attribute("hidden") is None
+            # A button's own display rule beats the plain hidden attribute, so look at what is drawn as well.
+            drawn = "el => getComputedStyle(el).display"
+            assert mac.locator("#evidence").evaluate(drawn) == "none" and mac.locator("#evidence-unsaved").evaluate(drawn) != "none"
+            assert page.locator("#evidence").evaluate(drawn) != "none"
             assert page.locator("#evidence").get_attribute("hidden") is None
             assert page.locator("#evidence-unsaved").get_attribute("hidden") is not None
             checked("mac_host_replaces_the_download_it_cannot_save_with_a_note")
+
+            def with_record(host, record=SAMPLE_RECORD):
+                opened = context.new_page()
+                opened.add_init_script(host)
+                opened.on("pageerror", lambda error: errors.append(str(error)))
+                opened.route("**/office/excel/sample-record.js", lambda route: route.fulfill(
+                    content_type="application/javascript", body="window.OfficeSampleRecord=" + json.dumps(record)))
+                before = len(network["requests"])
+                opened.goto(local + "/office/excel/taskpane.html?operator=1", wait_until="networkidle")
+                opened.get_by_text("Connected to Excel. Insertions create new sheets.").wait_for()
+                assert opened.locator("#sample-drawing").is_visible()
+                assert len(network["requests"]) == before and not network["unexpected"], "The drawing must ask for nothing"
+                assert opened.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                return opened
+
+            older = with_record("")
+            assert older.locator("#sample-insert").is_hidden()
+            assert "download the workbook from the web page" in older.locator("#sample-hint").inner_text()
+            slider = older.locator("#sample-drawing [role=slider]")
+            assert slider.get_attribute("aria-valuetext") == "2003-04: The open year"
+            slider.focus()
+            older.keyboard.press("ArrowLeft")
+            assert slider.get_attribute("aria-valuetext") == "2002-03: A dry year"
+            older.keyboard.press("Home")
+            older.keyboard.press("ArrowLeft")
+            assert older.locator("#sample-drawing strong").inner_text() == "2001-02"
+            assert "In the middle of 3 years" in older.locator("#sample-drawing").inner_text()
+            checked("sample_drawing_moves_by_keyboard_and_asks_for_nothing")
+
+            # Whatever the record holds, the review itself must still start.
+            other = {**SAMPLE_RECORD, "lines": [{**SAMPLE_RECORD["lines"][0], "id": "deposits", "name": "Deposits"}]}
+            assert "Deposits: Highest of 3 years" in with_record("", other).locator("#sample-drawing").inner_text()
+            broken = context.new_page()
+            broken.route("**/office/excel/sample-record.js", lambda route: route.fulfill(status=404, body="missing"))
+            broken.goto(local + "/office/excel/taskpane.html?operator=1", wait_until="networkidle")
+            broken.get_by_text("Connected to Excel. Insertions create new sheets.").wait_for()
+            assert broken.locator("#sample").is_hidden() and broken.locator("#refresh").is_enabled()
+            checked("review_starts_whatever_the_sample_record_holds")
+
+            newer = with_record("window.__newerExcel=true")
+            book = b"PK\x03\x04" + bytes(4000)
+            network["sample_answer"] = (200, book)
+            newer.locator("#sample-insert").click()
+            newer.locator("#sample-status", has_text="Added 3 new sheets. The first is Record.").wait_for()
+            state = newer.evaluate("JSON.parse(JSON.stringify(window.__excelMock))")
+            assert json.dumps(state["records"][0], separators=(",", ":")) == state["original"]
+            assert [sheet["bytes"] for sheet in state["records"][1:]] == [len(book)] * 3
+            assert all(sheet["position"] == "End" for sheet in state["records"][1:]) and state["active"] == "Record"
+            assert len(network["sample"]) == 1 and network["sample"][0]["method"] == "GET"
+            assert not {"cookie", "authorization", "referer"} & set(network["sample"][0]["headers"])
+            newer.screenshot(path=str(prefix) + "-sample.png", full_page=True)
+            for answer, words in (((503, b"unavailable"), "could not be downloaded"), ((200, b"<!doctype html>" * 200), "nothing was added")):
+                network["sample_answer"] = answer
+                newer.locator("#sample-insert").click()
+                newer.locator("#sample-status.error", has_text=words).wait_for()
+                assert newer.locator("#sample-insert").is_enabled()
+                assert newer.evaluate("window.__excelMock.records.length") == 4
+            network["sample_answer"] = None
+            assert len(network["sample"]) == 3
+            checked("sample_sheets_come_only_on_a_click_and_a_bad_file_adds_none")
 
             assert not errors, errors
             assert not network["unexpected"], network["unexpected"]
@@ -269,6 +356,7 @@ def run(args):
                 assert "authorization" not in request["headers"]
             checked("no_uncaught_errors_or_unmocked_external_requests")
             receipt["fixture_api_requests"] = len(network["requests"])
+            receipt["fixture_sample_downloads"] = len(network["sample"])
             receipt["created_mock_sheets"] = 18
             receipt["status"] = "PASS"
             context.close()

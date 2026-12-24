@@ -45,6 +45,14 @@ ribbon icons are renders of the unchanged publisher SVG at
 
 ## Use
 
+Served from liquilens.in, the pane opens with **Start with a finished sheet**: one
+bank's public record, drawn small. The drawing comes with the pane, so opening the
+pane asks for nothing more. **Add it to this workbook** downloads the finished
+workbook from liquilens.in and adds its three sheets after yours. It needs ExcelApi
+1.13; an older Excel shows a link to the download instead. The `sample-record.js`
+in this folder holds no record, so a pane served from anywhere else leaves the
+sample out.
+
 1. Select **Open research review** in the **Financial Evidence** group on Excel's
    **Home** ribbon, or open the installed add-in through the host's add-in menu.
    The task pane should report
@@ -81,10 +89,11 @@ are evidence-review states, not credit ratings.
 and create new review sheets. It does not read existing cell values, send workbook
 contents, use Microsoft identity, or acquire an access token. Only the selected
 currencies and slugs leave the task pane in ordinary public research requests.
+The sample download carries no selection, cookie or referrer.
 See [privacy](https://liquilens.in/office/excel/privacy/), [service terms](https://liquilens.in/financial-evidence/terms/) and
 [support](https://liquilens.in/office/excel/support/).
 
-The manifest targets Workbook with ExcelApi 1.1. A compatible API declaration is
+The manifest targets Workbook with ExcelApi 1.2. A compatible API declaration is
 not evidence that all corresponding hosts were tested. See the exact
 [reviewer test script](https://beepboop2025.github.io/financial-evidence-skills/office/marketplaces/microsoft-reviewer.md) and
 [release states](https://beepboop2025.github.io/financial-evidence-skills/office/marketplaces/status.json). Publisher verification can use a
@@ -101,8 +110,9 @@ past the earlier shared `1.0.1.0` identity. Version `1.0.3.0` moves the task pan
 icons and support page from GitHub Pages to `https://liquilens.in/office/excel/`
 and sets `AppDomains` to `https://liquilens.in`. Office caches a manifest by app ID
 and version, so the host move needed the version bump. The liquilens.in copy is a
-byte-for-byte mirror of this folder's hosted files plus `../office-core.js`; update
-both repositories together. Native acceptance of the new version is
+byte-for-byte mirror of this folder's hosted files plus `../office-core.js`, except
+`sample-record.js`, which that site builds from its own sample; update both
+repositories together. Native acceptance of the new version is
 separate from the historical test receipts below. Keep test manifests distinct
 from the submitted release. The
 [28 October Windows receipt](https://beepboop2025.github.io/financial-evidence-skills/office/excel/native-acceptance-windows-20261028.json) records

@@ -4,7 +4,7 @@
   var $=function(id){return document.getElementById(id);};
   var verification=new URLSearchParams(location.search).get('operator')==='1';
   function controls(){$('refresh').disabled=busy;$('insert').disabled=busy||!capture||!hostReady;$('currencies').disabled=busy;$('institutions').disabled=busy;}
-  function message(text,error){$('status').textContent=text;$('status').classList.toggle('error',Boolean(error));}
+  function message(text,error,where){var field=$(where||'status');field.textContent=text;field.classList.toggle('error',Boolean(error));}
   function clear(){capture=null;$('review').hidden=true;$('summary').replaceChildren();$('preview').replaceChildren();controls();}
   function preview(sheet,columns){
     if(sheet.rows.length<2)return;
@@ -14,7 +14,8 @@
     sheet.rows.slice(0,6).forEach(function(row,index){var tr=document.createElement('tr');indices.forEach(function(i){var td=document.createElement(index?'td':'th');if(!index)td.scope='col';td.textContent=row[i]===''?'(blank)':String(row[i]);tr.append(td);});table.append(tr);});
     wrap.append(table);details.append(wrap);var note=document.createElement('p');note.className='hint';note.textContent='First five rows. All returned rows, source URLs and request status are included in the new sheets.';details.append(note);$('preview').append(details);
   }
-  OfficeSample.show($('sample-drawing'),fetch.bind(window));
+  // The record comes with the pane, so the drawing asks for nothing. Without one, the whole sample stays out of sight.
+  $('sample').hidden=!OfficeSample.draw($('sample-drawing'),window.OfficeSampleRecord);
   if(typeof Office!=='undefined') Office.onReady(function(info){
     // Adding sheets from a file needs a newer Excel than the review does; elsewhere the sample stays a download.
     var ready=info.host===Office.HostType.Excel&&Office.context.requirements.isSetSupported('ExcelApi','1.13');
@@ -28,9 +29,9 @@
   else $('host-status').textContent='Excel is unavailable here. Use the office desk to download a workbook.';
   $('review-form').addEventListener('input',clear);
   $('sample-insert').addEventListener('click',async function(){
-    var button=$('sample-insert');if(button.disabled)return;button.disabled=true;button.textContent='Adding…';
-    try{var done=await OfficeSample.insert(Excel,fetch.bind(window));message('Added '+done.count+' new sheets. The first is '+done.name+'.');}
-    catch(error){message(error.message,true);}
+    var button=$('sample-insert');if(button.disabled)return;button.disabled=true;button.textContent='Adding…';message('',false,'sample-status');
+    try{var done=await OfficeSample.insert(Excel,fetch.bind(window));message('Added '+done.count+' new sheets. The first is '+done.name+'.',false,'sample-status');}
+    catch(error){message(error.message,true,'sample-status');}
     finally{button.disabled=false;button.textContent='Add it to this workbook';}
   });
   $('review-form').addEventListener('submit',async function(event){

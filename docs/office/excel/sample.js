@@ -1,19 +1,22 @@
 /* One bank's public record: a small drawing in the pane, and a finished sheet in the workbook.
-   Both files come from liquilens.in. Nothing from the workbook is read or sent. */
+   The drawing comes with the pane, so opening the pane asks for nothing more. The finished sheet is fetched from
+   liquilens.in only when its button is chosen. Nothing from the workbook is read or sent. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.OfficeSample = factory();
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-  var BOOK = 'https://liquilens.in/sample/liquilens-sample.xlsx', RECORD = 'https://liquilens.in/sample/instrument.json';
-  var LIMIT = 2 * 1024 * 1024;
-  async function read(url, fetcher) {
-    var response = await fetcher(url, {credentials: 'omit', cache: 'no-cache'}).catch(function () { return null; });
-    if (!response || !response.ok) throw new Error('The sample could not be downloaded. Check the connection, then try again.');
-    return response;
+  var BOOK = 'https://liquilens.in/sample/liquilens-sample.xlsx', LIMIT = 2 * 1024 * 1024;
+  async function download(fetcher) {
+    var controller = new AbortController(), timer = setTimeout(function () { controller.abort(); }, 30000);
+    try {
+      var response = await fetcher(BOOK, {credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-cache', signal: controller.signal});
+      return response.ok ? new Uint8Array(await response.arrayBuffer()) : null;
+    } catch (error) { return null; } finally { clearTimeout(timer); }
   }
   async function book(fetcher) {
-    var bytes = new Uint8Array(await (await read(BOOK, fetcher)).arrayBuffer());
+    var bytes = await download(fetcher);
+    if (!bytes) throw new Error('The sample could not be downloaded. Check the connection, then try again.');
     // A workbook is a zip file. An error page or a cut download never reaches Excel.
     if (bytes.length > LIMIT || bytes.length < 1000 || bytes[0] !== 0x50 || bytes[1] !== 0x4B) throw new Error('The sample did not arrive whole, so nothing was added.');
     for (var text = '', i = 0; i < bytes.length; i += 32768) text += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
@@ -90,8 +93,5 @@
     field.hidden = false;
     return go;
   }
-  async function show(field, fetcher) {
-    try { return draw(field, await (await read(RECORD, fetcher)).json()); } catch (error) { return null; }
-  }
-  return {book: book, insert: insert, record: record, draw: draw, show: show};
+  return {book: book, insert: insert, record: record, draw: draw};
 }));

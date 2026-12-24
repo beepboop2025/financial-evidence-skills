@@ -39,7 +39,7 @@ test('reports partial writes without deleting or overwriting sheets on failure',
 });
 const OfficeSample=require('../docs/office/excel/sample.js');
 function workbook(size=4000){const bytes=new Uint8Array(size);bytes.set([0x50,0x4B,3,4]);bytes[size-1]=7;return bytes;}
-function served(bytes,ok=true){const asked=[];return {asked,fetch:async(url,options)=>{asked.push([url,options.credentials]);return {ok,arrayBuffer:async()=>bytes.buffer};}};}
+function served(bytes,ok=true){const asked=[];return {asked,fetch:async(url,options)=>{asked.push([url,options.credentials,options.referrerPolicy]);return {ok,arrayBuffer:async()=>bytes.buffer};}};}
 function taking(ids=['a','b','c']){
  const calls=[],sheet={name:'Record',activate(){calls.push('activate');},load(what){calls.push('load '+what);}};
  const worksheets={getItem(id){calls.push('getItem '+id);return sheet;}};Object.defineProperty(worksheets,'items',{get(){throw Error('Existing sheets must not be read');}});
@@ -47,7 +47,7 @@ function taking(ids=['a','b','c']){
 }
 test('the sample goes in as new sheets at the end, byte for byte, and reads nothing that was there',async()=>{
  const bytes=workbook(70000),web=served(bytes),x=taking(),done=await OfficeSample.insert(x.api,web.fetch);
- assert.deepEqual(done,{count:3,name:'Record'});assert.deepEqual(web.asked,[['https://liquilens.in/sample/liquilens-sample.xlsx','omit']]);
+ assert.deepEqual(done,{count:3,name:'Record'});assert.deepEqual(web.asked,[['https://liquilens.in/sample/liquilens-sample.xlsx','omit','no-referrer']]);
  assert.equal(x.calls[0][0],'insert');assert.deepEqual(x.calls[0][2],{positionType:'End'});assert.deepEqual(new Uint8Array(Buffer.from(x.calls[0][1],'base64')),bytes);
  assert.deepEqual(x.calls.slice(1),['sync','getItem a','activate','load name','sync']);
 });
@@ -62,4 +62,7 @@ test('the drawing takes only a whole record: years, words and steps that line up
  assert.equal(OfficeSample.record(good).opens,1);
  for(const spoil of [v=>v.schema='other',v=>v.says.pop(),v=>v.lines[0].steps=[3],v=>v.lines[0].steps=[3,9],v=>v.layers[0].colour='url(x)',v=>v.opens_at=2,v=>v.lines=[]]){const copy=structuredClone(good);spoil(copy);assert.equal(OfficeSample.record(copy),null);}
  assert.equal(OfficeSample.record(null),null);
+});
+test('this repository carries no record, so a pane served from here leaves the sample out',()=>{
+ assert.equal(require('../docs/office/excel/sample-record.js'),null);
 });

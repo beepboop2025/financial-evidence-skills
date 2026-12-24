@@ -287,12 +287,12 @@ def run(args):
             assert page.locator("#evidence-unsaved").get_attribute("hidden") is not None
             checked("mac_host_replaces_the_download_it_cannot_save_with_a_note")
 
-            def with_record(host):
+            def with_record(host, record=SAMPLE_RECORD):
                 opened = context.new_page()
                 opened.add_init_script(host)
                 opened.on("pageerror", lambda error: errors.append(str(error)))
                 opened.route("**/office/excel/sample-record.js", lambda route: route.fulfill(
-                    content_type="application/javascript", body="window.OfficeSampleRecord=" + json.dumps(SAMPLE_RECORD)))
+                    content_type="application/javascript", body="window.OfficeSampleRecord=" + json.dumps(record)))
                 before = len(network["requests"])
                 opened.goto(local + "/office/excel/taskpane.html?operator=1", wait_until="networkidle")
                 opened.get_by_text("Connected to Excel. Insertions create new sheets.").wait_for()
@@ -314,6 +314,16 @@ def run(args):
             assert older.locator("#sample-drawing strong").inner_text() == "2001-02"
             assert "In the middle of 3 years" in older.locator("#sample-drawing").inner_text()
             checked("sample_drawing_moves_by_keyboard_and_asks_for_nothing")
+
+            # Whatever the record holds, the review itself must still start.
+            other = {**SAMPLE_RECORD, "lines": [{**SAMPLE_RECORD["lines"][0], "id": "deposits", "name": "Deposits"}]}
+            assert "Deposits: Highest of 3 years" in with_record("", other).locator("#sample-drawing").inner_text()
+            broken = context.new_page()
+            broken.route("**/office/excel/sample-record.js", lambda route: route.fulfill(status=404, body="missing"))
+            broken.goto(local + "/office/excel/taskpane.html?operator=1", wait_until="networkidle")
+            broken.get_by_text("Connected to Excel. Insertions create new sheets.").wait_for()
+            assert broken.locator("#sample").is_hidden() and broken.locator("#refresh").is_enabled()
+            checked("review_starts_whatever_the_sample_record_holds")
 
             newer = with_record("window.__newerExcel=true")
             book = b"PK\x03\x04" + bytes(4000)

@@ -88,7 +88,7 @@
       var to = {ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: d.years.length - 1}[event.key];
       if (to !== undefined) { event.preventDefault(); go(to); }
     });
-    go(d.opens, d.lines.findIndex(function (line) { return line.id === 'rain'; }));
+    go(d.opens, Math.max(0, d.lines.findIndex(function (line) { return line.id === 'rain'; })));
     field.replaceChildren(year, says, strips, word);
     field.hidden = false;
     return go;

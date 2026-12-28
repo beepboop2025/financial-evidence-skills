@@ -51,15 +51,14 @@ jobs:
           python3 -m unittest discover -s tests -v
           node --test tests/*.test.js tests/*.test.cjs
           python3 -m py_compile financial-evidence/scripts/fetch_evidence.py src/financial_evidence/*.py scripts/verify_remote_mcp.py
-      - name: Require the pinned live Worker and unchanged source on site main
+      - name: Require the pinned live Worker and a fresh comparison with its source
         run: |
+          # The website's repository is private, so this run cannot read it. The comparison (pinned commit on the main
+          # line, no Worker input changed since) runs where the release is signed and stands, with its time, in the
+          # signed commit; see scripts/check_remote_source.py. The live Worker is tested here.
+          python3 scripts/check_remote_source.py --record
           expected_worker_tag="$(jq --raw-output .worker_source_commit ops/release/remote-mcp.json)"
           printf '%s\n' "$expected_worker_tag" | grep -Eq '^[0-9a-f]{40}$'
-          git clone --filter=blob:none --no-checkout \
-            https://github.com/beepboop2025/liquilens-site.git "$RUNNER_TEMP/remote-site"
-          git -C "$RUNNER_TEMP/remote-site" merge-base --is-ancestor "$expected_worker_tag" origin/main
-          mapfile -t worker_paths < <(jq --raw-output '.source_paths[]' ops/release/remote-mcp.json)
-          git -C "$RUNNER_TEMP/remote-site" diff --exit-code "$expected_worker_tag" origin/main -- "${worker_paths[@]}"
           python3 scripts/verify_remote_mcp.py \
             --expected-worker-tag "$expected_worker_tag"
       - name: Install pinned MCP publisher

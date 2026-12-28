@@ -11,6 +11,7 @@ import unittest
 from pathlib import Path
 
 from financial_evidence.trading import ProductClient, Observation, InputPolicy, assess, select_as_of
+from financial_evidence.trading.client import READ_TOOLS, product_catalog
 from financial_evidence.trading.journal import save_receipt, read_receipt
 
 
@@ -172,6 +173,21 @@ print("returned-and-exited")
         client=ProductClient()
         for tool, task in [("agent_room_create","workflow"),("funding_stress_now","secret strategy text")]:
             with self.assertRaises(ValueError): await client.call("seiche",tool,task=task)
+
+    async def test_first_steps_are_reviewed_tools_and_not_the_withheld_seiche_reading(self):
+        # Seiche answers funding_stress_now with "unavailable" since its source-rights review, and data_health names
+        # restricted sources, so this package withholds it. The catalog must start with a tool that returns evidence.
+        rows = {row["id"]: row["first_tool"] for row in product_catalog()}
+        for product, tool in rows.items():
+            self.assertIn(tool, READ_TOOLS[product], product)
+        self.assertEqual(rows["seiche"], "money_market_context")
+        calls = []
+        async def transport(url, tool, *_):
+            calls.append(tool)
+            return {"result": {}}
+        await ProductClient(transport=transport).funding_china_review()
+        self.assertEqual(len(calls), 4)
+        self.assertFalse({"funding_stress_now", "data_health"} & set(calls))
 
     async def test_partial_workflow_preserves_failed_product(self):
         async def transport(url,tool,*_):

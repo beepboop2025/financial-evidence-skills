@@ -21,7 +21,7 @@ jobs:
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_ANALYTICS: "1"
-      TAP_SOURCE: "484a5c85af3b3e1a54442a89bef21ad6c5a330ee"
+      TAP_SOURCE: "33528e511ba7dfebb7569d0055a823c8dee5e0f8"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: beepboop2025/homebrew-tap
-          ref: 484a5c85af3b3e1a54442a89bef21ad6c5a330ee
+          ref: 33528e511ba7dfebb7569d0055a823c8dee5e0f8
           path: tap-candidate
           persist-credentials: false
       - name: Register only the exact public candidate tap
@@ -45,7 +45,7 @@ jobs:
       - run: brew test beepboop2025/tap/financial-evidence
       - name: Verify installed MCP and retain the separate candidate identity
         run: |
-          python3 scripts/verify_published_mcp.py --contract integrations/financial-evidence-mcp-v0.1.17.json --receipt homebrew-mcp-receipt.json -- \
+          python3 scripts/verify_published_mcp.py --contract integrations/financial-evidence-mcp-v0.1.19.json --receipt homebrew-mcp-receipt.json -- \
             "$(brew --prefix financial-evidence)/bin/financial-evidence-mcp"
           python3 - <<'PY'
           import hashlib, json, os, pathlib, re, subprocess
@@ -54,12 +54,12 @@ jobs:
           source = subprocess.check_output(["git", "-C", tap, "rev-parse", "HEAD"], text=True).strip()
           assert source == os.environ["TAP_SOURCE"]
           formula = pathlib.Path(tap) / "Formula/financial-evidence.rb"
-          assert hashlib.sha256(formula.read_bytes()).hexdigest() == "b8ba572acbd1c866a615412263bcb57f76eac76750a07422836cc2545e688f13"
+          assert hashlib.sha256(formula.read_bytes()).hexdigest() == "a5db9245f32abb3fd73baf389b8be9ad3a156329fd5cc67656cf8668acd5a201"
           formula_text = formula.read_text()
           release_url = re.search(r'^  url "([^"]+)"', formula_text, re.M).group(1)
           release_sha256 = re.search(r'^  sha256 "([^"]+)"', formula_text, re.M).group(1)
-          assert release_url == "https://github.com/beepboop2025/financial-evidence-skills/releases/download/v0.1.17/financial_evidence-0.1.17.tar.gz"
-          assert release_sha256 == "1ba59c858adbc39e1b49c5fb09b33eddea1dd7e97a3698e8db06bf77d886238e"
+          assert release_url == "https://github.com/beepboop2025/financial-evidence-skills/releases/download/v0.1.19/financial_evidence-0.1.19.tar.gz"
+          assert release_sha256 == "24bb81f1004c895ec649d5cc638ad451940ef70ec321f65fb954e3cfb451fe6b"
           prefix = subprocess.check_output(["brew", "--prefix", "financial-evidence"], text=True).strip()
           python = pathlib.Path(prefix) / "libexec/bin/python"
           installed = json.loads(subprocess.check_output([str(python), "-c", '''
@@ -89,18 +89,18 @@ jobs:
               "geography_bridge_module_sha256": hashlib.sha256(Path(financial_evidence.trading.product_mcp.__file__).read_bytes()).hexdigest(),
               "context_module_sha256": hashlib.sha256(Path(financial_evidence.trading.context.__file__).read_bytes()).hexdigest()}))
           '''], text=True))
-          assert installed["version"] == "0.1.17"
+          assert installed["version"] == "0.1.19"
           assert installed["platform_url"] == "https://agents.seiche.info"
           assert installed["hosted_module_sha256"] == "108b87f1c8129084bbb394ffcf0932636f58f6c1942918e7103796be8dd98fa7"
           assert installed["context_module_sha256"] == "6a62b6c2a1b8fa1a15bd775a607b4b3cac7d558f092545cb401b1c211d656aec"
           assert installed["research_module_sha256"] == "4d3970956b792fac5470b119d18ebccb9d3e2fea10abd2b41a3f4a4518449ffe"
           assert installed["workflow_module_sha256"] == "b0783cd03512be7a12387c4dbd0aa8fbaed213511a95e1fa5269aad672168c00"
-          assert installed["geography_client_module_sha256"] == "afcc79c4d36fb31075a25b98457a07692dc94b6a1997daa619923171f6ca1566"
+          assert installed["geography_client_module_sha256"] == "dc110a29574a809883414a24e5a83a74972608e5327b3eb1931817441fdc9537"
           assert installed["geography_bridge_module_sha256"] == "35a2ae350407e00fa87a7b28403a73d78d57f948bafd25a3149f5d9095b2581c"
           receipt = {"schema": "financial-evidence.homebrew-candidate-acceptance.v1",
                      "observed_at": datetime.now(timezone.utc).isoformat(),
                      "source_commit": source, "formula_sha256": hashlib.sha256(formula.read_bytes()).hexdigest(),
-                     "release_source_commit": "a5b2a2fbe77382a155a9b35f6b65c7996c4128e9",
+                     "release_source_commit": "524bf8a21b6ba40476e284d92e0ed387374751b1",
                      "release_url": release_url, "release_sha256": release_sha256, "installed": installed,
                      "checks": ["strict_online_audit", "style", "actual_install", "formula_test", "published_mcp_contract",
                                 "all_11_entrypoints_load", "installed_central_client_identity", "installed_context_patch_identity",

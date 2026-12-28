@@ -137,24 +137,24 @@ jobs:
         with:
           persist-credentials: false
       - name: Pull the immutable public release
-        run: docker pull --platform '${{ matrix.platform }}' ghcr.io/beepboop2025/financial-evidence-skills@sha256:cda4c71c9d1c4723a4fe2e9f21b15c7d9fea272385c66ba90a7a5968958c7ab0
+        run: docker pull --platform '${{ matrix.platform }}' ghcr.io/beepboop2025/financial-evidence-skills@sha256:2ad56076ecffa71497d7d205c72d79ae77907a9609437bf2a014557a8b94481c
       - name: Exercise the published stdio contract without network access
         env:
           TESTED_PLATFORM: ${{ matrix.platform }}
         run: |
-          python3 scripts/verify_published_mcp.py --contract integrations/financial-evidence-mcp-v0.1.17.json --receipt published-mcp-receipt.json -- \
+          python3 scripts/verify_published_mcp.py --contract integrations/financial-evidence-mcp-v0.1.19.json --receipt published-mcp-receipt.json -- \
             docker run --rm --interactive --platform "$TESTED_PLATFORM" --pull never --read-only --network none \
             --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 \
             --memory 128m --cpus 1 \
-            ghcr.io/beepboop2025/financial-evidence-skills@sha256:cda4c71c9d1c4723a4fe2e9f21b15c7d9fea272385c66ba90a7a5968958c7ab0
+            ghcr.io/beepboop2025/financial-evidence-skills@sha256:2ad56076ecffa71497d7d205c72d79ae77907a9609437bf2a014557a8b94481c
           python3 - <<'PY'
           import json, os, pathlib, subprocess
-          image = "ghcr.io/beepboop2025/financial-evidence-skills@sha256:cda4c71c9d1c4723a4fe2e9f21b15c7d9fea272385c66ba90a7a5968958c7ab0"
+          image = "ghcr.io/beepboop2025/financial-evidence-skills@sha256:2ad56076ecffa71497d7d205c72d79ae77907a9609437bf2a014557a8b94481c"
           details = json.loads(subprocess.check_output(["docker", "image", "inspect", image]))[0]
           platform = details["Os"] + "/" + details["Architecture"]
           assert platform == os.environ["TESTED_PLATFORM"]
-          assert details["Config"]["Labels"]["org.opencontainers.image.revision"] == "a5b2a2fbe77382a155a9b35f6b65c7996c4128e9"
-          assert details["Config"]["Labels"]["org.opencontainers.image.version"] == "0.1.17"
+          assert details["Config"]["Labels"]["org.opencontainers.image.revision"] == "524bf8a21b6ba40476e284d92e0ed387374751b1"
+          assert details["Config"]["Labels"]["org.opencontainers.image.version"] == "0.1.19"
           assert details["Config"]["User"] == "65532:65532"
           path = pathlib.Path("published-mcp-receipt.json")
           receipt = json.loads(path.read_text())
@@ -202,7 +202,7 @@ jobs:
           from financial_evidence.trading import ProductClient
           from financial_evidence.trading.client import READ_TOOLS
           async def check():
-              assert financial_evidence.__version__ == "0.1.17"
+              assert financial_evidence.__version__ == "0.1.19"
               assert "lending_geography" in READ_TOOLS["liquilens"]
               calls = []
               evidence = {"schema": "liquilens.lending-geography.v1", "scope": "research",

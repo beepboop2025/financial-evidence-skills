@@ -8,7 +8,7 @@ Evidence, Market Brief and thirteen product plugins, with Gemini downloads and
 Cursor / VS Code connection links. Publisher-maintained availability is separate
 from each platform's official directory review.
 
-**0.1.19 candidate:** the native product client withholds explicitly attributed source inputs whose current AI-use permission is unqualified. Unknown responses remain unqualified. [Release notes](docs/releases/0.1.19-candidate.md).
+**0.1.19 released:** the native product client withholds explicitly attributed source inputs whose current AI-use permission is unqualified. Unknown responses remain unqualified. The first step for each product returns evidence through the package. [Release notes](docs/releases/0.1.19-candidate.md) · [Verification receipt](docs/releases/0.1.19.json).
 
 **0.1.17 released:** bounded district, state and cooperative-bank geography reads are available through the Python product client and native MCP bridge. Fresh public installations passed the geography client and bridge checks with synthetic inputs. [Release notes](docs/releases/0.1.17-candidate.md) · [Verification receipt](docs/releases/0.1.17.json).
 
@@ -39,15 +39,15 @@ claude mcp add --transport http undertow https://api.seiche.info/undertow/mcp
 
 **Executable Colab notebooks & AI framework quickstarts:** run keyless notebooks for [Indian bank NPA/capital audits](notebooks/01_india_bank_npa_capital_audit.ipynb), [financial entity ontology resolution](notebooks/02_financial_entity_ontology_crosswalk.ipynb), [USD funding & exit liquidity](notebooks/03_usd_funding_and_exit_liquidity.ipynb), and [Palimpsest China revision audits](notebooks/04_china_economy_revision_audit.ipynb), or copy-paste starter templates for OpenAI Agents SDK, PydanticAI, LangChain/LangGraph, and Google ADK in [`examples/frameworks/`](examples/frameworks/README.md).
 
-**Move approved research connections between clients:** Python 0.1.17 includes `financial-evidence connect` for existing product routes, declared institution/workspace approval and portable MCP/VS Code configuration. Generation is offline; private-silo access and vendor entitlements require separately qualified infrastructure. [Connection guide](docs/connect/institution-portability.md).
+**Move approved research connections between clients:** Python 0.1.19 includes `financial-evidence connect` for existing product routes, declared institution/workspace approval and portable MCP/VS Code configuration. Generation is offline; private-silo access and vendor entitlements require separately qualified infrastructure. [Connection guide](docs/connect/institution-portability.md).
 
-**Improve the next review:** Python 0.1.17 includes optional feedback reasons and requested data categories. Private reports separate feedback from attempts and exclude rehearsals from improvement priorities. Sharing remains opt-in. [Product learning guide](docs/start/agent-workflows.md).
+**Improve the next review:** Python 0.1.19 includes optional feedback reasons and requested data categories. Private reports separate feedback from attempts and exclude rehearsals from improvement priorities. Sharing remains opt-in. [Product learning guide](docs/start/agent-workflows.md).
 
-**Retain evidence when access changes:** Python 0.1.17 keeps safe HTTP access diagnostics and supports `workflow show --format markdown` and `workflow compare` for offline review of saved captures. Original dates and hashes remain attached; saved evidence is historical. [Workflow guide](docs/start/agent-workflows.md).
+**Retain evidence when access changes:** Python 0.1.19 keeps safe HTTP access diagnostics and supports `workflow show --format markdown` and `workflow compare` for offline review of saved captures. Original dates and hashes remain attached; saved evidence is historical. [Workflow guide](docs/start/agent-workflows.md).
 
-**Python 0.1.17:** run `financial-evidence start`, then
+**Python 0.1.19:** run `financial-evidence start`, then
 `financial-evidence review funding --output reviews` for a readable brief,
-original JSON and a comparison at your next review. Install with `python3 -m pip install financial-evidence==0.1.17`. [First-review guide](docs/agents/FIRST_REVIEW.md).
+original JSON and a comparison at your next review. Install with `python3 -m pip install financial-evidence==0.1.19`. [First-review guide](docs/agents/FIRST_REVIEW.md).
 
 [Try it in your browser](https://liquilens.in/start/?task=funding) ·
 [Cursor configuration](https://liquilens.in/agents/cursor.json) ·
@@ -65,7 +65,7 @@ Start with one task: https://beepboop2025.github.io/financial-evidence-skills/co
 `financial-evidence workflow` for automatic comparison with saved reviews,
 explicit usefulness feedback, linked outcomes and optional durable delivery.
 [Python, LangGraph and AI SDK setup](docs/start/agent-workflows.md).
-Install Python `financial-evidence==0.1.17` or npm
+Install Python `financial-evidence==0.1.19` or npm
 `@moomoo202020/financial-evidence-ai-sdk@0.1.2` using the guide.
 
 Agent developers can retrieve a cited USD funding observation; treasury and
@@ -73,21 +73,21 @@ bank-risk teams can use the institution monitor; traders and researchers
 can retain a funding-and-exit review. Each path includes working calls, source
 boundaries and a next-day task. [Copy the instructions](docs/agents/WORKFLOWS.md).
 
-**Verified package 0.1.17:** install `financial-evidence[workspace]==0.1.17` from
-[PyPI](https://pypi.org/project/financial-evidence/0.1.17/) for persistent MCP sessions,
+**Verified package 0.1.19:** install `financial-evidence[workspace]==0.1.19` from
+[PyPI](https://pypi.org/project/financial-evidence/0.1.19/) for persistent MCP sessions,
 source-status snapshots and SSE clients. The separately deployed public router
 retains version 0.1.16. Both router versions support
 `gift-city`, `forex` and `gold` alongside the five existing research topics.
 GIFT City serves gold and treasury desks, investors/fund managers, and banks/IFSC
 institutions. The helper reads fixed public context; gold/FX calculations remain
 explicit user-input steps. See [topic routing](financial-evidence/references/routing.md)
-and the [release verification record](docs/releases/0.1.17.json).
+and the [release verification record](docs/releases/0.1.19.json).
 
 **JavaScript agents:** install `@moomoo202020/financial-evidence-ai-sdk@0.1.2`
 from npm for typed AI SDK research and source-status tools.
 [Copy the verified setup](docs/platforms/ai-sdk.md).
 
-**Stream reliability:** Python 0.1.17 bounds the wait for a complete source-status
+**Stream reliability:** Python 0.1.19 bounds the wait for a complete source-status
 event, so partial bytes and comment frames cannot hold a read open indefinitely.
 Python and JavaScript streams require an initial reset before accepting a
 keepalive; npm 0.1.2 includes the synchronized client. These research tools retain
@@ -106,7 +106,7 @@ benchmark history charts, typed REST responses and a twelve-tool MCP server conn
 all four projects. The hosted service is `https://agents.seiche.info/v1/research`.
 Install
 `.[openbb,workspace]` from this checkout, then run `openbb-build` and
-`financial-evidence-api`. The optional modules are included in the v0.1.17 wheel;
+`financial-evidence-api`. The optional modules are included in the v0.1.19 wheel;
 the public router retains its separate three-tool contract. The hosted Workspace release identifies
 its exact source commit independently at `/api/v1/release`.
 
@@ -121,7 +121,7 @@ institutional-readiness certification.
 
 [Compare historical ECB exchange rates](https://beepboop2025.github.io/financial-evidence-skills/funding/ecb-fx-2026-11/) in the browser. Each comparison links to its dated Seiche snapshot and shows both euro reference rates.
 
-**Automate funding research:** [versioned packets, captured changes, Python, OpenBB and a local agent tool](https://beepboop2025.github.io/financial-evidence-skills/funding/automate/). Public access requires no account; optional application keys use explicit measurement consent. The hosted packet API and downloadable templates are versioned separately from the v0.1.17 wheel.
+**Automate funding research:** [versioned packets, captured changes, Python, OpenBB and a local agent tool](https://beepboop2025.github.io/financial-evidence-skills/funding/automate/). Public access requires no account; optional application keys use explicit measurement consent. The hosted packet API and downloadable templates are versioned separately from the v0.1.19 wheel.
 
 [Run a first Dify workflow](https://beepboop2025.github.io/financial-evidence-skills/platforms/dify/) to inspect a dated funding, bank or market-liquidity observation with the signed Marketplace plugin.
 
@@ -152,7 +152,7 @@ integration metadata, and a dated
 [third-party marketplace ledger](MARKETPLACE_STATUS.md).
 The [v0.1.5 semantic contract](SEMANTIC_CONTRACT.md) defines transport-only
 status, source-reported adapter metadata, and the explicit non-Carrier boundary.
-Version 0.1.17 is a signed, independently verified release. Its versioned
+Version 0.1.19 is a signed, independently verified release. Its versioned
 Agent Skill, terminal, Codex, Gemini, editor, and bundle installs use the same
 release, with published artifacts, container and Registry record.
 [Homebrew 0.1.17](docs/distribution/homebrew-0.1.17.json) is published after an independent macOS installation and contract check. The Claude
@@ -182,7 +182,7 @@ Palimpsest. Use the versioned install below for this four-product routing skill.
 ## Install the agent skill
 
 ```bash
-npx skills add https://github.com/beepboop2025/financial-evidence-skills/tree/v0.1.17/financial-evidence \
+npx skills add https://github.com/beepboop2025/financial-evidence-skills/tree/v0.1.19/financial-evidence \
   --skill financial-evidence
 ```
 
@@ -211,14 +211,14 @@ Bash, Zsh, and Fish completions. Homebrew 0.1.17 is independently installed and 
 Run the pinned PyPI release without a persistent installation:
 
 ```bash
-uvx --from financial-evidence==0.1.17 \
+uvx --from financial-evidence==0.1.19 \
   financial-evidence fetch --topic money-market --topic china-economy
 ```
 
 Or install it as a persistent command:
 
 ```bash
-uv tool install financial-evidence==0.1.17
+uv tool install financial-evidence==0.1.19
 financial-evidence topics
 financial-evidence route --topic capital-market --format table
 financial-evidence fetch --topic bank-risk --format ndjson
@@ -285,12 +285,12 @@ Gemini CLI can install this repository as an extension. Its root
 [`gemini-extension.json`](gemini-extension.json) connects only to the fixed
 hosted workspace and allows nine of its read-only tools; the
 mirrored `skills/financial-evidence` folder gives Gemini the domain routing
-instructions as well. Install the signed 0.1.17 release to use those
+instructions as well. Install the signed 0.1.19 release to use those
 nine tools of the central workspace:
 
 ```bash
 gemini extensions install https://github.com/beepboop2025/financial-evidence-skills \
-  --ref v0.1.17
+  --ref v0.1.19
 ```
 
 Claude Code can add this repository as a self-hosted marketplace and install
@@ -314,7 +314,7 @@ they do not imply inclusion in a vendor-operated marketplace or endorsement.
 Codex can add the repository's plugin marketplace and then install the plugin:
 
 ```bash
-codex plugin marketplace add beepboop2025/financial-evidence-skills --ref v0.1.17
+codex plugin marketplace add beepboop2025/financial-evidence-skills --ref v0.1.19
 codex plugin add financial-evidence@liquidity-lab
 ```
 
@@ -367,7 +367,7 @@ before using its inline start action. These are self-installable compatibility
 artifacts, not claims of a VS Code or Cursor marketplace listing or endorsement.
 
 For desktop clients that support one-click MCP Bundles, download
-`financial-evidence-0.1.17.mcpb` from the last verified GitHub release. The bundle uses the
+`financial-evidence-0.1.19.mcpb` from the last verified GitHub release. The bundle uses the
 cross-platform `uv` runtime and requires no API key or configuration.
 
 <!-- BEGIN product plugin clients: generated by scripts/build_product_plugins.py -->
@@ -517,7 +517,7 @@ adds owner-registered workflows, atomic run limits, offline replay, ordered chan
 events and backup recovery through Python, CLI and private stdio MCP. It reuses
 the existing product clients and preserves source clocks and missingness. See
 the [architecture](docs/infrastructure/ARCHITECTURE.md) and
-[adoption measurements](docs/infrastructure/ADOPTION.md). Version 0.1.17 includes
+[adoption measurements](docs/infrastructure/ADOPTION.md). Version 0.1.19 includes
 the runtime, workspace, trading-research and learning commands. Research data
 requests use the central service by default. Local run counts do not establish
 external users or paid adoption.

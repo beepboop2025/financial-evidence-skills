@@ -1,0 +1,31 @@
+{
+  "schema": "financial-evidence.homebrew-native-acceptance.v1",
+  "version": "0.1.19",
+  "status": "PASS",
+  "source_commit": "33528e511ba7dfebb7569d0055a823c8dee5e0f8",
+  "release_source_commit": "524bf8a21b6ba40476e284d92e0ed387374751b1",
+  "ci_source_commit": "5be001780e22e44ffcaa13d417a1971a990b9451",
+  "workflow_url": "https://github.com/beepboop2025/financial-evidence-skills/actions/runs/52336862264",
+  "job_url": "https://github.com/beepboop2025/financial-evidence-skills/actions/runs/52336862264/job/161869801329",
+  "job_id": 161869801329,
+  "completed_at": "2026-12-28T16:43:29Z",
+  "artifact": {
+    "id": 18068727279,
+    "name": "homebrew-candidate-consumer",
+    "size_in_bytes": 1815,
+    "digest": "sha256:89a2e033f47ce274d02fcb988c23ef67ff3bb6cbda825caf5d0a26f3d27ee185"
+  },
+  "receipts": [
+    {
+      "file": "homebrew-source-receipt.json",
+      "sha256": "6f8ca42a738ffc7999c950111f9a83202ab2e9e58b49e3d2480132a3b7d79bdc"
+    },
+    {
+      "file": "homebrew-mcp-receipt.json",
+      "sha256": "e7b8c07d4ab8dd7c747a7d278760e45f9681422967a1b4b5c79fed35e6fd6d84"
+    }
+  ],
+  "native_tap_actions_enabled": false,
+  "acceptance_host": "Independent Financial Evidence macOS CI",
+  "scope": "Actual Homebrew strict audit/style/install/formula/MCP/entrypoint/source-identity acceptance against the exact public tap candidate; tap publication is independently read back and not inferred from this job."
+}

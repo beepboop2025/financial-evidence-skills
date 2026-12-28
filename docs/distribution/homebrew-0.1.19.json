@@ -1,0 +1,56 @@
+{
+  "schema": "financial-evidence.homebrew-publication.v1",
+  "status": "PASS",
+  "verified_at": "2026-12-28T16:46:57.101068+00:00",
+  "pull_request": {
+    "number": 17,
+    "url": "https://github.com/beepboop2025/homebrew-tap/pull/17",
+    "merged_at": "2026-12-28T16:45:55Z"
+  },
+  "candidate_commit": "33528e511ba7dfebb7569d0055a823c8dee5e0f8",
+  "previous_main_commit": "ebb1068323077b74ca110696a061645e649c7f1f",
+  "tap_main_commit": "b0c07a79170fe63a5781cacb65970ec76daf9fbe",
+  "formula_sha256": "a5db9245f32abb3fd73baf389b8be9ad3a156329fd5cc67656cf8668acd5a201",
+  "public_readbacks": [
+    {
+      "ref": "b0c07a79170fe63a5781cacb65970ec76daf9fbe",
+      "url": "https://raw.githubusercontent.com/beepboop2025/homebrew-tap/b0c07a79170fe63a5781cacb65970ec76daf9fbe/Formula/financial-evidence.rb",
+      "sha256": "a5db9245f32abb3fd73baf389b8be9ad3a156329fd5cc67656cf8668acd5a201",
+      "matches_reviewed_and_installed_candidate": true
+    },
+    {
+      "ref": "main",
+      "url": "https://raw.githubusercontent.com/beepboop2025/homebrew-tap/main/Formula/financial-evidence.rb",
+      "sha256": "a5db9245f32abb3fd73baf389b8be9ad3a156329fd5cc67656cf8668acd5a201",
+      "matches_reviewed_and_installed_candidate": true
+    }
+  ],
+  "release_source_commit": "524bf8a21b6ba40476e284d92e0ed387374751b1",
+  "release_url": "https://github.com/beepboop2025/financial-evidence-skills/releases/download/v0.1.19/financial_evidence-0.1.19.tar.gz",
+  "release_sha256": "24bb81f1004c895ec649d5cc638ad451940ef70ec321f65fb954e3cfb451fe6b",
+  "native_acceptance": {
+    "repository": "beepboop2025/financial-evidence-skills",
+    "workflow_source_commit": "5be001780e22e44ffcaa13d417a1971a990b9451",
+    "run_id": 52336862264,
+    "job_id": 161869801329,
+    "job_url": "https://github.com/beepboop2025/financial-evidence-skills/actions/runs/52336862264/job/161869801329",
+    "result": "success",
+    "artifact_id": 18068727279,
+    "artifact_sha256": "89a2e033f47ce274d02fcb988c23ef67ff3bb6cbda825caf5d0a26f3d27ee185",
+    "installed_version": "0.1.19",
+    "all_11_entrypoints_load": true,
+    "formula_test_passed": true,
+    "mcp_contract_passed": true,
+    "scope": "Fresh macOS consumer installation of exact candidate; merged public formula bytes match; not a tap-repository CI run"
+  },
+  "tap_repository_actions": {
+    "enabled": false,
+    "permissions_changed": false,
+    "native_tap_workflow_result": "unavailable; not claimed passed"
+  },
+  "scope": "Published Homebrew formula and independently verified fresh native consumer installation; no adoption claim",
+  "version": "0.1.19",
+  "native_acceptance_receipt": "homebrew-0.1.19/native-acceptance.json",
+  "source_receipt": "homebrew-0.1.19/homebrew-source-receipt.json",
+  "mcp_receipt": "homebrew-0.1.19/homebrew-mcp-receipt.json"
+}

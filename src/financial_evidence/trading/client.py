@@ -18,7 +18,7 @@ from .additional_products import EXTRA_PRODUCTS
 from .input_rights import project_native_payload
 
 NATIVE_PRODUCTS = {
-    "seiche": ("Seiche", "https://api.seiche.info/mcp", "funding_stress_now"),
+    "seiche": ("Seiche", "https://api.seiche.info/mcp", "money_market_context"),
     "liquilens": ("LiquiLens", "https://api.liquilens.in/mcp", "institution_research_coverage"),
     "undertow": ("Undertow", "https://api.seiche.info/undertow/mcp", "liquidity_tiers"),
     "palimpsest": ("Palimpsest", "https://api.seiche.info/palimpsest/mcp", "research_catalog"),
@@ -293,8 +293,8 @@ class ProductClient:
 
     async def funding_china_review(self):
         """Independent named inputs; failures retained and no combined trading score."""
-        calls = [("seiche", "funding_stress_now", {}),
-                 ("seiche", "money_market_context", {"section": "summary"}),
+        calls = [("seiche", "money_market_context", {"section": "summary"}),
+                 ("seiche", "world_markets_context", {}),
                  ("palimpsest", "research_catalog", {}),
                  ("palimpsest", "query_economic_observations", {"limit": 5})]
         workflow_id = uuid.uuid4().hex

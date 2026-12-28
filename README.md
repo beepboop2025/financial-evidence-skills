@@ -58,7 +58,7 @@ For a connected review, ask for institution evidence → funding context → BTC
 exit estimates, with each source date, coverage gap and limitation kept separate.
 Client/model costs and fair-use limits may apply. Research calls do not execute trades.
 
-Start with one task: https://beepboop2025.github.io/financial-evidence-skills/connect/ — browser, REST, Python and remote MCP setup for funding, covered institutions and BTC exit research. Public reads need no account or API key; retain source dates and unavailable evidence.
+Start with one task: https://beepboop2025.github.io/financial-evidence-skills/connect/ (browser, REST, Python and remote MCP setup for funding, covered institutions and BTC exit research). Public reads need no account or API key; retain source dates and unavailable evidence.
 
 **Research workflows:** [funding watch, institution monitoring and BTC exit research](https://beepboop2025.github.io/financial-evidence-skills/start/workflows.html). Save a local baseline, compare your next review, or copy the API request into your agent.
 **Recurring agent hooks:** the main CLI now includes
@@ -162,10 +162,10 @@ Open, read-only Agent Skills for routing financial research to bounded public
 evidence. The first skill connects four complementary products without turning
 them into one score:
 
-- **Seiche** — money markets, repo, reserves, Treasury cash and system funding.
-- **LiquiLens** — covered bank and lender evidence.
-- **Undertow** — market depth, provider concentration and position-sized exit liquidity.
-- **Palimpsest** — revision-safe China economy evidence and information-state history.
+- **Seiche**: money markets, repo, reserves, Treasury cash and system funding.
+- **LiquiLens**: covered bank and lender evidence.
+- **Undertow**: market depth, provider concentration and position-sized exit liquidity.
+- **Palimpsest**: revision-safe China economy evidence and information-state history.
 
 For a daily research workflow, [Market Brief](https://github.com/beepboop2025/market-brief)
 provides free, source-cited funding, capital-market and liquidity briefs with local

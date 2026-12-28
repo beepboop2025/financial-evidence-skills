@@ -9,8 +9,8 @@ from financial_evidence.trading import ProductClient
 
 async def main():
     async with ProductClient(mode="test", timeout=15) as client:
-        first = await client.call("seiche", "data_health")
-        second = await client.call("seiche", "data_health")
+        first = await client.call("seiche", "money_market_context")
+        second = await client.call("seiche", "money_market_context")
         print(first["timing"], second["timing"])
 
 asyncio.run(main())

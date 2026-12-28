@@ -1,10 +1,10 @@
 {
   "schema": "financial-evidence.remote-mcp-release.v1",
   "repository": "https://github.com/beepboop2025/liquilens-site.git",
-  "worker_source_commit": "f0a4272e2cf5d867d5dc98d68ed41f2109a5ceb9",
-  "worker_version_id": "1499ad75-996f-4d30-ab81-73227283026c",
+  "worker_source_commit": "676e301b54aa49959f7ad33ce4b43186f71888b9",
+  "worker_version_id": "41a45277-a42f-4abe-af22-ef72666f35a3",
   "mcp_contract": "integrations/financial-evidence-mcp-v0.1.16.json",
-  "verified_at": "2026-11-05T23:10:21Z",
+  "verified_at": "2026-12-28T16:09:47Z",
   "source_paths": [
     "edge",
     ".well-known",
@@ -13,5 +13,19 @@
     "package-lock.json",
     "wrangler.catalog.jsonc"
   ],
-  "scope": "The hosted router has an independent version. Release preflight checks this exact deployed source, its ancestry, unchanged Worker inputs on site main, and the live MCP contract."
+  "scope": "The hosted router has an independent version. Release preflight checks this exact deployed source, its ancestry, unchanged Worker inputs on site main, and the live MCP contract.",
+  "source_check": {
+    "worker_source_commit": "676e301b54aa49959f7ad33ce4b43186f71888b9",
+    "site_main_commit": "1c3d2b3a523bb5537508de31b0d4307c110d6667",
+    "source_paths": [
+      "edge",
+      ".well-known",
+      "protocol",
+      "package.json",
+      "package-lock.json",
+      "wrangler.catalog.jsonc"
+    ],
+    "result": "on_main_and_inputs_unchanged",
+    "checked_at": "2026-12-28T16:09:47Z"
+  }
 }

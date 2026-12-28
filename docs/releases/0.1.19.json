@@ -107,7 +107,7 @@
     "checked_at": "2026-12-28T16:18:46.072802+00:00",
     "image": "ghcr.io/beepboop2025/financial-evidence-skills@sha256:2ad56076ecffa71497d7d205c72d79ae77907a9609437bf2a014557a8b94481c",
     "index_digest": "sha256:2ad56076ecffa71497d7d205c72d79ae77907a9609437bf2a014557a8b94481c",
-    "native_execution_performed": false,
+    "native_execution_performed": true,
     "platforms": [
       {
         "architecture": "amd64",
@@ -128,8 +128,25 @@
         "version": "0.1.19"
       }
     ],
-    "scope": "Public OCI index, platform and config identity, read without running the image.",
-    "status": "PASS"
+    "scope": "Public OCI index, platform and configuration identity, followed by the native runs listed here.",
+    "status": "PASS",
+    "native_execution": {
+      "result": "PASS",
+      "repository_commit": "f9cdc65d9add",
+      "jobs": [
+        {
+          "architecture": "amd64",
+          "url": "https://github.com/beepboop2025/financial-evidence-skills/actions/runs/52336077103/job/161867334857",
+          "completed_at": "2026-12-28T16:24:05Z"
+        },
+        {
+          "architecture": "arm64",
+          "url": "https://github.com/beepboop2025/financial-evidence-skills/actions/runs/52336077103/job/161867334937",
+          "completed_at": "2026-12-28T16:24:10Z"
+        }
+      ],
+      "scope": "The published image was pulled by its digest and run on a native machine of each architecture without network access: tool contract, runtime catalogue, workflow report, connection catalogue and synthetic geography reads."
+    }
   },
   "python_consumer": {
     "schema": "financial-evidence.public-python-consumer.v1",
@@ -181,7 +198,6 @@
     }
   },
   "not_checked": [
-    "The container was not run on its native architectures.",
     "The Homebrew formula still offers 0.1.17."
   ],
   "corrections_after_release": [

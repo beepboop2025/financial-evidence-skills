@@ -5173,13 +5173,13 @@
       "name": "Financial Evidence Homebrew tap",
       "channel": "terminal-package",
       "state": "live",
-      "version": "0.1.17",
+      "version": "0.1.19",
       "listing_url": "https://github.com/beepboop2025/homebrew-tap/blob/main/Formula/financial-evidence.rb",
       "cost": "free",
-      "verified_at": "2026-11-05T23:49:02.761584+00:00",
-      "detail": "The public tap publishes the checksum-pinned 0.1.17 archive. Independent macOS acceptance passed strict audit, style, actual installation, formula tests including offline geography, all 11 entrypoints, MCP contract and six exact installed-module hashes. Merged public formula bytes match the tested signed candidate; tap-repository Actions remain disabled.",
+      "verified_at": "2026-12-28T16:46:57.101068+00:00",
+      "detail": "The public tap publishes the checksum-pinned 0.1.19 archive. Independent macOS acceptance passed strict audit, style, actual installation, formula tests including offline geography, all 11 entrypoints, MCP contract and six exact installed-module hashes. Merged public formula bytes match the tested signed candidate; tap-repository Actions remain disabled.",
       "next_action": "Keep the public formula bound to verified release bytes and consumer receipts.",
-      "evidence_receipt": "distribution/homebrew-0.1.17.json",
+      "evidence_receipt": "distribution/homebrew-0.1.19.json",
       "independent_adoption_verified": false
     },
     {
@@ -6692,7 +6692,7 @@
     }
   ],
   "release_verified_at": "2026-12-28T16:18:49.762361+00:00",
-  "updated_at": "2026-12-28T16:18:49.762361+00:00",
+  "updated_at": "2026-12-28T16:46:57.101068+00:00",
   "verification_scope": "Per-entry verified_at timestamps identify refreshed entries; checked_at remains the older full-ledger check. The 2026-10-07 sweep reconciles existing placements separately from new publications and submissions. Listing presence is not a native-client certification or adoption count.",
   "latest_sweep": {
     "id": "2026-10-07-marketplace-sweep",

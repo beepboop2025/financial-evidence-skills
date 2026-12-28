@@ -417,6 +417,18 @@ class McpTests(unittest.TestCase):
             hashlib.sha256(canonical_tools).hexdigest(),
             contract["toolsSha256"],
         )
+        # A release may not go out with a frozen contract from before the last
+        # change of its tools. Once published, that file no longer moves.
+        state = json.loads((ROOT / "docs/integrations.json").read_text())
+        if state["release_state"] == "candidate":
+            frozen = json.loads((
+                ROOT / "integrations"
+                / f"financial-evidence-mcp-v{mcp.SERVER_INFO['version']}.json"
+            ).read_text(encoding="utf-8"))
+            self.assertEqual(
+                {key: value for key, value in frozen.items() if key != "scope"},
+                {key: value for key, value in contract.items() if key != "scope"},
+            )
         manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(
             {tool["name"]: tool["description"] for tool in manifest["tools"]},

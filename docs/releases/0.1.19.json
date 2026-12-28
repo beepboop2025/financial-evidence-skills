@@ -183,5 +183,8 @@
   "not_checked": [
     "The container was not run on its native architectures.",
     "The Homebrew formula still offers 0.1.17."
+  ],
+  "corrections_after_release": [
+    "The file integrations/financial-evidence-mcp-v0.1.19.json in the signed tag dates from before the last change of the tool descriptions: it still carries an explicit openWorldHint on the fetch tool, which the published package and container do not. The file on the main branch was corrected to what was published; the package, the container and the tools themselves were not affected."
   ]
 }

@@ -26,13 +26,13 @@
       "execution_authority": false,
       "local_state_writes": false,
       "source_repository": "https://github.com/beepboop2025/liquilens-site",
-      "source_commit": "f0a4272e2cf5d867d5dc98d68ed41f2109a5ceb9",
-      "worker_version_id": "1499ad75-996f-4d30-ab81-73227283026c",
-      "verification_url": "https://beepboop2025.github.io/financial-evidence-skills/releases/0.1.17.json",
-      "verified_at": "2026-11-05T23:29:24Z",
+      "source_commit": "676e301b54aa49959f7ad33ce4b43186f71888b9",
+      "worker_version_id": "41a45277-a42f-4abe-af22-ef72666f35a3",
+      "verification_url": "https://beepboop2025.github.io/financial-evidence-skills/releases/0.1.19.json",
+      "verified_at": "2026-12-28T16:09:47Z",
       "verification_scope": "Independent hosted-router identity, exact tools, Worker provenance and strict complete-fetch semantics; source-data accuracy and adoption are not inferred.",
-      "worker_identity_verified_at": "2026-11-05T23:10:21Z",
-      "strict_live_fetch_verification_url": "https://github.com/beepboop2025/financial-evidence-skills/actions/runs/42129612058/job/127602589381"
+      "worker_identity_verified_at": "2026-12-28T16:09:47Z",
+      "strict_live_fetch_verification_url": "https://github.com/beepboop2025/financial-evidence-skills/actions/runs/52333833532"
     },
     {
       "id": "research-desk",
@@ -82,7 +82,7 @@
     {
       "id": "local-runtime",
       "name": "Financial Evidence Runtime",
-      "package_version": "0.1.17",
+      "package_version": "0.1.19",
       "contract_version": "1.0.0",
       "access": "customer_operated_local",
       "transport": "stdio",
@@ -109,9 +109,9 @@
         "encrypted_backup": true,
         "restore_preserves_retry_keys": true
       },
-      "verification_url": "https://beepboop2025.github.io/financial-evidence-skills/releases/0.1.17-native-oci/acceptance.json",
-      "verified_at": "2026-11-05T23:36:22.707862+00:00",
-      "verification_scope": "Released package identity and native offline runtime catalog; not a qualification of every runtime tool, customer deployment or private-data workflow."
+      "verification_url": "https://beepboop2025.github.io/financial-evidence-skills/releases/0.1.19.json",
+      "verified_at": "2026-12-28T16:18:46.072802+00:00",
+      "verification_scope": "Released package and container identity and a fresh public installation; not a qualification of every runtime tool, customer deployment or private-data workflow."
     },
     {
       "id": "private-paper-host",

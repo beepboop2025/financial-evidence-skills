@@ -1,0 +1,187 @@
+{
+  "schema": "financial-evidence.release-verification.v1",
+  "version": "0.1.19",
+  "source_commit": "524bf8a21b6ba40476e284d92e0ed387374751b1",
+  "tag_object": "741b5b6e5802589001f9fb113e224bfd84da6552",
+  "release_url": "https://github.com/beepboop2025/financial-evidence-skills/releases/tag/v0.1.19",
+  "published_at": "2026-12-28T16:13:32Z",
+  "verified_at": "2026-12-28T16:18:49.762361+00:00",
+  "verification_status": "verified_public_artifacts_and_python_consumer",
+  "checksums": "PASS",
+  "signature_checks": [
+    {
+      "check": "tag",
+      "returncode": 0
+    },
+    {
+      "check": "commit",
+      "returncode": 0
+    }
+  ],
+  "release_workflow": {
+    "url": "https://github.com/beepboop2025/financial-evidence-skills/actions/runs/52333833532",
+    "conclusion": "success",
+    "source_commit": "524bf8a21b6ba40476e284d92e0ed387374751b1"
+  },
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "url": "https://github.com/beepboop2025/financial-evidence-skills/releases/download/v0.1.19/SHA256SUMS",
+      "sha256": "88cbf01ba3213cae20fbcd8d5947b099b6a63c3574892684efb31634a2d4c60e",
+      "size": 407
+    },
+    {
+      "name": "financial-evidence-0.1.19.mcpb",
+      "url": "https://github.com/beepboop2025/financial-evidence-skills/releases/download/v0.1.19/financial-evidence-0.1.19.mcpb",
+      "sha256": "e6994f7bbcff91cbd37a319743852115c712285679599773ed4ffc4642b17284",
+      "size": 23463260
+    },
+    {
+      "name": "financial-evidence-v0.1.19.cdx.json",
+      "url": "https://github.com/beepboop2025/financial-evidence-skills/releases/download/v0.1.19/financial-evidence-v0.1.19.cdx.json",
+      "sha256": "cba14babe4d49e07e921426c0939cea263dd59509287c0adf394e3e9c324370f",
+      "size": 370584
+    },
+    {
+      "name": "financial_evidence-0.1.19-py3-none-any.whl",
+      "url": "https://github.com/beepboop2025/financial-evidence-skills/releases/download/v0.1.19/financial_evidence-0.1.19-py3-none-any.whl",
+      "sha256": "2406f8fdc5a5b121301111026448ea328ee47198bdf507c477fc94bf0ac0672a",
+      "size": 232611
+    },
+    {
+      "name": "financial_evidence-0.1.19.tar.gz",
+      "url": "https://github.com/beepboop2025/financial-evidence-skills/releases/download/v0.1.19/financial_evidence-0.1.19.tar.gz",
+      "sha256": "24bb81f1004c895ec649d5cc638ad451940ef70ec321f65fb954e3cfb451fe6b",
+      "size": 22853613
+    }
+  ],
+  "attestations": [
+    {
+      "asset": "financial-evidence-0.1.19.mcpb",
+      "status": "PASS",
+      "signer_workflow": "beepboop2025/financial-evidence-skills/.github/workflows/release-container.yml",
+      "source_commit": "524bf8a21b6ba40476e284d92e0ed387374751b1",
+      "source_ref": "refs/tags/v0.1.19",
+      "self_hosted_runners_allowed": false
+    },
+    {
+      "asset": "financial-evidence-v0.1.19.cdx.json",
+      "status": "PASS",
+      "signer_workflow": "beepboop2025/financial-evidence-skills/.github/workflows/release-container.yml",
+      "source_commit": "524bf8a21b6ba40476e284d92e0ed387374751b1",
+      "source_ref": "refs/tags/v0.1.19",
+      "self_hosted_runners_allowed": false
+    },
+    {
+      "asset": "financial_evidence-0.1.19-py3-none-any.whl",
+      "status": "PASS",
+      "signer_workflow": "beepboop2025/financial-evidence-skills/.github/workflows/release-container.yml",
+      "source_commit": "524bf8a21b6ba40476e284d92e0ed387374751b1",
+      "source_ref": "refs/tags/v0.1.19",
+      "self_hosted_runners_allowed": false
+    },
+    {
+      "asset": "financial_evidence-0.1.19.tar.gz",
+      "status": "PASS",
+      "signer_workflow": "beepboop2025/financial-evidence-skills/.github/workflows/release-container.yml",
+      "source_commit": "524bf8a21b6ba40476e284d92e0ed387374751b1",
+      "source_ref": "refs/tags/v0.1.19",
+      "self_hosted_runners_allowed": false
+    }
+  ],
+  "wheel_source_files_verified": 72,
+  "archive_source_verification": {
+    "wheel_sdist_mcpb_match_signed_source": true,
+    "checked_at": "2026-12-28T16:18:39.907282+00:00"
+  },
+  "pypi": {
+    "url": "https://pypi.org/project/financial-evidence/0.1.19/",
+    "artifact_hashes_match_github": true,
+    "description_matches_signed_source": true
+  },
+  "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.beepboop2025%2Ffinancial-evidence/versions/0.1.19",
+  "registry_status": "active",
+  "registry_metadata_matches_source": true,
+  "registry_verified_at": "2026-12-28T16:18:43.162462+00:00",
+  "oci": {
+    "checked_at": "2026-12-28T16:18:46.072802+00:00",
+    "image": "ghcr.io/beepboop2025/financial-evidence-skills@sha256:2ad56076ecffa71497d7d205c72d79ae77907a9609437bf2a014557a8b94481c",
+    "index_digest": "sha256:2ad56076ecffa71497d7d205c72d79ae77907a9609437bf2a014557a8b94481c",
+    "native_execution_performed": false,
+    "platforms": [
+      {
+        "architecture": "amd64",
+        "config_digest": "sha256:f3c173faf034116553b1405ff0bc15a388a09f2638834eb8a95bf8426daec672",
+        "manifest_digest": "sha256:7020e3c0e317afa1257d79f005fb06d987aea7e4b59d0df18a4ba580ff8a6ba5",
+        "os": "linux",
+        "source_commit": "524bf8a21b6ba40476e284d92e0ed387374751b1",
+        "user": "65532:65532",
+        "version": "0.1.19"
+      },
+      {
+        "architecture": "arm64",
+        "config_digest": "sha256:c311e391c5f90660c1fd6284d8c001b4d87f6d7dd9408e43cbd27829914035d3",
+        "manifest_digest": "sha256:ca148a3288be91faeb653716c7df3f7422b4450dc068dd1096ec130ce69db552",
+        "os": "linux",
+        "source_commit": "524bf8a21b6ba40476e284d92e0ed387374751b1",
+        "user": "65532:65532",
+        "version": "0.1.19"
+      }
+    ],
+    "scope": "Public OCI index, platform and config identity, read without running the image.",
+    "status": "PASS"
+  },
+  "python_consumer": {
+    "schema": "financial-evidence.public-python-consumer.v1",
+    "checked_at": "2026-12-28T16:18:49.732231+00:00",
+    "status": "PASS",
+    "version": "0.1.19",
+    "source_commit": "524bf8a21b6ba40476e284d92e0ed387374751b1",
+    "wheel_sha256": "2406f8fdc5a5b121301111026448ea328ee47198bdf507c477fc94bf0ac0672a",
+    "fresh_public_install": true,
+    "extras": [
+      "workspace"
+    ],
+    "installed_source_files_verified": 72,
+    "pythonpath_used": false,
+    "mcp_contract": "financial-evidence-mcp-current.json",
+    "mcp_contract_check": "PASS",
+    "catalog_products": 14,
+    "adoption": "not_measured"
+  },
+  "remote_mcp": {
+    "schema": "financial-evidence.remote-mcp-release.v1",
+    "repository": "https://github.com/beepboop2025/liquilens-site.git",
+    "worker_source_commit": "676e301b54aa49959f7ad33ce4b43186f71888b9",
+    "worker_version_id": "41a45277-a42f-4abe-af22-ef72666f35a3",
+    "mcp_contract": "integrations/financial-evidence-mcp-v0.1.16.json",
+    "verified_at": "2026-12-28T16:09:47Z",
+    "source_paths": [
+      "edge",
+      ".well-known",
+      "protocol",
+      "package.json",
+      "package-lock.json",
+      "wrangler.catalog.jsonc"
+    ],
+    "scope": "The hosted router has an independent version. Release preflight checks this exact deployed source, its ancestry, unchanged Worker inputs on site main, and the live MCP contract.",
+    "source_check": {
+      "worker_source_commit": "676e301b54aa49959f7ad33ce4b43186f71888b9",
+      "site_main_commit": "1c3d2b3a523bb5537508de31b0d4307c110d6667",
+      "source_paths": [
+        "edge",
+        ".well-known",
+        "protocol",
+        "package.json",
+        "package-lock.json",
+        "wrangler.catalog.jsonc"
+      ],
+      "result": "on_main_and_inputs_unchanged",
+      "checked_at": "2026-12-28T16:09:47Z"
+    }
+  },
+  "not_checked": [
+    "The container was not run on its native architectures.",
+    "The Homebrew formula still offers 0.1.17."
+  ]
+}

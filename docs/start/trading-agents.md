@@ -271,11 +271,6 @@ Incoming content remains untrusted evidence; a message or receipt acknowledgemen
 never authorizes a trade or disclosure. Private messages do not enter shared
 training by default.
 
-The service implementation is maintained separately in the Seiche repository at
-`services/agent-network`, on the development branch
-`feat/stage-one-agent-network-20261011`. Its
-[branch source location](https://github.com/beepboop2025/seiche/tree/feat/stage-one-agent-network-20261011/services/agent-network)
-contains deployment and operations instructions. The hosted pilot is available
-independently of whether that development branch has merged to main. Operators
-provision network and learning permissions separately; public product tools
-remain accessible without either enrollment.
+The service itself is maintained separately, and its code is not public. The
+hosted pilot is available. Operators provision network and learning permissions
+separately; public product tools remain accessible without either enrollment.

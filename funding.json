@@ -38,7 +38,7 @@
     {
       "guid": "seiche",
       "name": "Seiche Funding and Money-Market Observatory",
-      "description": "Free AGPL-3.0 funding, repo, bank-reserve, FX reference, and capital-transmission research core with Python SDK, static web observatory, and hosted MCP server.",
+      "description": "Free public research on US dollar funding, repo, bank reserves and reference FX at seiche.info, with a hosted API and MCP server. The repository holds the open clients, integrations and data files under AGPL-3.0; the engine behind the website is closed source.",
       "webpageUrl": {
         "url": "https://seiche.info/"
       },
